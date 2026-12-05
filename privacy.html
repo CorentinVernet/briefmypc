@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="privacyPage.title">Privacy</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+
+  <script src="assets/js/theme-boot.js"></script>
+  <script src="assets/js/lang-boot.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M11 9h6.2a5 5 0 0 1 0 10H11z" fill="none" stroke="#FBFCFB" stroke-width="2.4" stroke-linejoin="round"></path>
+          <path d="M11 19v4" fill="none" stroke="#FBFCFB" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand__name">BriefMyPC</span>
+      </a>
+
+      <div class="site-header__controls">
+        <label class="visually-hidden" for="language-select" data-i18n="header.language">Site language</label>
+        <select class="language-select" id="language-select" autocomplete="off">
+          <option value="en" lang="en">English</option>
+        </select>
+
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-toggle__label" data-theme-label>Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container prose">
+    <h1 class="prose__title" data-i18n="privacyPage.title">Privacy</h1>
+    <p class="prose__lead" data-i18n="privacyPage.intro">
+      BriefMyPC is a static website: no server receives your answers, there is no account and no database.
+    </p>
+
+    <h2 data-i18n="privacyPage.storedTitle">What is stored on your device</h2>
+    <p data-i18n="privacyPage.stored">
+      Your answers to the questionnaire, your theme choice and your language choice. Nothing else.
+    </p>
+
+    <h2 data-i18n="privacyPage.whereTitle">Where it stays</h2>
+    <p data-i18n="privacyPage.where">
+      In your browser's local storage, on your own device. The site only reads files from its own domain: no data is sent to us or to a third party.
+    </p>
+
+    <h2 data-i18n="privacyPage.durationTitle">How long</h2>
+    <p data-i18n="privacyPage.duration">
+      Answers are deleted after 30 days without use, or immediately when you click "Delete all my data". Theme and language choices stay until you delete them.
+    </p>
+
+    <h2 data-i18n="privacyPage.noTrackTitle">What this site does not do</h2>
+    <p data-i18n="privacyPage.noTrack">
+      No cookies, no analytics, no advertising, no user account, and no request to a third-party service.
+    </p>
+
+    <h2 data-i18n="privacyPage.exportTitle">The sheet you export</h2>
+    <p data-i18n="privacyPage.exportText">
+      The sheet is built in your browser. You choose to print it, save it as a PDF, copy it or send it by email: we never receive a copy.
+    </p>
+
+    <h2 data-i18n="privacyPage.logsTitle">Hosting logs</h2>
+    <p data-i18n="privacyPage.logs">
+      The hosting provider may record technical connection data (IP address, date) to deliver the site and protect it.
+    </p>
+    <p class="todo">TODO(Corentin) — confirm the retention period and the exact wording with the hosting provider.</p>
+
+    <h2 data-i18n="privacyPage.eraseTitle">Erasing your data</h2>
+    <p data-i18n="privacyPage.erase">
+      Use "Delete all my data", in the footer or at the end of the sheet. You can also clear the site's data from your browser settings; nothing is kept elsewhere.
+    </p>
+
+    <h2 data-i18n="privacyPage.rightsTitle">Your rights</h2>
+    <p data-i18n="privacyPage.rights">
+      Since no personal data is collected by us, there is nothing to request from us; you can erase everything yourself at any time.
+    </p>
+    <p class="todo">TODO(Corentin) — have this paragraph reviewed before publication.</p>
+
+    <h2 data-i18n="privacyPage.contactTitle">Contact</h2>
+    <p>
+      <span data-i18n="privacyPage.contact">For any question about this page, write to</span>
+      <a href="mailto:corentin.informatique89@gmail.com">corentin.informatique89@gmail.com</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand" data-i18n="footer.brand">BriefMyPC</p>
+      <nav class="site-footer__nav" aria-label="Legal information" data-i18n-attr="aria-label:footer.navLabel">
+        <a href="privacy.html" data-i18n="footer.privacy" aria-current="page">Privacy</a>
+        <a href="legal.html" data-i18n="footer.legal">Legal notice</a>
+      </nav>
+      <p class="site-footer__text" data-i18n="footer.note">
+        A free, static site. No data is sent to a server.
+      </p>
+      <p><button class="button button--ghost button--small" type="button" id="clear-data" data-i18n="summary.clear">Delete all my data</button></p>
+    </div>
+  </footer>
+</body>
+</html>

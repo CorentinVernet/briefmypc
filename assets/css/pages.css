@@ -1,0 +1,44 @@
+/* Long-form pages: privacy and legal notice. */
+
+.prose {
+  padding-block: var(--space-7) var(--space-8);
+  max-width: 46rem;
+}
+
+.prose__title {
+  font-size: var(--text-3xl);
+  margin-block-end: var(--space-3);
+}
+
+.prose__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-6);
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.prose p {
+  margin-block-end: var(--space-3);
+  max-width: var(--measure);
+}
+
+.prose ul {
+  margin-block-end: var(--space-3);
+  max-width: var(--measure);
+}
+
+/* Visible placeholder for information Corentin still has to provide. */
+.todo {
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-secondary);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
