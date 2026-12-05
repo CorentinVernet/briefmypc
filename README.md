@@ -261,6 +261,12 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
 - Contrôle automatisé : `node tools/check-security.mjs` (motifs d'injection,
   scripts/styles en ligne, ressources externes, secrets).
 
+## Déploiement
+
+La procédure pas à pas (Cloudflare Pages, domaine `briefmypc.com`, HTTPS, mises à jour, retour arrière) est dans [docs/deploiement.md](docs/deploiement.md).
+
+Le site est un dossier statique : aucun build, aucun dossier de sortie à configurer au-delà de la racine du dépôt.
+
 ## Avancement
 
 - [x] Étape 0 — Cadrage (voir `docs/cadrage.md`)
@@ -273,7 +279,7 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
 - [x] Étape 7 — Sécurité (CSP finale, revue du code, liste de vérification)
 - [x] Étape 8 — Autres langues (es, de, it, pt)
 - [x] Étape 9 — Tests et finitions (voir `docs/tests.md`)
-- [ ] Étape 10 — Déploiement
+- [ ] Étape 10 — Déploiement (guide prêt, mise en ligne à faire par Corentin)
 
 ## Note de développement
 
