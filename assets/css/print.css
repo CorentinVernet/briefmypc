@@ -1,0 +1,85 @@
+/* Print stylesheet: a clean A4 sheet, black text on white, without ink waste.
+   Loaded with media="print" so it never affects the screen. */
+
+@page {
+  margin: 18mm 16mm;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #000 !important;
+  font-size: 11pt;
+}
+
+body {
+  display: block;
+}
+
+/* Only the sheet is printed. */
+.site-header,
+.site-footer,
+.skip-link,
+.noscript-note,
+#view-landing,
+#view-questionnaire,
+.summary__actions,
+.summary__note,
+.summary__back,
+.summary__edit {
+  display: none !important;
+}
+
+.summary {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary__title {
+  font-size: 18pt;
+  margin-block-end: 4mm;
+}
+
+.summary__meta {
+  color: #000;
+  font-size: 9pt;
+}
+
+.summary__section {
+  margin-block-end: 6mm;
+  padding-block-end: 3mm;
+  border-bottom: 1px solid #bbb;
+  break-inside: avoid;
+}
+
+.summary__section-title {
+  font-size: 12pt;
+  margin-block-end: 2mm;
+}
+
+.summary__row {
+  grid-template-columns: 55mm 1fr;
+  gap: 2mm 6mm;
+  padding-block: 0.6mm;
+}
+
+.summary__term {
+  color: #333;
+  font-size: 9.5pt;
+}
+
+.summary__value {
+  color: #000;
+}
+
+/* No background fills or colours that would waste ink. */
+* {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+a {
+  color: #000 !important;
+  text-decoration: none;
+}

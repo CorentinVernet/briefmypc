@@ -118,6 +118,17 @@
   border-color: var(--color-border);
 }
 
+.button--danger {
+  background-color: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.button--danger:hover {
+  background-color: var(--color-error);
+  color: #fff;
+}
+
 .button:disabled {
   cursor: not-allowed;
   opacity: 0.55;

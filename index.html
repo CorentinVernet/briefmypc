@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/form.css">
+  <link rel="stylesheet" href="assets/css/summary.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
 
   <!-- Classic scripts: apply the stored theme and pick the language before the first paint. -->
   <script src="assets/js/theme-boot.js"></script>
@@ -147,6 +149,22 @@
         <p class="visually-hidden" id="step-announcer" aria-live="polite"></p>
       </form>
     </div>
+
+    <div id="view-summary" class="container summary" hidden>
+      <div id="summary-content"></div>
+
+      <div class="summary__actions">
+        <button class="button button--primary" type="button" id="summary-print" data-i18n="summary.print">Print / Save as PDF</button>
+        <button class="button button--ghost" type="button" id="summary-email" data-i18n="summary.email">Send by email</button>
+        <button class="button button--ghost" type="button" id="summary-copy" data-i18n="summary.copy">Copy the text</button>
+        <button class="button button--danger" type="button" id="summary-clear" data-i18n="summary.clear">Delete all my data</button>
+      </div>
+
+      <p class="summary__note" data-i18n="summary.emailNote">
+        Email does not carry the PDF: download it, then attach it to your message.
+      </p>
+      <p class="summary__back"><a href="#/questionnaire" data-i18n="summary.back">Back to the questionnaire</a></p>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -155,6 +173,7 @@
       <p class="site-footer__text" data-i18n="footer.note">
         A free, static site. No data is sent to a server.
       </p>
+      <p><button class="button button--ghost button--small" type="button" id="clear-data" data-i18n="summary.clear">Delete all my data</button></p>
       <!-- The "Privacy" and "Legal notice" pages arrive in step 6. -->
     </div>
   </footer>
