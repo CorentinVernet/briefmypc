@@ -38,7 +38,10 @@
   },
   "footer": {
     "brand": "BriefMyPC",
-    "note": "Site statique et gratuit. Aucune donnée n'est transmise à un serveur."
+    "note": "Site statique et gratuit. Aucune donnée n'est transmise à un serveur.",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "navLabel": "Informations légales"
   },
   "notFound": {
     "eyebrow": "Erreur 404",
@@ -363,5 +366,46 @@
     "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le d'abord, puis joignez-le à votre message.",
     "yes": "Oui",
     "no": "Non"
+  },
+  "privacyPage": {
+    "title": "Confidentialité",
+    "intro": "BriefMyPC est un site statique : aucun serveur ne reçoit vos réponses, il n'y a ni compte ni base de données.",
+    "storedTitle": "Ce qui est enregistré sur votre appareil",
+    "stored": "Vos réponses au questionnaire, votre choix de thème et votre choix de langue. Rien d'autre.",
+    "whereTitle": "Où ces données restent",
+    "where": "Dans le stockage local de votre navigateur, sur votre appareil. Le site ne lit que des fichiers de son propre domaine : aucune donnée n'est envoyée ni à nous ni à un tiers.",
+    "durationTitle": "Combien de temps",
+    "duration": "Les réponses sont effacées après 30 jours sans utilisation, ou immédiatement quand vous cliquez sur « Effacer toutes mes données ». Le thème et la langue restent jusqu'à leur effacement.",
+    "noTrackTitle": "Ce que ce site ne fait pas",
+    "noTrack": "Pas de cookie, pas de statistique, pas de publicité, pas de compte, et aucune requête vers un service tiers.",
+    "exportTitle": "La fiche que vous exportez",
+    "exportText": "La fiche est construite dans votre navigateur. Vous choisissez de l'imprimer, de l'enregistrer en PDF, de la copier ou de l'envoyer par e-mail : nous n'en recevons jamais de copie.",
+    "logsTitle": "Journaux de l'hébergeur",
+    "logs": "L'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date) pour délivrer le site et le protéger.",
+    "eraseTitle": "Effacer vos données",
+    "erase": "Utilisez « Effacer toutes mes données », dans le pied de page ou à la fin de la fiche. Vous pouvez aussi supprimer les données du site depuis les réglages de votre navigateur : rien n'est conservé ailleurs.",
+    "rightsTitle": "Vos droits",
+    "rights": "Aucune donnée personnelle n'étant collectée par nos soins, il n'y a rien à nous demander : vous pouvez tout effacer vous-même à tout moment.",
+    "contactTitle": "Contact",
+    "contact": "Pour toute question sur cette page, écrivez à"
+  },
+  "legalPage": {
+    "title": "Mentions légales",
+    "intro": "Qui publie ce site, qui l'héberge, et sous quelle licence.",
+    "editorTitle": "Éditeur",
+    "editor": "Corentin VERNET, projet personnel. Aucune adresse postale n'est publiée : utilisez l'adresse e-mail ci-dessous.",
+    "contact": "Contact :",
+    "directorTitle": "Directeur de la publication",
+    "hostTitle": "Hébergeur",
+    "host": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.",
+    "ipTitle": "Propriété intellectuelle",
+    "ip": "Le code source est publié sous licence MIT. La fiche générée à partir de vos réponses vous appartient.",
+    "dataTitle": "Données personnelles",
+    "data": "Aucune donnée personnelle n'est envoyée à un serveur : tout reste dans votre navigateur. Consultez la page",
+    "dataEnd": "pour le détail.",
+    "cookiesTitle": "Cookies",
+    "cookies": "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.",
+    "todoTitle": "Avant publication",
+    "todo": "TODO(Corentin) — cette page est un modèle à compléter et à faire relire avant la mise en ligne."
   }
 }

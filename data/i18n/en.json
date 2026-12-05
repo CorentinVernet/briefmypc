@@ -38,7 +38,10 @@
   },
   "footer": {
     "brand": "BriefMyPC",
-    "note": "A free, static site. No data is sent to a server."
+    "note": "A free, static site. No data is sent to a server.",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "navLabel": "Legal information"
   },
   "notFound": {
     "eyebrow": "Error 404",
@@ -363,5 +366,46 @@
     "emailNote": "Email does not carry the PDF: download it first, then attach it to your message.",
     "yes": "Yes",
     "no": "No"
+  },
+  "privacyPage": {
+    "title": "Privacy",
+    "intro": "BriefMyPC is a static website: no server receives your answers, there is no account and no database.",
+    "storedTitle": "What is stored on your device",
+    "stored": "Your answers to the questionnaire, your theme choice and your language choice. Nothing else.",
+    "whereTitle": "Where it stays",
+    "where": "In your browser's local storage, on your own device. The site only reads files from its own domain: no data is sent to us or to a third party.",
+    "durationTitle": "How long",
+    "duration": "Answers are deleted after 30 days without use, or immediately when you click \"Delete all my data\". Theme and language choices stay until you delete them.",
+    "noTrackTitle": "What this site does not do",
+    "noTrack": "No cookies, no analytics, no advertising, no user account, and no request to a third-party service.",
+    "exportTitle": "The sheet you export",
+    "exportText": "The sheet is built in your browser. You choose to print it, save it as a PDF, copy it or send it by email: we never receive a copy.",
+    "logsTitle": "Hosting logs",
+    "logs": "The hosting provider may record technical connection data (IP address, date) to deliver the site and protect it.",
+    "eraseTitle": "Erasing your data",
+    "erase": "Use \"Delete all my data\", in the footer or at the end of the sheet. You can also clear the site's data from your browser settings; nothing is kept elsewhere.",
+    "rightsTitle": "Your rights",
+    "rights": "Since no personal data is collected by us, there is nothing to request from us; you can erase everything yourself at any time.",
+    "contactTitle": "Contact",
+    "contact": "For any question about this page, write to"
+  },
+  "legalPage": {
+    "title": "Legal notice",
+    "intro": "Who publishes this site, who hosts it, and under which licence.",
+    "editorTitle": "Publisher",
+    "editor": "Corentin VERNET, individual project. No postal address is published: please use the email address below.",
+    "contact": "Contact:",
+    "directorTitle": "Publication director",
+    "hostTitle": "Hosting provider",
+    "host": "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States.",
+    "ipTitle": "Intellectual property",
+    "ip": "The source code is published under the MIT licence. The sheet generated from your answers belongs to you.",
+    "dataTitle": "Personal data",
+    "data": "No personal data is sent to a server: everything stays in your browser. See the",
+    "dataEnd": "page for details.",
+    "cookiesTitle": "Cookies",
+    "cookies": "This site sets no cookie and uses no audience measurement tool.",
+    "todoTitle": "Before publication",
+    "todo": "TODO(Corentin) — this page is a template to complete and have reviewed before the site goes live."
   }
 }
