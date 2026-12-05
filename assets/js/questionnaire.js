@@ -8,9 +8,9 @@
  * Navigation uses hash routes (see router.js) so the browser back button works.
  */
 
-import { t } from "./i18n.js";
-import { loadProgress, saveProgress } from "./store.js";
-import { initRouter, parseRoute, replaceRoute } from "./router.js";
+import { t, tRaw, formatCurrency, formatDate } from "./i18n.js";
+import { loadProgress, saveProgress, clearProgress } from "./store.js";
+import { initRouter, parseRoute, replaceRoute, navigate } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
 
 const DATA_URL = "data/questionnaire.json";
@@ -42,6 +42,13 @@ function cacheDom() {
   dom.next = document.querySelector("#btn-next");
   dom.announcer = document.querySelector("#step-announcer");
   dom.form = document.querySelector("#questionnaire-form");
+  dom.summary = document.querySelector("#view-summary");
+  dom.summaryContent = document.querySelector("#summary-content");
+  dom.print = document.querySelector("#summary-print");
+  dom.email = document.querySelector("#summary-email");
+  dom.copy = document.querySelector("#summary-copy");
+  dom.clear = document.querySelector("#summary-clear");
+  dom.footerClear = document.querySelector("#clear-data");
 }
 
 function answerPath(step, section, field) {
@@ -300,22 +307,235 @@ function showLanding() {
   state.currentStepId = null;
 }
 
-function showEnd() {
-  dom.content.replaceChildren(
-    createElement("h2", { class: "step__title", tabindex: "-1", text: t("questionnaire.end.title") }),
-    createElement("p", { class: "step__intro", text: t("questionnaire.end.text") }),
-    createElement("p", {}, [
-      createElement("a", { class: "button button--primary", href: "#/", text: t("questionnaire.end.home") })
+/* ---------- Summary and exports ---------- */
+
+/** Human-readable label of one option value. */
+function optionLabel(field, value) {
+  const options = tRaw(field.optionsKey);
+  if (options && typeof options === "object" && options[value] !== undefined) {
+    return String(options[value]);
+  }
+  return String(value);
+}
+
+/** Turns one stored answer into readable text. */
+function answerText(field, answer) {
+  if (!answer) {
+    return "";
+  }
+  if (answer.unknown) {
+    return t("questionnaire.unknown");
+  }
+  if (answer.value === undefined || answer.value === null || answer.value === "") {
+    return "";
+  }
+
+  switch (field.type) {
+    case "slider":
+      return answer.noMaximum ? t("questionnaire.noMaximum") : formatCurrency(answer.value);
+    case "boolean":
+      // A false checkbox adds nothing to the sheet: only the ticked state is reported.
+      return answer.value === true ? t("summary.yes") : "";
+    case "radio":
+    case "select":
+      return optionLabel(field, answer.value);
+    case "checkbox-group":
+      return (Array.isArray(answer.value) ? answer.value : [])
+        .map((value) => optionLabel(field, value))
+        .join(", ");
+    case "preset": {
+      const preset = state.presets.find((item) => item.id === answer.value);
+      return preset ? t(preset.nameKey) : t("steps.preset.custom");
+    }
+    case "repeat": {
+      return (Array.isArray(answer.value) ? answer.value : [])
+        .map((item, index) => {
+          const parts = (field.fields ?? [])
+            .map((subField) => {
+              const text = answerText(subField, item?.[subField.id]);
+              return text ? `${t(subField.labelKey)}: ${text}` : "";
+            })
+            .filter(Boolean)
+            .join(", ");
+          return parts ? `${t("questionnaire.screenNumber", { number: index + 1 })} — ${parts}` : "";
+        })
+        .filter(Boolean)
+        .join("\n");
+    }
+    default:
+      return String(answer.value);
+  }
+}
+
+/** Collects the answered fields, step by step. */
+function collectRows() {
+  const groups = [];
+
+  for (const step of state.steps) {
+    const rows = [];
+    for (const section of step.sections ?? []) {
+      for (const field of section.fields ?? []) {
+        if (field.type === "notice" || !isVisible(field, step, section)) {
+          continue;
+        }
+        const text = answerText(field, getAnswer(`${step.id}.${section.id}.${field.id}`));
+        if (!text) {
+          continue;
+        }
+        rows.push({ label: t(field.labelKey), value: text });
+      }
+    }
+    if (rows.length > 0) {
+      groups.push({ step, rows });
+    }
+  }
+
+  return groups;
+}
+
+/** Plain-text sheet, used for the clipboard and the mailto: link. */
+function buildSummaryText() {
+  const lines = [
+    t("summary.title"),
+    t("summary.createdOn", { date: formatDate(new Date()) }),
+    t("summary.nonContractual"),
+    ""
+  ];
+
+  for (const { step, rows } of collectRows()) {
+    lines.push(t(step.titleKey), "");
+    for (const row of rows) {
+      const value = row.value.includes("\n")
+        ? `\n${row.value
+            .split("\n")
+            .map((line) => `  ${line}`)
+            .join("\n")}`
+        : ` ${row.value}`;
+      lines.push(`${row.label}:${value}`);
+    }
+    lines.push("");
+  }
+
+  return lines.join("\n").trimEnd();
+}
+
+function renderSummary() {
+  const container = dom.summaryContent;
+  if (!container) {
+    return;
+  }
+
+  container.replaceChildren(
+    createElement("div", { class: "summary__head" }, [
+      createElement("h2", { class: "summary__title", tabindex: "-1", text: t("summary.title") }),
+      createElement("p", {
+        class: "summary__meta",
+        text: t("summary.createdOn", { date: formatDate(new Date()) })
+      }),
+      createElement("p", { class: "summary__meta", text: t("summary.nonContractual") })
     ])
   );
-  dom.prev.disabled = false;
-  dom.next.setAttribute("hidden", "");
-  dom.progressBar.value = state.steps.length;
-  dom.progressText.textContent = t("questionnaire.progress", {
-    current: state.steps.length,
-    total: state.steps.length
-  });
-  dom.content.querySelector("h2")?.focus({ preventScroll: true });
+
+  const groups = collectRows();
+
+  if (groups.length === 0) {
+    container.append(createElement("p", { class: "notice", text: t("summary.empty") }));
+  }
+
+  for (const { step, rows } of groups) {
+    const list = createElement("dl", { class: "summary__list" });
+    for (const row of rows) {
+      list.append(
+        createElement("div", { class: "summary__row" }, [
+          createElement("dt", { class: "summary__term", text: row.label }),
+          createElement("dd", { class: "summary__value", text: row.value })
+        ])
+      );
+    }
+
+    container.append(
+      createElement("section", { class: "summary__section" }, [
+        createElement("div", { class: "summary__section-head" }, [
+          createElement("h3", { class: "summary__section-title", text: t(step.titleKey) }),
+          createElement("a", {
+            class: "summary__edit",
+            href: `#/step/${step.id}`,
+            text: t("summary.edit")
+          })
+        ]),
+        list
+      ])
+    );
+  }
+
+  document.title = `${t("summary.title")} · BriefMyPC`;
+  container.querySelector(".summary__title")?.focus({ preventScroll: true });
+}
+
+function showSummary() {
+  dom.landing?.setAttribute("hidden", "");
+  dom.questionnaire?.setAttribute("hidden", "");
+  dom.summary?.removeAttribute("hidden");
+  renderSummary();
+}
+
+/** Prints the sheet. The document title becomes the suggested PDF file name. */
+function printSummary() {
+  const previousTitle = document.title;
+  const date = new Date().toISOString().slice(0, 10);
+  document.title = `briefmypc-sheet-${date}`;
+  window.print();
+  document.title = previousTitle;
+}
+
+async function copySummary() {
+  const text = buildSummaryText();
+  try {
+    await navigator.clipboard.writeText(text);
+    dom.announcer.textContent = t("summary.copyDone");
+    return;
+  } catch {
+    // Fallback for browsers without the async clipboard API.
+  }
+
+  const area = createElement("textarea", { class: "visually-hidden" });
+  area.value = text;
+  document.body.append(area);
+  area.select();
+  const copied = document.execCommand("copy");
+  area.remove();
+  dom.announcer.textContent = copied ? t("summary.copyDone") : t("summary.copyFailed");
+}
+
+function sendByEmail() {
+  const subject = encodeURIComponent(t("summary.mailSubject"));
+  const body = encodeURIComponent(buildSummaryText());
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+}
+
+/**
+ * Deletes every stored answer.
+ * @param {{ confirmFirst?: boolean }} [options]
+ */
+export function clearAllData(options = {}) {
+  const { confirmFirst = true } = options;
+
+  if (confirmFirst && !window.confirm(t("summary.clearConfirm"))) {
+    return false;
+  }
+
+  clearProgress();
+  state.answers = {};
+  state.currentStepId = null;
+
+  if (dom.summary && !dom.summary.hidden) {
+    renderSummary();
+  }
+  if (dom.announcer) {
+    dom.announcer.textContent = t("summary.cleared");
+  }
+  window.location.hash = "#/";
+  return true;
 }
 
 /* ---------- Validation ---------- */
@@ -397,6 +617,11 @@ function handleRoute(route) {
     return;
   }
 
+  if (route.name === "summary") {
+    showSummary();
+    return;
+  }
+
   showLanding();
 }
 
@@ -425,7 +650,7 @@ export async function initQuestionnaire() {
     }
     const index = findStepIndex(state.currentStepId);
     if (index === state.steps.length - 1) {
-      showEnd();
+      navigate("#/summary");
     } else {
       goToIndex(index + 1);
     }
@@ -437,6 +662,12 @@ export async function initQuestionnaire() {
       goToIndex(index - 1);
     }
   });
+
+  dom.print?.addEventListener("click", printSummary);
+  dom.copy?.addEventListener("click", copySummary);
+  dom.email?.addEventListener("click", sendByEmail);
+  dom.clear?.addEventListener("click", () => clearAllData());
+  dom.footerClear?.addEventListener("click", () => clearAllData());
 
   document.addEventListener("i18n:change", () => {
     const index = findStepIndex(state.currentStepId ?? "");

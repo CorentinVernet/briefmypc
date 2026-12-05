@@ -7,11 +7,12 @@
  *   #/                 home
  *   #/questionnaire    resume the questionnaire (last step, or the first one)
  *   #/step/<id>        a precise step
+ *   #/summary          summary and exports
  */
 
 const HOME = "#/";
 
-/** @returns {{ name: "home" } | { name: "questionnaire" } | { name: "step", stepId: string }} */
+/** @returns {{ name: "home" } | { name: "questionnaire" } | { name: "summary" } | { name: "step", stepId: string }} */
 export function parseRoute() {
   const hash = window.location.hash || HOME;
 
@@ -20,6 +21,9 @@ export function parseRoute() {
   }
   if (hash === "#/questionnaire") {
     return { name: "questionnaire" };
+  }
+  if (hash === "#/summary") {
+    return { name: "summary" };
   }
 
   const match = /^#\/step\/([A-Za-z0-9_-]+)$/.exec(hash);
