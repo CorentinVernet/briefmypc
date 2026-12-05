@@ -19,7 +19,7 @@ import path from "node:path";
 const BASE_LANGUAGE = "en";
 const I18N_DIR = path.join(process.cwd(), "data", "i18n");
 const DATA_DIR = path.join(process.cwd(), "data");
-const HTML_FILES = ["index.html", "404.html"];
+const HTML_FILES = ["index.html", "404.html", "privacy.html", "legal.html"];
 const KEY_PROPERTIES = [
   "labelKey",
   "helpKey",
