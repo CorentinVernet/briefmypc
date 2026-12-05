@@ -34,8 +34,8 @@ tout se passe dans le navigateur.
 │  └─ icons/               icônes SVG auto-hébergées
 ├─ data/
 │  ├─ questionnaire.json   étapes, sections, champs (données = contenu)
+│  ├─ presets.json         préconfigs et fourchettes de budget
 │  ├─ i18n/                en.json (langue de base), fr.json, puis es/de/it/pt
-│  └─ …                   préconfigs et fourchettes (étape 4)
 ├─ docs/                   cadrage, sécurité, déploiement
 ├─ tools/                  scripts de vérification locaux (non déployés)
 └─ README.md
@@ -157,8 +157,33 @@ Comportements :
   le premier champ en erreur, et un message `aria-live` annonce le problème.
 - **Rien n'est envoyé** : `fetch` ne lit que `data/*.json`, sur le même domaine.
 
-Le contenu actuel (`demo-*`) est **provisoire** : il sert à prouver le moteur et
-sera remplacé par les étapes A à H à l'étape suivante.
+Le contenu réel couvre les étapes A à G du brief : coordonnées, usages,
+préconfiguration, personnalisation, périphériques, budget et remarques. L'étape H
+(récapitulatif et export) arrive à l'étape 5 du projet.
+
+Deux mécanismes supplémentaires :
+
+- **Affichage conditionnel** : un champ peut porter
+  `"showIf": { "any": [{ "field": "primary", "in": ["gaming"] }] }`. Clauses
+  supportées : `in`, `equals`, `not`, `containsAny`. Un champ masqué n'est ni
+  validé ni exporté, et son erreur éventuelle est effacée.
+- **Préconfiguration** : le champ de type `preset` affiche les préconfigs de
+  `data/presets.json` (`nameKey`, `summaryKey`, fourchette, `values`). Choisir une
+  préconfig remplit les réponses de l'étape indiquée par `applyToStep`, **uniquement
+  là où le visiteur n'a encore rien répondu** : un choix délibéré n'est jamais
+  écrasé.
+
+## Préconfigs et fourchettes
+
+`data/presets.json` contient six profils (bureautique, jeux 1080p, jeux 1440p,
+création, programmation, streaming) avec une fourchette indicative et des niveaux
+de besoin. Le fichier porte `updatedAt`, affiché au visiteur, et un avertissement
+permanent : *« Fourchette indicative : les prix du matériel varient. Le monteur
+vous donnera un devis précis. »*
+
+Les valeurs sont **provisoires** (celles du brief) et doivent être validées par un
+monteur avant publication ; elles se modifient dans ce seul fichier, sans toucher
+au code ni aux traductions.
 
 ## Vérifier les traductions
 
@@ -185,7 +210,7 @@ Il n'ajoute aucune dépendance et n'est jamais déployé.
 - [x] Étape 1 — Squelette du projet
 - [x] Étape 2 — Internationalisation (anglais de base + français)
 - [x] Étape 3 — Moteur du questionnaire (moteur + étapes de démonstration)
-- [ ] Étape 4 — Contenu du questionnaire (étapes A à H)
+- [x] Étape 4 — Contenu du questionnaire (étapes A à G, aides, préconfigs)
 - [ ] Étape 5 — Récapitulatif et exports
 - [ ] Étape 6 — Pages légales et confidentialité
 - [ ] Étape 7 — Sécurité et revue finale

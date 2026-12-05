@@ -123,6 +123,18 @@ Décidé avec Corentin, en complément de la section 5 :
 - **À prévoir à l'étape 4** : affichage conditionnel des questions de détail selon
   l'usage choisi (`showIf`), puis préconfigs et fourchettes de budget.
 
+- **Contenu** : les étapes A à G du brief sont en place (coordonnées, usages,
+  préconfiguration, personnalisation, périphériques, budget, remarques). L'étape H
+  (récapitulatif et exports) arrive à l'étape 5.
+- **Affichage conditionnel** (`showIf`) : les questions de détail n'apparaissent
+  que pour les usages concernés (jeux, création, streaming, autre). Clauses `in`,
+  `equals`, `not`, `containsAny` ; un champ masqué est ignoré par la validation.
+- **Préconfigs** : `data/presets.json`, six profils, fourchettes provisoires du
+  brief, `updatedAt` affiché et avertissement permanent. Choisir une préconfig
+  remplit l'étape de personnalisation **sans écraser** une réponse déjà donnée.
+- **Types de champs ajoutés** : `boolean` (case unique, ex. « aucun périphérique »),
+  `preset` (cartes de choix), `notice` (bloc d'information non répondable).
+
 ## 12. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
