@@ -14,7 +14,7 @@
 (function () {
   "use strict";
 
-  var SUPPORTED_LANGUAGES = ["en", "fr"];
+  var SUPPORTED_LANGUAGES = ["en", "fr", "es", "de", "it", "pt"];
   var FALLBACK_LANGUAGE = "en";
   var STORAGE_KEY = "briefmypc.lang";
   var PENDING_ATTRIBUTE = "data-i18n-pending";

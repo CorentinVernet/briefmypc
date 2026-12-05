@@ -10,7 +10,7 @@
  */
 
 const STORAGE_KEY = "briefmypc.lang";
-const SUPPORTED_LANGUAGES = ["en", "fr"];
+const SUPPORTED_LANGUAGES = ["en", "fr", "es", "de", "it", "pt"];
 const FALLBACK_LANGUAGE = "en";
 const BASE_PATH = "data/i18n";
 const PENDING_ATTRIBUTE = "data-i18n-pending";
