@@ -1,11 +1,12 @@
 /**
  * Application entry point.
- * Boots the language, then the theme switch and the language selector.
- * Later steps add the questionnaire engine and the export features.
+ * Boots the language, then the theme switch, the language selector and the
+ * questionnaire engine. Export features arrive in a later step.
  */
 
 import { initI18n, setLanguage, loadLanguageNames, getActiveLanguage } from "./i18n.js";
 import { initThemeToggle, refreshThemeLabel } from "./theme.js";
+import { initQuestionnaire } from "./questionnaire.js";
 
 /**
  * Fills the language selector with every available language.
@@ -53,6 +54,8 @@ async function boot() {
       await fillLanguageSelector(select);
     });
   }
+
+  await initQuestionnaire();
 }
 
 if (document.readyState === "loading") {

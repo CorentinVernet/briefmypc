@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/form.css">
 
   <!-- Classic scripts: apply the stored theme and pick the language before the first paint. -->
   <script src="assets/js/theme-boot.js"></script>
@@ -61,6 +62,7 @@
   </header>
 
   <main id="main">
+    <div id="view-landing">
     <section class="hero">
       <div class="container">
         <p class="hero__eyebrow" data-i18n="hero.eyebrow">Requirements sheet · Desktop PC</p>
@@ -71,12 +73,7 @@
         </p>
 
         <div class="hero__actions">
-          <button class="button button--primary" type="button" disabled aria-describedby="start-note" data-i18n="hero.cta">
-            Start the sheet
-          </button>
-          <p class="hero__note" id="start-note" data-i18n="hero.ctaNote">
-            The questionnaire arrives in the next development step.
-          </p>
+          <a class="button button--primary" href="#/questionnaire" data-i18n="hero.cta">Start the sheet</a>
         </div>
 
         <ul class="hero__facts">
@@ -131,6 +128,25 @@
         </p>
       </div>
     </section>
+    </div>
+
+    <div id="view-questionnaire" class="container questionnaire" hidden>
+      <form class="questionnaire__form" id="questionnaire-form" novalidate>
+        <div class="questionnaire__head">
+          <p class="questionnaire__progress" id="progress-text"></p>
+          <progress class="progress" id="progress-bar" max="1" value="0"></progress>
+        </div>
+
+        <div class="questionnaire__content" id="step-content"></div>
+
+        <div class="questionnaire__actions">
+          <button class="button button--ghost" type="button" id="btn-prev"></button>
+          <button class="button button--primary" type="submit" id="btn-next"></button>
+        </div>
+
+        <p class="visually-hidden" id="step-announcer" aria-live="polite"></p>
+      </form>
+    </div>
   </main>
 
   <footer class="site-footer">

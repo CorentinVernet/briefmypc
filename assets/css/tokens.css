@@ -22,6 +22,7 @@
   --color-text: #0F1F1A;
   --color-text-muted: #4A5A54;
   --color-focus: #0F766E;
+  --color-error: #B3261E;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -86,6 +87,7 @@
     --color-text: #E6F0EC;
     --color-text-muted: #93A8A1;
     --color-focus: #5EEAD4;
+    --color-error: #FCA5A5;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
@@ -108,6 +110,7 @@ html[data-theme="dark"] {
   --color-text: #E6F0EC;
   --color-text-muted: #93A8A1;
   --color-focus: #5EEAD4;
+  --color-error: #FCA5A5;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
