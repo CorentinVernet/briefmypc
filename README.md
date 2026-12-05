@@ -86,6 +86,11 @@ Ordre de choix de la langue :
 3. la langue du navigateur si elle est gérée ;
 4. l'anglais.
 
+Langues disponibles : **en** (base), **fr**, **es**, **de**, **it**, **pt**.
+Les traductions espagnole, allemande, italienne et portugaise ont été écrites
+pour ce projet : une relecture par un locuteur natif est recommandée avant
+publication (le portugais suit l'usage brésilien, à confirmer).
+
 Comportements garantis :
 
 - si un fichier de traduction manque ou ne se charge pas, la page reste en anglais,
@@ -264,7 +269,7 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
 - [x] Étape 5 — Récapitulatif et exports (PDF, impression, e-mail, copie, effacement)
 - [x] Étape 6 — Pages légales et confidentialité (TODO à compléter)
 - [x] Étape 7 — Sécurité (CSP finale, revue du code, liste de vérification)
-- [ ] Étape 8 — Autres langues
+- [x] Étape 8 — Autres langues (es, de, it, pt)
 - [ ] Étape 9 — Tests et finitions
 - [ ] Étape 10 — Déploiement
 

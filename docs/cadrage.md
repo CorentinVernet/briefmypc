@@ -166,7 +166,19 @@ Décidé avec Corentin, en complément de la section 5 :
 - Le bouton « Effacer toutes mes données » est présent dans le pied de page de
   toutes les pages, y compris les pages légales.
 
-## 14. Ce qui reste ouvert
+## 14. Autres langues (étape 8)
+
+- Six langues complètes : anglais (base), français, espagnol, allemand, italien,
+  portugais. Chacune fait 287 clés, vérifiées automatiquement par
+  `node tools/check-i18n.mjs` (aucune clé manquante, aucune clé en trop).
+- Les quatre nouvelles traductions ont été rédigées pour le projet, pas
+  soutenues par un service externe. **Une relecture par un locuteur natif est
+  recommandée** avant publication, en particulier pour l'allemand (composés) et
+  le portugais (variante brésilienne assumée, à confirmer).
+- Ajouter une langue reste une opération de données : un fichier JSON, deux
+  listes de codes (`i18n.js` et `lang-boot.js`), puis le vérificateur.
+
+## 15. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.
