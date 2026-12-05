@@ -3,8 +3,15 @@
  * The choice is stored locally and never leaves the browser.
  */
 
+import { t } from "./i18n.js";
+
 const STORAGE_KEY = "briefmypc.theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+/** @type {HTMLButtonElement | null} */
+let toggleButton = null;
+/** @type {HTMLElement | null} */
+let toggleLabel = null;
 
 /** @returns {"light" | "dark" | null} The stored choice, or null when following the system. */
 function getStoredTheme() {
@@ -29,7 +36,7 @@ function getSystemTheme() {
 }
 
 /** @returns {"light" | "dark"} The theme currently in effect. */
-function getActiveTheme() {
+export function getActiveTheme() {
   return getStoredTheme() ?? getSystemTheme();
 }
 
@@ -47,6 +54,21 @@ function applyTheme(theme) {
   }
 }
 
+/** Updates the button state and its (translated) label. */
+function sync() {
+  if (!toggleButton || !toggleLabel) {
+    return;
+  }
+  const isDark = getActiveTheme() === "dark";
+  toggleButton.setAttribute("aria-pressed", String(isDark));
+  toggleLabel.textContent = isDark ? t("header.themeToLight") : t("header.themeToDark");
+}
+
+/** Re-reads the label, for instance after a language change. */
+export function refreshThemeLabel() {
+  sync();
+}
+
 function toggleTheme() {
   const next = getActiveTheme() === "dark" ? "light" : "dark";
   storeTheme(next);
@@ -60,11 +82,8 @@ function toggleTheme() {
  * @param {HTMLElement} label
  */
 export function initThemeToggle(button, label) {
-  const sync = () => {
-    const isDark = getActiveTheme() === "dark";
-    button.setAttribute("aria-pressed", String(isDark));
-    label.textContent = isDark ? "Thème clair" : "Thème sombre";
-  };
+  toggleButton = button;
+  toggleLabel = label;
 
   // No stored choice: leave the attribute off, the CSS media query follows the system.
   applyTheme(getStoredTheme());
@@ -82,5 +101,3 @@ export function initThemeToggle(button, label) {
     }
   });
 }
-
-export { getStoredTheme, getActiveTheme, toggleTheme };

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BriefMyPC — la fiche de besoins pour votre monteur PC</title>
-  <meta name="description" content="Décrivez vos besoins informatiques en quelques minutes et obtenez une fiche claire à remettre à votre monteur ou à votre boutique. Gratuit, sans compte, sans envoi de données.">
+  <title data-i18n="meta.title">BriefMyPC — the requirements sheet for your PC builder</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Describe what you need from a computer in a few minutes and get a clear sheet to hand to your PC builder or local shop. Free, no account, no data sent.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0F766E">
 
@@ -14,12 +14,22 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
 
-  <!-- Classic (non-deferred) script: applies the stored theme before the first paint. -->
+  <!-- Classic scripts: apply the stored theme and pick the language before the first paint. -->
   <script src="assets/js/theme-boot.js"></script>
+  <script src="assets/js/lang-boot.js"></script>
   <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Aller au contenu principal</a>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <noscript>
+    <div class="container">
+      <p class="noscript-note">
+        BriefMyPC needs JavaScript to run. Your answers are never sent anywhere: they stay in your
+        browser. Enable JavaScript or use a recent browser to fill in the form.
+      </p>
+    </div>
+  </noscript>
 
   <header class="site-header">
     <div class="container site-header__inner">
@@ -32,70 +42,77 @@
         <span class="brand__name">BriefMyPC</span>
       </a>
 
-      <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
-        <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
-          <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
-                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-        </svg>
-        <span class="theme-toggle__label" data-theme-label>Thème sombre</span>
-      </button>
+      <div class="site-header__controls">
+        <label class="visually-hidden" for="language-select" data-i18n="header.language">Site language</label>
+        <select class="language-select" id="language-select" autocomplete="off">
+          <option value="en" lang="en">English</option>
+        </select>
+
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-toggle__label" data-theme-label>Dark theme</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="container">
-        <p class="hero__eyebrow">Fiche de besoins · PC fixe</p>
-        <h1 class="hero__title">Décrivez votre PC idéal, sans jargon technique.</h1>
-        <p class="hero__lead">
-          Répondez à un questionnaire simple sur vos usages. Vous obtenez une fiche claire
-          à remettre à votre monteur ou à votre boutique informatique.
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Requirements sheet · Desktop PC</p>
+        <h1 class="hero__title" data-i18n="hero.title">Describe your ideal PC, without the jargon.</h1>
+        <p class="hero__lead" data-i18n="hero.lead">
+          Answer a few simple questions about what you do with your computer. You get a clear
+          sheet to hand to your PC builder or local shop.
         </p>
 
         <div class="hero__actions">
-          <button class="button button--primary" type="button" disabled aria-describedby="start-note">
-            Commencer la fiche
+          <button class="button button--primary" type="button" disabled aria-describedby="start-note" data-i18n="hero.cta">
+            Start the sheet
           </button>
-          <p class="hero__note" id="start-note">
-            Le questionnaire arrive à la prochaine étape du développement.
+          <p class="hero__note" id="start-note" data-i18n="hero.ctaNote">
+            The questionnaire arrives in the next development step.
           </p>
         </div>
 
         <ul class="hero__facts">
-          <li>Gratuit</li>
-          <li>Sans compte</li>
-          <li>Vos réponses restent dans votre navigateur</li>
+          <li data-i18n="hero.factFree">Free</li>
+          <li data-i18n="hero.factNoAccount">No account</li>
+          <li data-i18n="hero.factLocal">Your answers stay in your browser</li>
         </ul>
       </div>
     </section>
 
     <section class="section" aria-labelledby="how-title">
       <div class="container">
-        <h2 class="section__title" id="how-title">Comment ça marche</h2>
+        <h2 class="section__title" id="how-title" data-i18n="how.title">How it works</h2>
         <div class="cards">
           <article class="card">
             <p class="card__step">1</p>
-            <h3 class="card__title">Décrivez vos besoins</h3>
-            <p class="card__text">
-              Usage, niveau de performance attendu, stockage, silence, encombrement, budget :
-              des questions compréhensibles, avec une aide sur chaque point.
+            <h3 class="card__title" data-i18n="how.step1Title">Describe what you need</h3>
+            <p class="card__text" data-i18n="how.step1Text">
+              Usage, expected performance, storage, noise, size, budget: plain questions,
+              with help on every point.
             </p>
           </article>
           <article class="card">
             <p class="card__step">2</p>
-            <h3 class="card__title">Recevez une fiche claire</h3>
-            <p class="card__text">
-              Une synthèse en PDF ou sur papier, structurée, avec vos coordonnées et vos choix,
-              sans aucune référence de composant imposée.
+            <h3 class="card__title" data-i18n="how.step2Title">Get a clear sheet</h3>
+            <p class="card__text" data-i18n="how.step2Text">
+              A tidy summary as a PDF or on paper, with your details and your choices,
+              and no imposed component reference.
             </p>
           </article>
           <article class="card">
             <p class="card__step">3</p>
-            <h3 class="card__title">Donnez-la à votre monteur</h3>
-            <p class="card__text">
-              Votre interlocuteur gagne du temps et vous propose un devis adapté,
-              avec ses pièces, ses prix et ses délais.
+            <h3 class="card__title" data-i18n="how.step3Title">Hand it to your builder</h3>
+            <p class="card__text" data-i18n="how.step3Text">
+              They save time and come back with a quote that fits, using their own parts,
+              prices and lead times.
             </p>
           </article>
         </div>
@@ -104,14 +121,13 @@
 
     <section class="section section--tinted" aria-labelledby="privacy-title">
       <div class="container">
-        <h2 class="section__title" id="privacy-title">Vos données restent chez vous</h2>
-        <p class="privacy__text">
-          Vos réponses restent dans votre navigateur. Elles ne sont envoyées à personne
-          et personne d'autre ne peut y accéder. Vous décidez de ce que vous exportez
-          et à qui vous le donnez.
+        <h2 class="section__title" id="privacy-title" data-i18n="privacy.title">Your data stays with you</h2>
+        <p class="privacy__text" data-i18n="privacy.text">
+          Your answers stay in your browser. They are not sent to anyone and nobody else can
+          access them. You decide what you export and who you give it to.
         </p>
-        <p class="privacy__meta">
-          Aucun compte, aucun cookie, aucune statistique, aucune publicité.
+        <p class="privacy__meta" data-i18n="privacy.meta">
+          No account, no cookies, no analytics, no advertising.
         </p>
       </div>
     </section>
@@ -119,11 +135,11 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p class="site-footer__brand">BriefMyPC</p>
-      <p class="site-footer__text">
-        Site statique et gratuit. Aucune donnée n'est transmise à un serveur.
+      <p class="site-footer__brand" data-i18n="footer.brand">BriefMyPC</p>
+      <p class="site-footer__text" data-i18n="footer.note">
+        A free, static site. No data is sent to a server.
       </p>
-      <!-- Les pages « Confidentialité » et « Mentions légales » arrivent à l'étape 6. -->
+      <!-- The "Privacy" and "Legal notice" pages arrive in step 6. -->
     </div>
   </footer>
 </body>

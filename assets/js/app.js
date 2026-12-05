@@ -1,16 +1,57 @@
 /**
  * Application entry point.
- * Step 1 only boots the theme switch; the questionnaire engine arrives later.
+ * Boots the language, then the theme switch and the language selector.
+ * Later steps add the questionnaire engine and the export features.
  */
 
-import { initThemeToggle } from "./theme.js";
+import { initI18n, setLanguage, loadLanguageNames, getActiveLanguage } from "./i18n.js";
+import { initThemeToggle, refreshThemeLabel } from "./theme.js";
 
-function boot() {
-  const toggle = document.querySelector("#theme-toggle");
-  const label = document.querySelector("[data-theme-label]");
+/**
+ * Fills the language selector with every available language.
+ * @param {HTMLSelectElement} select
+ */
+async function fillLanguageSelector(select) {
+  const languages = await loadLanguageNames();
+  const current = getActiveLanguage();
 
-  if (toggle instanceof HTMLButtonElement && label instanceof HTMLElement) {
-    initThemeToggle(toggle, label);
+  select.replaceChildren(
+    ...languages.map(({ code, name }) => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = name;
+      option.lang = code;
+      return option;
+    })
+  );
+
+  select.value = languages.some(({ code }) => code === current) ? current : languages[0]?.code ?? "";
+}
+
+async function boot() {
+  await initI18n();
+
+  const themeToggle = document.querySelector("#theme-toggle");
+  const themeLabel = document.querySelector("[data-theme-label]");
+  if (themeToggle instanceof HTMLButtonElement && themeLabel instanceof HTMLElement) {
+    initThemeToggle(themeToggle, themeLabel);
+  }
+
+  const select = document.querySelector("#language-select");
+  if (select instanceof HTMLSelectElement) {
+    await fillLanguageSelector(select);
+
+    select.addEventListener("change", async () => {
+      const applied = await setLanguage(select.value);
+      if (!applied) {
+        select.value = getActiveLanguage();
+      }
+    });
+
+    document.addEventListener("i18n:change", async () => {
+      refreshThemeLabel();
+      await fillLanguageSelector(select);
+    });
   }
 }
 
