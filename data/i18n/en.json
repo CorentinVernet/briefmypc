@@ -18,7 +18,6 @@
     "title": "Describe your ideal PC, without the jargon.",
     "lead": "Answer a few simple questions about what you do with your computer. You get a clear sheet to hand to your PC builder or local shop.",
     "cta": "Start the sheet",
-    "ctaNote": "The questionnaire arrives in the next development step.",
     "factFree": "Free",
     "factNoAccount": "No account",
     "factLocal": "Your answers stay in your browser"
@@ -46,5 +45,89 @@
     "title": "This page does not exist.",
     "lead": "The link may be incomplete, or the page has moved.",
     "back": "Back to the home page"
+  },
+  "questionnaire": {
+    "progress": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "help": "Help",
+    "unknown": "I don't know",
+    "choose": "Choose…",
+    "noMaximum": "No maximum budget",
+    "screenNumber": "Screen {number}",
+    "addScreen": "Add a screen",
+    "removeScreen": "Remove this screen",
+    "end": {
+      "title": "That is the end of the demo",
+      "text": "The summary and the exports arrive in a later step of the project.",
+      "home": "Back to the home page"
+    },
+    "demo": {
+      "contact": {
+        "title": "Your details",
+        "intro": "Temporary step used to test the engine. The real questions arrive in the next step.",
+        "identityTitle": "How can we reach you?",
+        "fullName": "Full name or nickname",
+        "email": "Email address",
+        "phone": "Phone number",
+        "preferredContact": "Preferred way to be contacted"
+      },
+      "usage": {
+        "title": "What do you use your PC for?",
+        "usageTitle": "Your uses",
+        "primary": "Main use",
+        "primaryHelp": "Pick the use that matters most to you. Other uses can be added just below.",
+        "secondary": "Other uses (several allowed)"
+      },
+      "budget": {
+        "title": "Budget and screens",
+        "budgetTitle": "Budget",
+        "budget": "Maximum budget",
+        "currencyUnit": "Euros",
+        "flexibility": "How flexible is it?",
+        "screens": "Screens",
+        "size": "Diagonal (inches)",
+        "resolution": "Resolution"
+      }
+    },
+    "options": {
+      "contactMethods": {
+        "email": "Email",
+        "phone": "Phone call",
+        "sms": "Text message"
+      },
+      "usages": {
+        "gaming": "Gaming",
+        "video": "Video and photo editing",
+        "3d": "3D and creation",
+        "office": "Office and internet",
+        "studies": "Studies",
+        "coding": "Programming",
+        "streaming": "Streaming",
+        "other": "Something else"
+      },
+      "flexibility": {
+        "strict": "Strict",
+        "flexible": "A little flexible",
+        "open": "Not important"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)",
+        "unknown": "I don't know"
+      }
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address, for example name@example.com.",
+    "phone": "Enter a valid phone number (at least 6 digits).",
+    "range": "Enter a value within the allowed range.",
+    "tooLong": "This text is too long.",
+    "oneContactRequired": "Give at least an email address or a phone number.",
+    "summary": "Some answers need your attention.",
+    "loadError": "The questionnaire could not be loaded. Please reload the page."
   }
 }

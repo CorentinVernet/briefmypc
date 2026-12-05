@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "note": "Demo content: replaced by the real steps A to H in the next step of the project.",
+  "steps": [
+    {
+      "id": "demo-contact",
+      "titleKey": "questionnaire.demo.contact.title",
+      "introKey": "questionnaire.demo.contact.intro",
+      "sections": [
+        {
+          "id": "identity",
+          "titleKey": "questionnaire.demo.contact.identityTitle",
+          "requireOneOf": ["email", "phone"],
+          "fields": [
+            {
+              "id": "fullName",
+              "type": "text",
+              "labelKey": "questionnaire.demo.contact.fullName",
+              "required": true,
+              "unknownAllowed": false,
+              "maxLength": 80,
+              "autocomplete": "name"
+            },
+            {
+              "id": "email",
+              "type": "email",
+              "labelKey": "questionnaire.demo.contact.email",
+              "maxLength": 120,
+              "autocomplete": "email"
+            },
+            {
+              "id": "phone",
+              "type": "tel",
+              "labelKey": "questionnaire.demo.contact.phone",
+              "maxLength": 30,
+              "autocomplete": "tel"
+            },
+            {
+              "id": "preferredContact",
+              "type": "radio",
+              "labelKey": "questionnaire.demo.contact.preferredContact",
+              "optionsKey": "questionnaire.options.contactMethods"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-usage",
+      "titleKey": "questionnaire.demo.usage.title",
+      "sections": [
+        {
+          "id": "usage",
+          "titleKey": "questionnaire.demo.usage.usageTitle",
+          "fields": [
+            {
+              "id": "primary",
+              "type": "radio",
+              "labelKey": "questionnaire.demo.usage.primary",
+              "optionsKey": "questionnaire.options.usages",
+              "required": true,
+              "helpKey": "questionnaire.demo.usage.primaryHelp"
+            },
+            {
+              "id": "secondary",
+              "type": "checkbox-group",
+              "labelKey": "questionnaire.demo.usage.secondary",
+              "optionsKey": "questionnaire.options.usages"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo-budget",
+      "titleKey": "questionnaire.demo.budget.title",
+      "sections": [
+        {
+          "id": "budget",
+          "titleKey": "questionnaire.demo.budget.budgetTitle",
+          "fields": [
+            {
+              "id": "budget",
+              "type": "slider",
+              "labelKey": "questionnaire.demo.budget.budget",
+              "min": 0,
+              "max": 5000,
+              "step": 50,
+              "allowNoMaximum": true,
+              "required": true,
+              "unitKey": "questionnaire.demo.budget.currencyUnit"
+            },
+            {
+              "id": "flexibility",
+              "type": "select",
+              "labelKey": "questionnaire.demo.budget.flexibility",
+              "optionsKey": "questionnaire.options.flexibility"
+            },
+            {
+              "id": "screens",
+              "type": "repeat",
+              "labelKey": "questionnaire.demo.budget.screens",
+              "min": 1,
+              "max": 3,
+              "unknownAllowed": false,
+              "fields": [
+                {
+                  "id": "size",
+                  "type": "number",
+                  "labelKey": "questionnaire.demo.budget.size",
+                  "min": 13,
+                  "max": 49,
+                  "required": true
+                },
+                {
+                  "id": "resolution",
+                  "type": "select",
+                  "labelKey": "questionnaire.demo.budget.resolution",
+                  "optionsKey": "questionnaire.options.resolutions"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

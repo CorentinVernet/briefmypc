@@ -18,7 +18,6 @@
     "title": "Décrivez votre PC idéal, sans jargon technique.",
     "lead": "Répondez à quelques questions simples sur vos usages. Vous obtenez une fiche claire à remettre à votre monteur ou à votre boutique informatique.",
     "cta": "Commencer la fiche",
-    "ctaNote": "Le questionnaire arrive à la prochaine étape du développement.",
     "factFree": "Gratuit",
     "factNoAccount": "Sans compte",
     "factLocal": "Vos réponses restent dans votre navigateur"
@@ -46,5 +45,89 @@
     "title": "Cette page n'existe pas.",
     "lead": "Le lien est peut-être incomplet, ou la page a été déplacée.",
     "back": "Revenir à l'accueil"
+  },
+  "questionnaire": {
+    "progress": "Étape {current} sur {total}",
+    "back": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "help": "Aide",
+    "unknown": "Je ne sais pas",
+    "choose": "Choisir…",
+    "noMaximum": "Pas de budget maximum",
+    "screenNumber": "Écran {number}",
+    "addScreen": "Ajouter un écran",
+    "removeScreen": "Retirer cet écran",
+    "end": {
+      "title": "Fin de la démonstration",
+      "text": "Le récapitulatif et les exports arrivent à une étape ultérieure du projet.",
+      "home": "Revenir à l'accueil"
+    },
+    "demo": {
+      "contact": {
+        "title": "Vos coordonnées",
+        "intro": "Étape provisoire, pour tester le moteur. Les vraies questions arrivent à l'étape suivante.",
+        "identityTitle": "Comment pouvons-nous vous joindre ?",
+        "fullName": "Nom et prénom ou pseudo",
+        "email": "Adresse e-mail",
+        "phone": "Numéro de téléphone",
+        "preferredContact": "Moyen de contact préféré"
+      },
+      "usage": {
+        "title": "À quoi vous sert votre PC ?",
+        "usageTitle": "Vos usages",
+        "primary": "Usage principal",
+        "primaryHelp": "Choisissez l'usage le plus important pour vous. Les autres usages s'ajoutent juste en dessous.",
+        "secondary": "Autres usages (plusieurs possibles)"
+      },
+      "budget": {
+        "title": "Budget et écrans",
+        "budgetTitle": "Budget",
+        "budget": "Budget maximum",
+        "currencyUnit": "Euros",
+        "flexibility": "Quelle souplesse ?",
+        "screens": "Écrans",
+        "size": "Diagonale (pouces)",
+        "resolution": "Résolution"
+      }
+    },
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Appel téléphonique",
+        "sms": "SMS"
+      },
+      "usages": {
+        "gaming": "Jeux vidéo",
+        "video": "Montage vidéo et photo",
+        "3d": "3D et création",
+        "office": "Bureautique et internet",
+        "studies": "Études",
+        "coding": "Programmation",
+        "streaming": "Streaming",
+        "other": "Autre"
+      },
+      "flexibility": {
+        "strict": "Strict",
+        "flexible": "Un peu flexible",
+        "open": "Peu importe"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)",
+        "unknown": "Je ne sais pas"
+      }
+    }
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
+    "phone": "Saisissez un numéro de téléphone valide (au moins 6 chiffres).",
+    "range": "Saisissez une valeur dans la plage autorisée.",
+    "tooLong": "Ce texte est trop long.",
+    "oneContactRequired": "Indiquez au moins une adresse e-mail ou un numéro de téléphone.",
+    "summary": "Certaines réponses demandent votre attention.",
+    "loadError": "Le questionnaire n'a pas pu être chargé. Rechargez la page."
   }
 }
