@@ -239,6 +239,8 @@ formulations restent à valider par Corentin (ou par un professionnel).
 node tools/check-i18n.mjs
 ```
 
+Trois vérificateurs autonomes: `check-i18n.mjs` (traductions), `check-security.mjs` (motifs dangereux), `check-a11y.mjs` (contrastes et structure).
+
 Le script compare chaque langue à l'anglais, signale les clés manquantes ou
 inconnues, et vérifie que toutes les clés utilisées dans le HTML existent.
 Il n'ajoute aucune dépendance et n'est jamais déployé.
@@ -270,7 +272,7 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
 - [x] Étape 6 — Pages légales et confidentialité (TODO à compléter)
 - [x] Étape 7 — Sécurité (CSP finale, revue du code, liste de vérification)
 - [x] Étape 8 — Autres langues (es, de, it, pt)
-- [ ] Étape 9 — Tests et finitions
+- [x] Étape 9 — Tests et finitions (voir `docs/tests.md`)
 - [ ] Étape 10 — Déploiement
 
 ## Note de développement
