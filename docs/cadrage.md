@@ -78,7 +78,28 @@ sécurité de l'étape 7.
 - Authentification : GitHub CLI, connexion par navigateur (aucun token dans le chat
   ni dans le dépôt).
 
-## 10. Ce qui reste ouvert
+## 10. Internationalisation (étape 2)
+
+Décidé avec Corentin, en complément de la section 5 :
+
+- **L'anglais est la langue de base.** Le HTML porte le texte anglais balisé
+  (`data-i18n`), remplacé dès le chargement. Le français devient une traduction
+  ordinaire (`data/i18n/fr.json`), pas la langue de référence des fichiers.
+- **Ordre de choix** : `?lang=` dans l'URL → choix mémorisé → langue du navigateur
+  si gérée → anglais. L'URL est partageable (lien vers une version précise).
+- **Si un fichier de traduction ne se charge pas** : la page reste en anglais, sans
+  erreur visible ; un avertissement console suffit au développeur.
+- **`<noscript>` en anglais** : il ne peut pas être traduit sans JavaScript.
+- **Pas de clignotement** : `lang-boot.js` (script classique bloquant, comme
+  `theme-boot.js`) choisit la langue avant le premier rendu et masque la page
+  (`html[data-i18n-pending]`) uniquement pour les visiteurs non anglophones, avec
+  un minuteur de sécurité de 2,5 s qui la révèle si la traduction n'arrive jamais.
+  Aucun script en ligne : la CSP `script-src 'self'` reste valide.
+- **Écart assumé** avec la règle « aucun texte en dur » du brief : le HTML contient
+  l'anglais de secours. Sans cela, la page serait vide sans JavaScript, sans titre
+  ni description pour les moteurs de recherche. Tout le reste vient des JSON.
+
+## 11. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.

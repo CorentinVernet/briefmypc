@@ -32,7 +32,9 @@ tout se passe dans le navigateur.
 │  ├─ css/                 tokens, base, layout, composants
 │  ├─ js/                  thème, application, puis moteur du questionnaire
 │  └─ icons/               icônes SVG auto-hébergées
-├─ data/                   questionnaire, préconfigs, traductions (étapes 2 à 4)
+├─ data/
+│  ├─ i18n/                en.json (langue de base), fr.json, puis es/de/it/pt
+│  └─ …                   questionnaire et préconfigs (étapes 3 et 4)
 ├─ docs/                   cadrage, sécurité, déploiement
 ├─ tools/                  scripts de vérification locaux (non déployés)
 └─ README.md
@@ -60,12 +62,60 @@ Puis ouvrir <http://localhost:8000>.
 ## Conventions
 
 - Code, commentaires, noms de variables et de fichiers, clés JSON : **anglais**.
-- Textes affichés : jamais en dur dans le HTML ou le JS, toujours via les fichiers de traduction (à partir de l'étape 2).
+- Textes affichés : jamais en dur dans le JS, toujours via les fichiers de traduction.
+  Seule exception assumée : le HTML porte le **texte anglais de base** (voir ci-dessous).
 - CSS : variables dans `tokens.css`, aucun style en ligne (la CSP l'interdit).
 - JS : modules ES, `textContent` pour toute donnée utilisateur, jamais `innerHTML`.
 - Commits : anglais, [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`), une intention par commit.
 - Branche principale : `main`. Pas de force push, jamais de secret dans le dépôt.
+
+## Internationalisation
+
+L'**anglais est la langue de base** : le HTML contient le texte anglais balisé
+(`data-i18n`), remplacé dès le chargement par la langue du visiteur. Le français
+est une traduction comme les autres (`data/i18n/fr.json`).
+
+Ordre de choix de la langue :
+
+1. `?lang=xx` dans l'URL (lien partageable) ;
+2. le choix mémorisé dans le navigateur ;
+3. la langue du navigateur si elle est gérée ;
+4. l'anglais.
+
+Comportements garantis :
+
+- si un fichier de traduction manque ou ne se charge pas, la page reste en anglais,
+  sans message d'erreur visible (avertissement dans la console uniquement) ;
+- l'attribut `lang` de `<html>` suit la langue appliquée ;
+- `<noscript>` est en anglais : il ne peut pas être traduit sans JavaScript ;
+- les nombres, dates et montants passent par `Intl` (`formatNumber`, `formatDate`,
+  `formatCurrency` dans `assets/js/i18n.js`).
+
+**Pas de clignotement d'anglais.** Deux scripts classiques chargés dans `<head>`
+(`theme-boot.js`, `lang-boot.js`) s'exécutent avant le premier rendu : ils
+appliquent le thème et choisissent la langue. Si le visiteur a besoin d'une autre
+langue que l'anglais, `lang-boot.js` masque la page (`html[data-i18n-pending]`)
+le temps de la traduction, puis `i18n.js` la révèle. Un minuteur de sécurité de
+2,5 s la révèle de toute façon si le module ne s'exécute pas : jamais d'écran
+blanc. Aucun script en ligne, donc la CSP reste intacte.
+
+Ajouter une langue :
+
+1. créer `data/i18n/xx.json` en copiant les clés de `en.json` ;
+2. ajouter `"xx"` dans `SUPPORTED_LANGUAGES`, à la fois dans `assets/js/i18n.js`
+   et dans `assets/js/lang-boot.js` (les deux listes doivent rester identiques) ;
+3. lancer `node tools/check-i18n.mjs` pour vérifier que les clés sont complètes.
+
+## Vérifier les traductions
+
+```powershell
+node tools/check-i18n.mjs
+```
+
+Le script compare chaque langue à l'anglais, signale les clés manquantes ou
+inconnues, et vérifie que toutes les clés utilisées dans le HTML existent.
+Il n'ajoute aucune dépendance et n'est jamais déployé.
 
 ## Sécurité (en place dès l'étape 1)
 
@@ -80,7 +130,7 @@ Puis ouvrir <http://localhost:8000>.
 
 - [x] Étape 0 — Cadrage (voir `docs/cadrage.md`)
 - [x] Étape 1 — Squelette du projet
-- [ ] Étape 2 — Internationalisation
+- [x] Étape 2 — Internationalisation (anglais de base + français)
 - [ ] Étape 3 — Moteur du questionnaire
 - [ ] Étape 4 — Contenu du questionnaire (étapes A à H)
 - [ ] Étape 5 — Récapitulatif et exports
@@ -92,5 +142,6 @@ Puis ouvrir <http://localhost:8000>.
 
 ## Note de développement
 
-Les textes de l'accueil sont provisoires et en français, en attendant le mécanisme
-de traduction de l'étape 2. Ils seront déplacés dans `data/i18n/fr.json`.
+Ajouter une langue ne demande aucune modification du HTML : un fichier JSON de
+plus, deux listes de codes à compléter, et `node tools/check-i18n.mjs` pour
+vérifier. L'espagnol, l'allemand, l'italien et le portugais arrivent à l'étape 8.
