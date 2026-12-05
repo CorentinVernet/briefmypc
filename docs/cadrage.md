@@ -150,7 +150,23 @@ Décidé avec Corentin, en complément de la section 5 :
 - **Mentions** : date de création et « Document de besoins, non contractuel ».
 - Les textes juridiques définitifs et les `TODO(Corentin)` restent pour l'étape 6.
 
-## 13. Ce qui reste ouvert
+## 13. Pages légales et confidentialité (étape 6)
+
+- Deux pages statiques (`privacy.html`, `legal.html`) plutôt que des routes en
+  `#`, pour qu'elles soient partageables, indexables et lisibles sans JavaScript.
+- Contenu factuel uniquement : ce qui est stocké, où, combien de temps, ce qui
+  n'est pas fait, comment effacer. Aucun texte juridique rédigé d'office.
+- **Identité validée par Corentin** : éditeur `Corentin VERNET`, contact
+  `corentin.informatique89@gmail.com`, aucune adresse postale publiée.
+- **Hébergeur** : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107,
+  États-Unis.
+- **TODO restants** (visibles sur les pages) : directeur de la publication, durée
+  de conservation des journaux de l'hébergeur, relecture des droits et de la page
+  avant mise en ligne.
+- Le bouton « Effacer toutes mes données » est présent dans le pied de page de
+  toutes les pages, y compris les pages légales.
+
+## 14. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.

@@ -25,7 +25,9 @@ tout se passe dans le navigateur.
 
 ```
 .
-├─ index.html              coquille de l'application (accueil pour l'instant)
+├─ index.html              accueil + questionnaire + récapitulatif (routes en #)
+├─ privacy.html            page Confidentialité
+├─ legal.html              page Mentions légales (avec TODO à compléter)
 ├─ 404.html                page d'erreur
 ├─ _headers                CSP et en-têtes de sécurité (Cloudflare Pages)
 ├─ assets/
@@ -202,6 +204,30 @@ La fiche porte la date de création et la mention « Document de besoins, non
 contractuel ». Aucun HTML n'est construit à partir de la saisie : tout passe par
 `textContent`, y compris dans le récapitulatif.
 
+## Pages légales et confidentialité
+
+Deux pages statiques, accessibles depuis le pied de page de toutes les pages :
+
+- **`privacy.html`** — ce qui est stocké (réponses, thème, langue), où (navigateur),
+  combien de temps (30 jours ou effacement manuel), ce qui n'est pas fait (cookies,
+  statistiques, publicité, compte, requête tierce), ce qu'il advient de la fiche
+  exportée, journaux de l'hébergeur, effacement, droits, contact.
+- **`legal.html`** — éditeur, contact, directeur de la publication, hébergeur
+  (Cloudflare, Inc.), propriété intellectuelle (MIT), données personnelles, cookies.
+
+**Points à compléter par Corentin avant publication** (visibles en pointillés ambre
+sur les pages, balises `TODO(Corentin)`) :
+
+| Emplacement | À fournir |
+|---|---|
+| `legal.html` — directeur de la publication | nom à afficher |
+| `privacy.html` — journaux de l'hébergeur | durée de conservation à confirmer |
+| `privacy.html` — droits | relecture de la formulation |
+| `legal.html` — bas de page | relecture générale avant mise en ligne |
+
+Aucun texte juridique n'a été rédigé d'office : la structure est là, les
+formulations restent à valider par Corentin (ou par un professionnel).
+
 ## Vérifier les traductions
 
 ```powershell
@@ -229,7 +255,7 @@ Il n'ajoute aucune dépendance et n'est jamais déployé.
 - [x] Étape 3 — Moteur du questionnaire (moteur + étapes de démonstration)
 - [x] Étape 4 — Contenu du questionnaire (étapes A à G, aides, préconfigs)
 - [x] Étape 5 — Récapitulatif et exports (PDF, impression, e-mail, copie, effacement)
-- [ ] Étape 6 — Pages légales et confidentialité
+- [x] Étape 6 — Pages légales et confidentialité (TODO à compléter)
 - [ ] Étape 7 — Sécurité et revue finale
 - [ ] Étape 8 — Autres langues
 - [ ] Étape 9 — Tests et finitions
