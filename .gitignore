@@ -16,3 +16,6 @@ node_modules/
 
 # Local static server caches
 .cache/
+
+# Local assistant/tooling state (never part of the project)
+.dsh/
