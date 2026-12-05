@@ -25,6 +25,14 @@ blockquote {
   margin: 0;
 }
 
+/* The HTML carries English as the base language. For visitors who need another
+   language, the page stays hidden until the translations are applied, so they
+   never see a flash of English. A safety timer in lang-boot.js reveals it anyway
+   if the translation module never runs. */
+html[data-i18n-pending] body {
+  visibility: hidden;
+}
+
 body {
   min-height: 100vh;
   display: flex;
