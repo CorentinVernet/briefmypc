@@ -135,7 +135,22 @@ Décidé avec Corentin, en complément de la section 5 :
 - **Types de champs ajoutés** : `boolean` (case unique, ex. « aucun périphérique »),
   `preset` (cartes de choix), `notice` (bloc d'information non répondable).
 
-## 12. Ce qui reste ouvert
+## 12. Récapitulatif et exports (étape 5)
+
+- **Route `#/summary`**, atteinte via « Terminer » à la dernière étape. Une section
+  par étape, un lien « Modifier » par section, valeurs traduites et formatées.
+- **PDF** : `window.print()` + `assets/css/print.css` (jamais chargée à l'écran).
+  Le titre du document est remplacé le temps de l'impression par
+  `briefmypc-sheet-AAAA-MM-JJ`, donc aucun nom de client dans le fichier exporté.
+- **E-mail** : `mailto:` vide, sujet et corps encodés, sans adresse de monteur en
+  dur. Limite expliquée à l'utilisateur : le PDF doit être téléchargé puis joint.
+- **Copie** : API presse-papiers avec repli `execCommand`.
+- **Effacement** : bouton dans la fiche et dans le pied de page, confirmation
+  native, purge du `localStorage`, retour à l'accueil.
+- **Mentions** : date de création et « Document de besoins, non contractuel ».
+- Les textes juridiques définitifs et les `TODO(Corentin)` restent pour l'étape 6.
+
+## 13. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.

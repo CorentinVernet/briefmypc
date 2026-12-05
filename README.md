@@ -29,7 +29,7 @@ tout se passe dans le navigateur.
 ├─ 404.html                page d'erreur
 ├─ _headers                CSP et en-têtes de sécurité (Cloudflare Pages)
 ├─ assets/
-│  ├─ css/                 tokens, base, layout, composants, formulaire
+│  ├─ css/                 tokens, base, layout, composants, formulaire, fiche, impression
 │  ├─ js/                  thème, i18n, routeur, stockage, moteur du questionnaire
 │  └─ icons/               icônes SVG auto-hébergées
 ├─ data/
@@ -185,6 +185,23 @@ Les valeurs sont **provisoires** (celles du brief) et doivent être validées pa
 monteur avant publication ; elles se modifient dans ce seul fichier, sans toucher
 au code ni aux traductions.
 
+## Récapitulatif et exports (étape H)
+
+La route `#/summary` affiche la fiche : une section par étape, chaque valeur
+traduite (options, préconfigs, montants, écrans), avec un lien « Modifier » qui
+ramène directement à l'étape concernée.
+
+| Action | Fonctionnement |
+|---|---|
+| **Imprimer / PDF** | `window.print()` avec une feuille de style d'impression dédiée (`print.css`, chargée en `media="print"`) : A4, noir sur blanc, sans fond ni image. Le titre du document devient `briefmypc-sheet-AAAA-MM-JJ` le temps de l'impression, d'où un nom de fichier **sans donnée personnelle**. |
+| **E-mail** | lien `mailto:` sans destinataire, sujet et corps encodés via `encodeURIComponent`. L'utilisateur est averti que le PDF n'est pas joint. |
+| **Copier le texte** | `navigator.clipboard.writeText`, avec repli sur `execCommand("copy")` si l'API n'est pas disponible. |
+| **Effacer mes données** | bouton dans la fiche **et** dans le pied de page, avec confirmation native, puis purge du `localStorage` et retour à l'accueil. |
+
+La fiche porte la date de création et la mention « Document de besoins, non
+contractuel ». Aucun HTML n'est construit à partir de la saisie : tout passe par
+`textContent`, y compris dans le récapitulatif.
+
 ## Vérifier les traductions
 
 ```powershell
@@ -211,7 +228,7 @@ Il n'ajoute aucune dépendance et n'est jamais déployé.
 - [x] Étape 2 — Internationalisation (anglais de base + français)
 - [x] Étape 3 — Moteur du questionnaire (moteur + étapes de démonstration)
 - [x] Étape 4 — Contenu du questionnaire (étapes A à G, aides, préconfigs)
-- [ ] Étape 5 — Récapitulatif et exports
+- [x] Étape 5 — Récapitulatif et exports (PDF, impression, e-mail, copie, effacement)
 - [ ] Étape 6 — Pages légales et confidentialité
 - [ ] Étape 7 — Sécurité et revue finale
 - [ ] Étape 8 — Autres langues
