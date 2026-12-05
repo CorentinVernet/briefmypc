@@ -14,19 +14,22 @@ import { initRouter, parseRoute, replaceRoute } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
 
 const DATA_URL = "data/questionnaire.json";
+const PRESETS_URL = "data/presets.json";
 const SAVE_DELAY_MS = 250;
 
 const state = {
   steps: [],
   answers: {},
-  currentStepId: null
+  currentStepId: null,
+  presets: [],
+  presetsUpdatedAt: null
 };
 
 /** @type {Record<string, HTMLElement | null>} */
 const dom = {};
 
 let saveTimer = 0;
-/** @type {Array<{ field: object, path: string, section: object, wrapper: HTMLElement }>} */
+/** @type {Array<{ field: object, path: string, section: object, step: object, wrapper: HTMLElement }>} */
 let renderedFields = [];
 
 function cacheDom() {
@@ -52,6 +55,95 @@ function getAnswer(path) {
 function setAnswer(path, patch) {
   state.answers[path] = { ...getAnswer(path), ...patch };
   scheduleSave();
+  refreshVisibility();
+}
+
+/**
+ * Evaluates a `showIf` condition against the current answers.
+ * Supported clauses: `in`, `equals`, `not`, `containsAny`, combined with `any`.
+ */
+function isVisible(field, step, section) {
+  const condition = field.showIf;
+  if (!condition) {
+    return true;
+  }
+
+  const clauses = Array.isArray(condition.any) ? condition.any : [condition];
+
+  return clauses.some((clause) => {
+    const answer = getAnswer(`${step.id}.${section.id}.${clause.field}`);
+    const value = answer.value;
+
+    if ("not" in clause) {
+      return value !== clause.not;
+    }
+    if ("equals" in clause) {
+      return value === clause.equals;
+    }
+    if (Array.isArray(value)) {
+      if (Array.isArray(clause.containsAny)) {
+        return clause.containsAny.some((item) => value.includes(item));
+      }
+      if (Array.isArray(clause.in)) {
+        return value.some((item) => clause.in.includes(item));
+      }
+      return false;
+    }
+    if (Array.isArray(clause.in)) {
+      return clause.in.includes(value);
+    }
+    if (Array.isArray(clause.containsAny)) {
+      return clause.containsAny.includes(value);
+    }
+    return false;
+  });
+}
+
+/** Hides or shows the fields whose condition changed, without re-rendering. */
+function refreshVisibility() {
+  for (const rendered of renderedFields) {
+    if (!rendered.field.showIf) {
+      continue;
+    }
+    const visible = isVisible(rendered.field, rendered.step, rendered.section);
+    if (rendered.wrapper.hidden === visible) {
+      rendered.wrapper.hidden = !visible;
+      if (!visible) {
+        setFieldError(rendered.wrapper, null);
+      }
+    }
+  }
+}
+
+/**
+ * Copies a preset into the target step, only where the visitor has not answered
+ * yet: changing a preset never overwrites a deliberate choice.
+ */
+function applyPreset(presetId, targetStepId) {
+  if (!targetStepId) {
+    return;
+  }
+  const preset = state.presets.find((item) => item.id === presetId);
+  const step = state.steps.find((item) => item.id === targetStepId);
+  if (!preset || !step) {
+    return;
+  }
+
+  for (const section of step.sections ?? []) {
+    for (const field of section.fields ?? []) {
+      const value = preset.values?.[field.id];
+      if (value === undefined) {
+        continue;
+      }
+      const path = `${step.id}.${section.id}.${field.id}`;
+      const existing = getAnswer(path);
+      const untouched =
+        existing.value === undefined || existing.value === "" || existing.unknown === true;
+      if (untouched) {
+        setAnswer(path, { value, unknown: false });
+      }
+    }
+  }
 }
 
 function scheduleSave() {
@@ -69,15 +161,32 @@ function findStepIndex(stepId) {
 
 async function loadData() {
   try {
-    const response = await fetch(DATA_URL, { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const [questionnaireResponse, presetsResponse] = await Promise.all([
+      fetch(DATA_URL, { cache: "no-cache" }),
+      fetch(PRESETS_URL, { cache: "no-cache" }).catch(() => null)
+    ]);
+
+    if (!questionnaireResponse.ok) {
+      throw new Error(`HTTP ${questionnaireResponse.status}`);
     }
-    const data = await response.json();
+
+    const data = await questionnaireResponse.json();
     if (!Array.isArray(data.steps) || data.steps.length === 0) {
       throw new Error("No steps defined");
     }
     state.steps = data.steps;
+
+    // The preset list is optional: without it the visitor can still answer freely.
+    if (presetsResponse?.ok) {
+      try {
+        const presetsData = await presetsResponse.json();
+        state.presets = Array.isArray(presetsData.presets) ? presetsData.presets : [];
+        state.presetsUpdatedAt = presetsData.updatedAt ?? null;
+      } catch {
+        state.presets = [];
+      }
+    }
+
     return true;
   } catch (error) {
     console.warn("[questionnaire] Could not load the questionnaire.", error);
@@ -144,13 +253,19 @@ function renderStep(index) {
         get: () => getAnswer(path),
         set: (patch) => setAnswer(path, patch)
       };
-      const wrapper = renderField(field, path, api);
+      const wrapper = renderField(field, path, api, {
+        presets: state.presets,
+        presetsUpdatedAt: state.presetsUpdatedAt,
+        onPresetChosen: (presetId) => applyPreset(presetId, field.applyToStep)
+      });
       sectionEl.append(wrapper);
-      renderedFields.push({ field, path, section, wrapper });
+      renderedFields.push({ field, path, section, step, wrapper });
     }
 
     dom.content.append(sectionEl);
   }
+
+  refreshVisibility();
 
   dom.progressBar.max = state.steps.length;
   dom.progressBar.value = index + 1;
@@ -209,6 +324,9 @@ function validateCurrentStep() {
   let firstInvalid = null;
 
   for (const rendered of renderedFields) {
+    if (rendered.wrapper.hidden) {
+      continue;
+    }
     const error = validateField(rendered.field, getAnswer(rendered.path));
     setFieldError(rendered.wrapper, error);
     if (error && !firstInvalid) {

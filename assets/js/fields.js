@@ -10,7 +10,7 @@
  * counts as answered for validation.
  */
 
-import { t, tRaw } from "./i18n.js";
+import { t, tRaw, formatCurrency, formatDate } from "./i18n.js";
 
 /**
  * Tiny DOM helper.
@@ -429,6 +429,89 @@ function repeatControl(field, path, api) {
   return container;
 }
 
+function booleanControl(field, path, api, describedBy) {
+  const inputId = idFromPath(path);
+  return createElement("div", { class: "choice choice--standalone" }, [
+    createElement("input", {
+      class: "choice__input",
+      type: "checkbox",
+      id: inputId,
+      checked: api.get().value === true,
+      "aria-describedby": describedBy || null,
+      onChange: (event) => api.set({ value: event.target.checked, unknown: false })
+    }),
+    createElement("label", { class: "choice__label", for: inputId, text: t(field.labelKey) })
+  ]);
+}
+
+function presetControl(field, path, api, options) {
+  const presets = Array.isArray(options.presets) ? options.presets : [];
+  const current = api.get().value;
+  const container = createElement("div", { class: "presets" });
+
+  const addCard = (id, title, summary, details) => {
+    const inputId = `${idFromPath(path)}-${id}`;
+    const card = createElement("div", { class: `preset${current === id ? " preset--selected" : ""}` }, [
+      createElement("div", { class: "preset__head" }, [
+        createElement("input", {
+          class: "choice__input",
+          type: "radio",
+          id: inputId,
+          name: path,
+          value: id,
+          checked: current === id,
+          onChange: () => {
+            api.set({ value: id, unknown: false });
+            if (typeof options.onPresetChosen === "function") {
+              options.onPresetChosen(id);
+            }
+          }
+        }),
+        createElement("label", { class: "preset__label", for: inputId, text: title })
+      ]),
+      createElement("p", { class: "preset__summary", text: summary })
+    ]);
+
+    if (details) {
+      card.append(details);
+    }
+    container.append(card);
+  };
+
+  for (const preset of presets) {
+    addCard(
+      preset.id,
+      t(preset.nameKey),
+      t(preset.summaryKey),
+      preset.budgetMin !== undefined && preset.budgetMax !== undefined
+        ? createElement("p", {
+            class: "preset__budget",
+            text: t("presets.range", {
+              min: formatCurrency(preset.budgetMin),
+              max: formatCurrency(preset.budgetMax)
+            })
+          })
+        : null
+    );
+  }
+
+  if (field.allowCustom) {
+    addCard("custom", t("steps.preset.custom"), t("steps.preset.customSummary"), null);
+  }
+
+  if (options.presetsUpdatedAt) {
+    container.append(
+      createElement("p", {
+        class: "presets__meta",
+        text: t("presets.updatedOn", { date: formatDate(options.presetsUpdatedAt) })
+      })
+    );
+  }
+  container.append(createElement("p", { class: "presets__warning", text: t("presets.warning") }));
+
+  return container;
+}
+
 /**
  * Renders one field, including its label, help, control and error slot.
  * @param {object} field
@@ -437,6 +520,11 @@ function repeatControl(field, path, api) {
  * @param {{ compact?: boolean, hideUnknown?: boolean }} [options]
  */
 export function renderField(field, path, api, options = {}) {
+  // Notice blocks are plain information, not answers.
+  if (field.type === "notice") {
+    return createElement("p", { class: "notice", text: t(field.textKey) });
+  }
+
   const inputId = idFromPath(path);
   const helpId = `${inputId}-help`;
   const errorId = `${inputId}-error`;
@@ -449,6 +537,7 @@ export function renderField(field, path, api, options = {}) {
 
   const labelText = t(field.labelKey);
   const isGroup = field.type === "radio" || field.type === "checkbox-group";
+  const inlineLabel = field.type === "boolean";
   let group = null;
 
   if (isGroup) {
@@ -456,7 +545,7 @@ export function renderField(field, path, api, options = {}) {
       createElement("legend", { class: "field__label", text: labelText })
     ]);
     wrapper.append(group);
-  } else {
+  } else if (!inlineLabel) {
     wrapper.append(createElement("label", { class: "field__label", for: inputId, text: labelText }));
   }
 
@@ -510,6 +599,12 @@ export function renderField(field, path, api, options = {}) {
       break;
     case "repeat":
       control = repeatControl(field, path, api);
+      break;
+    case "boolean":
+      control = booleanControl(field, path, api, describedBy);
+      break;
+    case "preset":
+      control = presetControl(field, path, api, options);
       break;
     default:
       control = createElement("p", { class: "field__error", text: `Unknown field type: ${field.type}` });

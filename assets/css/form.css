@@ -284,6 +284,67 @@
   font-size: var(--text-sm);
 }
 
+/* Preset chooser */
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.preset {
+  padding: var(--space-4);
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.preset--selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent) inset;
+}
+
+.preset__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.preset__label {
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.preset__summary {
+  margin-block-start: var(--space-2);
+  margin-inline-start: 2.35rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.preset__budget {
+  margin-block-start: var(--space-2);
+  margin-inline-start: 2.35rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+.presets__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.presets__warning {
+  font-size: var(--text-sm);
+  color: var(--color-secondary);
+}
+
+/* Single checkbox that carries its own label */
+
+.choice--standalone {
+  padding: var(--space-2) 0;
+}
+
 /* Generic notices */
 
 .notice {
