@@ -112,6 +112,19 @@ function interpolate(text, variables) {
 }
 
 /**
+ * Returns a raw value (object, array…) for keys that are not plain text,
+ * such as option lists. No plural handling, no interpolation.
+ * @param {string} key
+ */
+export function tRaw(key) {
+  const value = lookup(activeMessages, key);
+  if (value !== undefined) {
+    return value;
+  }
+  return lookup(fallbackMessages, key);
+}
+
+/**
  * Translates a key.
  * Supports plural objects ({ "one": "…", "other": "…" }) through `count`.
  * @param {string} key
