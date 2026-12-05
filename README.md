@@ -45,16 +45,17 @@ serveur HTTP local. Deux options sans rien installer de lourd :
 
 ```powershell
 # Option A — Python (souvent déjà présent)
-python -m http.server 8080
+python -m http.server 8000
 
 # Option B — Node.js
-npx --yes serve@latest -l 8080 .
+npx --yes serve@latest -l 8000 .
 ```
 
-Puis ouvrir <http://localhost:8080>.
+Puis ouvrir <http://localhost:8000>.
 
-> Le serveur local ne sert qu'au développement. Il n'y a **aucune** requête
-> vers un tiers : vérifiable dans l'onglet « Réseau » du navigateur.
+> Si le port 8000 est déjà occupé, prenez-en un autre (`8090` par exemple).
+> Le serveur local ne sert qu'au développement : il n'y a **aucune** requête
+> vers un tiers, vérifiable dans l'onglet « Réseau » du navigateur.
 
 ## Conventions
 
