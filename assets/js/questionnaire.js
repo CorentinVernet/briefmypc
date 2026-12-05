@@ -534,7 +534,13 @@ export function clearAllData(options = {}) {
   if (dom.announcer) {
     dom.announcer.textContent = t("summary.cleared");
   }
-  window.location.hash = "#/";
+
+  if (dom.form) {
+    window.location.hash = "#/";
+  } else {
+    // On a legal page there is nothing left to show: reload the empty page.
+    window.location.reload();
+  }
   return true;
 }
 
@@ -631,6 +637,10 @@ function handleRoute(route) {
  */
 export async function initQuestionnaire() {
   cacheDom();
+
+  // The footer button exists on every page, including the legal ones.
+  dom.footerClear?.addEventListener("click", () => clearAllData());
+
   if (!dom.questionnaire || !dom.content || !dom.form) {
     return;
   }
@@ -667,7 +677,6 @@ export async function initQuestionnaire() {
   dom.copy?.addEventListener("click", copySummary);
   dom.email?.addEventListener("click", sendByEmail);
   dom.clear?.addEventListener("click", () => clearAllData());
-  dom.footerClear?.addEventListener("click", () => clearAllData());
 
   document.addEventListener("i18n:change", () => {
     const index = findStepIndex(state.currentStepId ?? "");
