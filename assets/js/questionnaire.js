@@ -231,7 +231,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
   renderedFields = [];
   dom.content.replaceChildren();
 
-  const heading = createElement("h2", {
+  const heading = createElement("h1", {
     class: "step__title",
     id: "step-title",
     tabindex: "-1",
@@ -251,7 +251,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
     });
 
     if (section.titleKey) {
-      sectionEl.append(createElement("h3", { class: "step__section-title", id: sectionId, text: t(section.titleKey) }));
+      sectionEl.append(createElement("h2", { class: "step__section-title", id: sectionId, text: t(section.titleKey) }));
     }
 
     for (const field of section.fields ?? []) {
@@ -427,7 +427,7 @@ function renderSummary({ focus = true } = {}) {
 
   container.replaceChildren(
     createElement("div", { class: "summary__head" }, [
-      createElement("h2", { class: "summary__title", tabindex: "-1", text: t("summary.title") }),
+      createElement("h1", { class: "summary__title", tabindex: "-1", text: t("summary.title") }),
       createElement("p", {
         class: "summary__meta",
         text: t("summary.createdOn", { date: formatDate(new Date()) })
@@ -456,7 +456,7 @@ function renderSummary({ focus = true } = {}) {
     container.append(
       createElement("section", { class: "summary__section" }, [
         createElement("div", { class: "summary__section-head" }, [
-          createElement("h3", { class: "summary__section-title", text: t(step.titleKey) }),
+          createElement("h2", { class: "summary__section-title", text: t(step.titleKey) }),
           createElement("a", {
             class: "summary__edit",
             href: `#/step/${step.id}`,
