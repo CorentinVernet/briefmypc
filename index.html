@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefMyPC — la fiche de besoins pour votre monteur PC</title>
+  <meta name="description" content="Décrivez vos besoins informatiques en quelques minutes et obtenez une fiche claire à remettre à votre monteur ou à votre boutique. Gratuit, sans compte, sans envoi de données.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0F766E">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Classic (non-deferred) script: applies the stored theme before the first paint. -->
+  <script src="assets/js/theme-boot.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M11 9h6.2a5 5 0 0 1 0 10H11z" fill="none" stroke="#FBFCFB" stroke-width="2.4" stroke-linejoin="round"></path>
+          <path d="M11 19v4" fill="none" stroke="#FBFCFB" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand__name">BriefMyPC</span>
+      </a>
+
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+          <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span class="theme-toggle__label" data-theme-label>Thème sombre</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="hero__eyebrow">Fiche de besoins · PC fixe</p>
+        <h1 class="hero__title">Décrivez votre PC idéal, sans jargon technique.</h1>
+        <p class="hero__lead">
+          Répondez à un questionnaire simple sur vos usages. Vous obtenez une fiche claire
+          à remettre à votre monteur ou à votre boutique informatique.
+        </p>
+
+        <div class="hero__actions">
+          <button class="button button--primary" type="button" disabled aria-describedby="start-note">
+            Commencer la fiche
+          </button>
+          <p class="hero__note" id="start-note">
+            Le questionnaire arrive à la prochaine étape du développement.
+          </p>
+        </div>
+
+        <ul class="hero__facts">
+          <li>Gratuit</li>
+          <li>Sans compte</li>
+          <li>Vos réponses restent dans votre navigateur</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <h2 class="section__title" id="how-title">Comment ça marche</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="card__step">1</p>
+            <h3 class="card__title">Décrivez vos besoins</h3>
+            <p class="card__text">
+              Usage, niveau de performance attendu, stockage, silence, encombrement, budget :
+              des questions compréhensibles, avec une aide sur chaque point.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card__step">2</p>
+            <h3 class="card__title">Recevez une fiche claire</h3>
+            <p class="card__text">
+              Une synthèse en PDF ou sur papier, structurée, avec vos coordonnées et vos choix,
+              sans aucune référence de composant imposée.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card__step">3</p>
+            <h3 class="card__title">Donnez-la à votre monteur</h3>
+            <p class="card__text">
+              Votre interlocuteur gagne du temps et vous propose un devis adapté,
+              avec ses pièces, ses prix et ses délais.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-labelledby="privacy-title">
+      <div class="container">
+        <h2 class="section__title" id="privacy-title">Vos données restent chez vous</h2>
+        <p class="privacy__text">
+          Vos réponses restent dans votre navigateur. Elles ne sont envoyées à personne
+          et personne d'autre ne peut y accéder. Vous décidez de ce que vous exportez
+          et à qui vous le donnez.
+        </p>
+        <p class="privacy__meta">
+          Aucun compte, aucun cookie, aucune statistique, aucune publicité.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">BriefMyPC</p>
+      <p class="site-footer__text">
+        Site statique et gratuit. Aucune donnée n'est transmise à un serveur.
+      </p>
+      <!-- Les pages « Confidentialité » et « Mentions légales » arrivent à l'étape 6. -->
+    </div>
+  </footer>
+</body>
+</html>
