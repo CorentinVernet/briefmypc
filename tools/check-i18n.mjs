@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * Development helper (never deployed): checks the translation files.
+ * Development helper (never deployed): checks the translation files and the
+ * links between data files and translations.
  *
  *   node tools/check-i18n.mjs
  *
  * - every language file must parse;
  * - every language must have exactly the same keys as the base language;
- * - every key used in the HTML (data-i18n / data-i18n-attr) must exist.
+ * - every key used in the HTML (data-i18n / data-i18n-attr) must exist;
+ * - every key referenced by data/*.json (labelKey, helpKey, optionsKey…) must exist.
  *
  * Exit code 1 on any problem, so it can be wired into a future CI check.
  */
@@ -16,9 +18,20 @@ import path from "node:path";
 
 const BASE_LANGUAGE = "en";
 const I18N_DIR = path.join(process.cwd(), "data", "i18n");
+const DATA_DIR = path.join(process.cwd(), "data");
 const HTML_FILES = ["index.html", "404.html"];
+const KEY_PROPERTIES = [
+  "labelKey",
+  "helpKey",
+  "optionsKey",
+  "textKey",
+  "nameKey",
+  "summaryKey",
+  "titleKey",
+  "introKey",
+  "unitKey"
+];
 
-/** Flattens nested translation objects into dotted keys. */
 function flatten(value, prefix = "", result = {}) {
   for (const [key, child] of Object.entries(value)) {
     const dotted = prefix ? `${prefix}.${key}` : key;
@@ -54,6 +67,13 @@ if (!base) {
 }
 
 const baseKeys = new Set(Object.keys(base));
+const pluralGroups = new Set();
+for (const key of baseKeys) {
+  const parts = key.split(".");
+  parts.pop();
+  pluralGroups.add(parts.join("."));
+}
+
 let problems = 0;
 
 for (const [code, messages] of Object.entries(languages)) {
@@ -66,19 +86,19 @@ for (const [code, messages] of Object.entries(languages)) {
 
   if (missing.length > 0) {
     problems += missing.length;
-    console.error(`✗ ${code}: ${missing.length} missing key(s): ${missing.join(", ")}`);
+    console.error(`✗ ${code}: ${missing.length} missing key(s): ${missing.slice(0, 10).join(", ")}`);
   }
   if (extra.length > 0) {
     problems += extra.length;
-    console.error(`✗ ${code}: ${extra.length} unknown key(s): ${extra.join(", ")}`);
+    console.error(`✗ ${code}: ${extra.length} unknown key(s): ${extra.slice(0, 10).join(", ")}`);
   }
   if (missing.length === 0 && extra.length === 0) {
     console.log(`✓ ${code}: ${keys.size} keys, in sync with ${BASE_LANGUAGE}`);
   }
 }
 
-// Keys used by the HTML must exist in the base language.
-const usedInHtml = new Set();
+/** Keys referenced from the HTML or the data files. */
+const usedKeys = new Set();
 
 for (const file of HTML_FILES) {
   let html;
@@ -87,36 +107,68 @@ for (const file of HTML_FILES) {
   } catch {
     continue;
   }
-
   for (const match of html.matchAll(/data-i18n="([^"]+)"/g)) {
-    usedInHtml.add(match[1]);
+    usedKeys.add(match[1]);
   }
   for (const match of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
     for (const pair of match[1].split(";")) {
       const key = pair.split(":")[1]?.trim();
       if (key) {
-        usedInHtml.add(key);
+        usedKeys.add(key);
       }
     }
   }
 }
 
-const unknownInHtml = [...usedInHtml].filter((key) => !baseKeys.has(key));
-if (unknownInHtml.length > 0) {
-  problems += unknownInHtml.length;
-  console.error(`✗ HTML uses key(s) missing from ${BASE_LANGUAGE}: ${unknownInHtml.join(", ")}`);
+/** Walks any JSON value and collects translation keys found in known properties. */
+function collectKeys(value) {
+  if (Array.isArray(value)) {
+    value.forEach(collectKeys);
+    return;
+  }
+  if (!value || typeof value !== "object") {
+    return;
+  }
+  for (const [property, child] of Object.entries(value)) {
+    if (KEY_PROPERTIES.includes(property) && typeof child === "string") {
+      usedKeys.add(child);
+    } else if (property === "optionsKey" && typeof child === "string") {
+      usedKeys.add(child);
+    } else {
+      collectKeys(child);
+    }
+  }
+}
+
+const dataFiles = (await readdir(DATA_DIR)).filter((file) => file.endsWith(".json"));
+
+for (const file of dataFiles) {
+  try {
+    collectKeys(JSON.parse(await readFile(path.join(DATA_DIR, file), "utf8")));
+  } catch (error) {
+    problems += 1;
+    console.error(`✗ data/${file}: invalid JSON (${error.message})`);
+  }
+}
+
+const unknownKeys = [...usedKeys].filter((key) => !baseKeys.has(key) && !pluralGroups.has(key));
+if (unknownKeys.length > 0) {
+  problems += unknownKeys.length;
+  console.error(`✗ ${unknownKeys.length} key(s) used but missing from ${BASE_LANGUAGE}: ${unknownKeys.join(", ")}`);
 }
 
 const unused = [...baseKeys].filter(
-  (key) => !usedInHtml.has(key) && !key.startsWith("meta.")
+  (key) => !usedKeys.has(key) && !key.startsWith("meta.") && !pluralGroups.has(key)
 );
 if (unused.length > 0) {
-  console.log(`ℹ ${unused.length} key(s) defined but not used in the HTML yet: ${unused.join(", ")}`);
+  console.log(`ℹ ${unused.length} key(s) not referenced yet: ${unused.join(", ")}`);
 }
 
 if (problems > 0) {
   console.error(`\n${problems} problem(s) found.`);
   process.exitCode = 1;
 } else {
-  console.log(`\nAll good: ${Object.keys(languages).length} language(s), ${usedInHtml.size} key(s) used in HTML.`);
+  console.log(
+    `\nAll good: ${Object.keys(languages).length} language(s), ${usedKeys.size} referenced key(s), ${dataFiles.length} data file(s).`
+  );
 }
