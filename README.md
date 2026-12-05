@@ -238,14 +238,21 @@ Le script compare chaque langue à l'anglais, signale les clés manquantes ou
 inconnues, et vérifie que toutes les clés utilisées dans le HTML existent.
 Il n'ajoute aucune dépendance et n'est jamais déployé.
 
-## Sécurité (en place dès l'étape 1)
+## Sécurité
+
+La revue complète, les résultats de tests et la liste de vérification avant
+publication sont dans [`docs/securite.md`](docs/securite.md).
 
 - CSP stricte dans `_headers` : `default-src 'self'`, pas d'`unsafe-inline`, pas d'`unsafe-eval`.
 - `connect-src 'self'` : seule la lecture de `data/*.json` sur le même domaine est
   autorisée ; aucun tiers joignable (écart documenté dans `docs/cadrage.md`).
 - `frame-ancestors 'none'`, `base-uri 'none'`, `X-Content-Type-Options: nosniff`,
-  `Referrer-Policy: no-referrer`, `Permissions-Policy` restrictive, COOP/CORP.
-- HSTS : géré par Cloudflare côté hébergement (à vérifier à l'étape 10).
+  `Referrer-Policy: no-referrer`, `Permissions-Policy` restrictive, COOP/CORP,
+  `X-Permitted-Cross-Domain-Policies: none`.
+- `Strict-Transport-Security: max-age=31536000; includeSubDomains` (Cloudflare peut
+  aussi le gérer dans son tableau de bord).
+- Contrôle automatisé : `node tools/check-security.mjs` (motifs d'injection,
+  scripts/styles en ligne, ressources externes, secrets).
 
 ## Avancement
 
@@ -256,7 +263,7 @@ Il n'ajoute aucune dépendance et n'est jamais déployé.
 - [x] Étape 4 — Contenu du questionnaire (étapes A à G, aides, préconfigs)
 - [x] Étape 5 — Récapitulatif et exports (PDF, impression, e-mail, copie, effacement)
 - [x] Étape 6 — Pages légales et confidentialité (TODO à compléter)
-- [ ] Étape 7 — Sécurité et revue finale
+- [x] Étape 7 — Sécurité (CSP finale, revue du code, liste de vérification)
 - [ ] Étape 8 — Autres langues
 - [ ] Étape 9 — Tests et finitions
 - [ ] Étape 10 — Déploiement
