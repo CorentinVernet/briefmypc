@@ -261,8 +261,22 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
 - Contrôle automatisé : `node tools/check-security.mjs` (motifs d'injection,
   scripts/styles en ligne, ressources externes, secrets).
 
-## Déploiement
+## Référencement (SEO)
 
+- `robots.txt` autorise tout et pointe vers le sitemap.
+- `sitemap.xml` liste les trois pages indexables (`/`, `privacy.html`, `legal.html`).
+  Le questionnaire et la fiche utilisent des routes en `#` : elles ne sont pas
+  des pages distinctes pour un moteur de recherche, c'est volontaire.
+- Chaque page porte une URL canonique, des balises **Open Graph** (titre,
+  description, image 1200 × 630) et une carte Twitter.
+- L'image de partage `assets/img/og.png` est **auto-hébergée** : aucun service
+  externe, conformément à la règle « aucune requête vers un tiers ».
+- Pas de données structurées JSON-LD : elles exigeraient un `<script>` en ligne,
+  que la CSP bloque.
+- Après déploiement : déclarer le site dans Search Console et y soumettre
+  `https://briefmypc.com/sitemap.xml`.
+
+## Déploiement
 La procédure pas à pas (Cloudflare Pages, domaine `briefmypc.com`, HTTPS, mises à jour, retour arrière) est dans [docs/deploiement.md](docs/deploiement.md).
 
 Le site est un dossier statique : aucun build, aucun dossier de sortie à configurer au-delà de la racine du dépôt.
