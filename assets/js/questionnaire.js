@@ -225,7 +225,7 @@ function showLoadError() {
 
 /* ---------- Rendering ---------- */
 
-function renderStep(index) {
+function renderStep(index, { focus = true, scroll = true } = {}) {
   const step = state.steps[index];
   state.currentStepId = step.id;
   renderedFields = [];
@@ -292,12 +292,12 @@ function renderStep(index) {
 
   scheduleSave();
 
-  if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  } else {
+  if (scroll) {
     window.scrollTo(0, 0);
   }
-  heading.focus({ preventScroll: true });
+  if (focus) {
+    heading.focus({ preventScroll: true });
+  }
 }
 
 function showLanding() {
@@ -419,7 +419,7 @@ function buildSummaryText() {
   return lines.join("\n").trimEnd();
 }
 
-function renderSummary() {
+function renderSummary({ focus = true } = {}) {
   const container = dom.summaryContent;
   if (!container) {
     return;
@@ -469,7 +469,9 @@ function renderSummary() {
   }
 
   document.title = `${t("summary.title")} · BriefMyPC`;
-  container.querySelector(".summary__title")?.focus({ preventScroll: true });
+  if (focus) {
+    container.querySelector(".summary__title")?.focus({ preventScroll: true });
+  }
 }
 
 function showSummary() {
@@ -678,10 +680,17 @@ export async function initQuestionnaire() {
   dom.email?.addEventListener("click", sendByEmail);
   dom.clear?.addEventListener("click", () => clearAllData());
 
+  // Every text built by JavaScript must follow a language change too: the
+  // static markup is updated by applyTranslations, the dynamic views are
+  // re-rendered here, without stealing focus or scrolling.
   document.addEventListener("i18n:change", () => {
+    if (dom.summary && !dom.summary.hidden) {
+      renderSummary({ focus: false });
+      return;
+    }
     const index = findStepIndex(state.currentStepId ?? "");
     if (index >= 0) {
-      renderStep(index);
+      renderStep(index, { focus: false, scroll: false });
     }
   });
 
