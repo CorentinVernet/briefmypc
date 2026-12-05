@@ -33,8 +33,18 @@ function getActiveTheme() {
   return getStoredTheme() ?? getSystemTheme();
 }
 
+/**
+ * Reflects the theme on the document.
+ * A null value means "follow the system": the attribute is removed so that the
+ * CSS media query keeps control and adapts live to the operating system.
+ * @param {"light" | "dark" | null} theme
+ */
 function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.setAttribute("data-theme", theme);
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
 }
 
 function toggleTheme() {
@@ -56,7 +66,8 @@ export function initThemeToggle(button, label) {
     label.textContent = isDark ? "Thème clair" : "Thème sombre";
   };
 
-  applyTheme(getActiveTheme());
+  // No stored choice: leave the attribute off, the CSS media query follows the system.
+  applyTheme(getStoredTheme());
   sync();
 
   button.addEventListener("click", () => {
@@ -64,10 +75,9 @@ export function initThemeToggle(button, label) {
     sync();
   });
 
-  // Follow the system live, but only while the visitor has made no explicit choice.
+  // The CSS already reacts to system changes; only the button label needs updating.
   window.matchMedia(DARK_QUERY).addEventListener("change", () => {
     if (getStoredTheme() === null) {
-      applyTheme(getSystemTheme());
       sync();
     }
   });
