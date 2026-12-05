@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "code": "en",
+    "selfName": "English",
+    "title": "BriefMyPC — the requirements sheet for your PC builder",
+    "description": "Describe what you need from a computer in a few minutes and get a clear sheet to hand to your PC builder or local shop. Free, no account, no data sent."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "header": {
+    "language": "Site language",
+    "themeToDark": "Dark theme",
+    "themeToLight": "Light theme"
+  },
+  "hero": {
+    "eyebrow": "Requirements sheet · Desktop PC",
+    "title": "Describe your ideal PC, without the jargon.",
+    "lead": "Answer a few simple questions about what you do with your computer. You get a clear sheet to hand to your PC builder or local shop.",
+    "cta": "Start the sheet",
+    "ctaNote": "The questionnaire arrives in the next development step.",
+    "factFree": "Free",
+    "factNoAccount": "No account",
+    "factLocal": "Your answers stay in your browser"
+  },
+  "how": {
+    "title": "How it works",
+    "step1Title": "Describe what you need",
+    "step1Text": "Usage, expected performance, storage, noise, size, budget: plain questions, with help on every point.",
+    "step2Title": "Get a clear sheet",
+    "step2Text": "A tidy summary as a PDF or on paper, with your details and your choices, and no imposed component reference.",
+    "step3Title": "Hand it to your builder",
+    "step3Text": "They save time and come back with a quote that fits, using their own parts, prices and lead times."
+  },
+  "privacy": {
+    "title": "Your data stays with you",
+    "text": "Your answers stay in your browser. They are not sent to anyone and nobody else can access them. You decide what you export and who you give it to.",
+    "meta": "No account, no cookies, no analytics, no advertising."
+  },
+  "footer": {
+    "brand": "BriefMyPC",
+    "note": "A free, static site. No data is sent to a server."
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page does not exist.",
+    "lead": "The link may be incomplete, or the page has moved.",
+    "back": "Back to the home page"
+  }
+}

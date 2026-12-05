@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "code": "fr",
+    "selfName": "Français",
+    "title": "BriefMyPC — la fiche de besoins pour votre monteur PC",
+    "description": "Décrivez vos besoins informatiques en quelques minutes et obtenez une fiche claire à remettre à votre monteur ou à votre boutique. Gratuit, sans compte, sans envoi de données."
+  },
+  "a11y": {
+    "skipToContent": "Aller au contenu principal"
+  },
+  "header": {
+    "language": "Langue du site",
+    "themeToDark": "Thème sombre",
+    "themeToLight": "Thème clair"
+  },
+  "hero": {
+    "eyebrow": "Fiche de besoins · PC fixe",
+    "title": "Décrivez votre PC idéal, sans jargon technique.",
+    "lead": "Répondez à quelques questions simples sur vos usages. Vous obtenez une fiche claire à remettre à votre monteur ou à votre boutique informatique.",
+    "cta": "Commencer la fiche",
+    "ctaNote": "Le questionnaire arrive à la prochaine étape du développement.",
+    "factFree": "Gratuit",
+    "factNoAccount": "Sans compte",
+    "factLocal": "Vos réponses restent dans votre navigateur"
+  },
+  "how": {
+    "title": "Comment ça marche",
+    "step1Title": "Décrivez vos besoins",
+    "step1Text": "Usage, niveau de performance attendu, stockage, silence, encombrement, budget : des questions compréhensibles, avec une aide sur chaque point.",
+    "step2Title": "Recevez une fiche claire",
+    "step2Text": "Une synthèse en PDF ou sur papier, structurée, avec vos coordonnées et vos choix, sans aucune référence de composant imposée.",
+    "step3Title": "Donnez-la à votre monteur",
+    "step3Text": "Votre interlocuteur gagne du temps et vous propose un devis adapté, avec ses pièces, ses prix et ses délais."
+  },
+  "privacy": {
+    "title": "Vos données restent chez vous",
+    "text": "Vos réponses restent dans votre navigateur. Elles ne sont envoyées à personne et personne d'autre ne peut y accéder. Vous décidez de ce que vous exportez et à qui vous le donnez.",
+    "meta": "Aucun compte, aucun cookie, aucune statistique, aucune publicité."
+  },
+  "footer": {
+    "brand": "BriefMyPC",
+    "note": "Site statique et gratuit. Aucune donnée n'est transmise à un serveur."
+  },
+  "notFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Cette page n'existe pas.",
+    "lead": "Le lien est peut-être incomplet, ou la page a été déplacée.",
+    "back": "Revenir à l'accueil"
+  }
+}
