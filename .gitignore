@@ -1,0 +1,18 @@
+# Operating system junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local tooling and logs
+node_modules/
+*.log
+.env
+.env.*
+
+# Local static server caches
+.cache/
