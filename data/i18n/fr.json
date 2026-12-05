@@ -58,11 +58,6 @@
     "screenNumber": "Écran {number}",
     "addScreen": "Ajouter un écran",
     "removeScreen": "Retirer cet écran",
-    "end": {
-      "title": "Fin de la démonstration",
-      "text": "Le récapitulatif et les exports arrivent à une étape ultérieure du projet.",
-      "home": "Revenir à l'accueil"
-    },
     "options": {
       "contactMethods": {
         "email": "E-mail",
@@ -348,5 +343,25 @@
       "name": "Streaming et jeux",
       "summary": "Jouer et diffuser en même temps, sans perdre d'images."
     }
+  },
+  "summary": {
+    "title": "Votre fiche de besoins",
+    "createdOn": "Créée le {date}",
+    "nonContractual": "Document de besoins, non contractuel.",
+    "edit": "Modifier",
+    "print": "Imprimer / Enregistrer en PDF",
+    "email": "Envoyer par e-mail",
+    "copy": "Copier le texte",
+    "clear": "Effacer toutes mes données",
+    "clearConfirm": "Effacer toutes vos réponses ? Cette action est définitive.",
+    "cleared": "Vos données ont été effacées.",
+    "copyDone": "Texte copié dans le presse-papiers.",
+    "copyFailed": "La copie a échoué : sélectionnez le texte à la main.",
+    "empty": "Aucune réponse pour l'instant. Commencez le questionnaire pour remplir la fiche.",
+    "back": "Revenir au questionnaire",
+    "mailSubject": "Ma fiche de besoins PC (BriefMyPC)",
+    "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le d'abord, puis joignez-le à votre message.",
+    "yes": "Oui",
+    "no": "Non"
   }
 }

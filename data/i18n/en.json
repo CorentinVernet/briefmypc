@@ -58,11 +58,6 @@
     "screenNumber": "Screen {number}",
     "addScreen": "Add a screen",
     "removeScreen": "Remove this screen",
-    "end": {
-      "title": "That is the end of the demo",
-      "text": "The summary and the exports arrive in a later step of the project.",
-      "home": "Back to the home page"
-    },
     "options": {
       "contactMethods": {
         "email": "Email",
@@ -348,5 +343,25 @@
       "name": "Streaming and gaming",
       "summary": "Play and stream at the same time without dropping frames."
     }
+  },
+  "summary": {
+    "title": "Your requirements sheet",
+    "createdOn": "Created on {date}",
+    "nonContractual": "Document of requirements, not a contract.",
+    "edit": "Edit",
+    "print": "Print / Save as PDF",
+    "email": "Send by email",
+    "copy": "Copy the text",
+    "clear": "Delete all my data",
+    "clearConfirm": "Delete all your answers? This cannot be undone.",
+    "cleared": "Your data has been deleted.",
+    "copyDone": "Text copied to the clipboard.",
+    "copyFailed": "Copy failed: select the text manually.",
+    "empty": "No answer yet. Start the questionnaire to fill the sheet.",
+    "back": "Back to the questionnaire",
+    "mailSubject": "My PC requirements sheet (BriefMyPC)",
+    "emailNote": "Email does not carry the PDF: download it first, then attach it to your message.",
+    "yes": "Yes",
+    "no": "No"
   }
 }
