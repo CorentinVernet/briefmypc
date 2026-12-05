@@ -99,7 +99,31 @@ Décidé avec Corentin, en complément de la section 5 :
   l'anglais de secours. Sans cela, la page serait vide sans JavaScript, sans titre
   ni description pour les moteurs de recherche. Tout le reste vient des JSON.
 
-## 11. Ce qui reste ouvert
+## 11. Moteur du questionnaire (étape 3)
+
+- **Données entièrement séparées** : `data/questionnaire.json` décrit les étapes,
+  sections et champs ; le moteur (`assets/js/questionnaire.js`) ne contient aucun
+  libellé. Ajouter une question ne demande pas de toucher au code.
+- **Routes en `#`** : `#/`, `#/questionnaire` (reprise), `#/step/<id>`. Aucune
+  configuration serveur, le bouton « Précédent » du navigateur fonctionne.
+- **Progression** : `localStorage`, clé `briefmypc.answers`, versionnée, purgée
+  après 30 jours sans activité, effaçable.
+- **« Je ne sais pas »** : réponse de premier ordre (champ désactivé, étape
+  validable), sauf sur le nom et les coordonnées.
+- **Validation** : par champ (obligatoire, format e-mail, téléphone, plage
+  numérique, longueur) et par section (`requireOneOf` : e-mail ou téléphone).
+  Messages traduits, focus sur le premier champ en erreur, annonce `aria-live`.
+- **Rendu** : DOM construit avec `createElement`/`textContent`, jamais
+  `innerHTML` ; la CSP n'autorise ni inline ni style en ligne.
+- **Aides** : `<details>` (clavier, tactile, lecteur d'écran), liens externes en
+  `rel="noopener noreferrer"`.
+- **Contenu provisoire** : trois étapes `demo-*` couvrant tous les types de
+  champs (texte, e-mail, téléphone, radio, cases, sélection, curseur, groupes
+  répétables). Elles sont remplacées par les étapes A à H à l'étape 4.
+- **À prévoir à l'étape 4** : affichage conditionnel des questions de détail selon
+  l'usage choisi (`showIf`), puis préconfigs et fourchettes de budget.
+
+## 12. Ce qui reste ouvert
 
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.

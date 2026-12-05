@@ -29,12 +29,13 @@ tout se passe dans le navigateur.
 ├─ 404.html                page d'erreur
 ├─ _headers                CSP et en-têtes de sécurité (Cloudflare Pages)
 ├─ assets/
-│  ├─ css/                 tokens, base, layout, composants
-│  ├─ js/                  thème, application, puis moteur du questionnaire
+│  ├─ css/                 tokens, base, layout, composants, formulaire
+│  ├─ js/                  thème, i18n, routeur, stockage, moteur du questionnaire
 │  └─ icons/               icônes SVG auto-hébergées
 ├─ data/
+│  ├─ questionnaire.json   étapes, sections, champs (données = contenu)
 │  ├─ i18n/                en.json (langue de base), fr.json, puis es/de/it/pt
-│  └─ …                   questionnaire et préconfigs (étapes 3 et 4)
+│  └─ …                   préconfigs et fourchettes (étape 4)
 ├─ docs/                   cadrage, sécurité, déploiement
 ├─ tools/                  scripts de vérification locaux (non déployés)
 └─ README.md
@@ -107,6 +108,58 @@ Ajouter une langue :
    et dans `assets/js/lang-boot.js` (les deux listes doivent rester identiques) ;
 3. lancer `node tools/check-i18n.mjs` pour vérifier que les clés sont complètes.
 
+## Moteur du questionnaire
+
+Tout le contenu vit dans `data/questionnaire.json` : le moteur ne connaît aucun
+libellé. Une étape contient des sections, une section contient des champs.
+
+```json
+{
+  "id": "contact",
+  "titleKey": "questionnaire.contact.title",
+  "sections": [
+    {
+      "id": "identity",
+      "requireOneOf": ["email", "phone"],
+      "fields": [
+        { "id": "email", "type": "email", "labelKey": "…", "maxLength": 120 }
+      ]
+    }
+  ]
+}
+```
+
+Types de champs disponibles : `text`, `email`, `tel`, `number`, `textarea`,
+`radio`, `checkbox-group`, `select`, `slider`, `repeat`.
+
+Règles générales :
+
+- `required: true` rend le champ obligatoire ; `unknownAllowed: false` retire
+  l'option « Je ne sais pas » (réservée au nom et aux coordonnées) ;
+- `helpKey` ajoute une aide dépliable accessible au clavier (`<details>`), sans
+  info-bulle qui disparaît au toucher ; `helpLink` ouvre une source externe avec
+  `rel="noopener noreferrer"` ;
+- `requireOneOf` impose au moins un champ rempli parmi une liste (ex. e-mail ou
+  téléphone) ;
+- `maxLength`, `min`/`max` et le format e-mail/téléphone sont vérifiés côté
+  navigateur, avec des messages traduits.
+
+Comportements :
+
+- **Routes** : `#/` accueil, `#/questionnaire` reprend là où le visiteur s'est
+  arrêté, `#/step/<id>` ouvre une étape précise. Le bouton « Précédent » du
+  navigateur fonctionne.
+- **Progression** : conservée dans `localStorage` (clé `briefmypc.answers`,
+  versionnée), effacée après **30 jours** sans activité ou sur demande.
+- **« Je ne sais pas »** est une réponse à part entière : le champ est désactivé
+  et l'étape peut être validée.
+- **Validation** : les erreurs s'affichent sous le champ concerné, le focus va sur
+  le premier champ en erreur, et un message `aria-live` annonce le problème.
+- **Rien n'est envoyé** : `fetch` ne lit que `data/*.json`, sur le même domaine.
+
+Le contenu actuel (`demo-*`) est **provisoire** : il sert à prouver le moteur et
+sera remplacé par les étapes A à H à l'étape suivante.
+
 ## Vérifier les traductions
 
 ```powershell
@@ -131,7 +184,7 @@ Il n'ajoute aucune dépendance et n'est jamais déployé.
 - [x] Étape 0 — Cadrage (voir `docs/cadrage.md`)
 - [x] Étape 1 — Squelette du projet
 - [x] Étape 2 — Internationalisation (anglais de base + français)
-- [ ] Étape 3 — Moteur du questionnaire
+- [x] Étape 3 — Moteur du questionnaire (moteur + étapes de démonstration)
 - [ ] Étape 4 — Contenu du questionnaire (étapes A à H)
 - [ ] Étape 5 — Récapitulatif et exports
 - [ ] Étape 6 — Pages légales et confidentialité
