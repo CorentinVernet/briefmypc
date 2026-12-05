@@ -45,6 +45,24 @@
   }
 }
 
+/* Very narrow screens (320 px class devices): the header wraps instead of
+   overflowing, and the controls stay aligned on their own line. */
+@media (max-width: 26rem) {
+  .site-header__inner {
+    flex-wrap: wrap;
+  }
+
+  .site-header__controls {
+    width: 100%;
+    justify-content: flex-end;
+    margin-inline-start: auto;
+  }
+
+  .language-select {
+    max-width: 7rem;
+  }
+}
+
 /* Hero */
 
 .hero {
