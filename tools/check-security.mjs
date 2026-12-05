@@ -88,8 +88,12 @@ for (const file of HTML_FILES) {
     if (/target\s*=\s*"_blank"/i.test(line) && !/rel\s*=\s*"[^"]*noopener/.test(line)) {
       report(file, lineNumber, 'target="_blank" without rel="noopener noreferrer"');
     }
-    // External resources: allowed only on <a href> (a link, not a request).
-    for (const match of line.matchAll(/<(?!a\b)([a-z]+)\b[^>]*(?:src|href)\s*=\s*"https?:\/\//gi)) {
+    // External resources: allowed only on <a href> (a link, not a request) and on
+    // <link rel="canonical"> (SEO metadata, never fetched by the browser).
+    for (const match of line.matchAll(/<(?!a\b)([a-z]+)\b[^>]*?(?:src|href)\s*=\s*"https?:\/\/[^"]*"[^>]*>/gi)) {
+      if (/rel\s*=\s*"[^"]*canonical/i.test(match[0])) {
+        continue;
+      }
       report(file, lineNumber, `external resource loaded by <${match[1]}>`);
     }
   }
