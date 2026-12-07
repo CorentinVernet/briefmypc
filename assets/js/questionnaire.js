@@ -214,13 +214,44 @@ function showLoadError() {
   if (!dom.content) {
     return;
   }
-  dom.questionnaire?.removeAttribute("hidden");
-  dom.landing?.setAttribute("hidden", "");
+  showView("questionnaire");
   dom.content.replaceChildren(
     createElement("p", { class: "notice notice--error", text: t("validation.loadError") })
   );
   dom.prev?.setAttribute("hidden", "");
   dom.next?.setAttribute("hidden", "");
+}
+
+/* ---------- Views ---------- */
+
+/** Name of the view currently on screen: "landing", "questionnaire" or "summary". */
+let currentView = "landing";
+
+/**
+ * Shows exactly one view and hides the other two. This is the only function
+ * allowed to change view visibility, so a view can never stay on screen after
+ * the route changed (that was the summary bug).
+ * @param {"landing" | "questionnaire" | "summary"} name
+ */
+function showView(name) {
+  const views = {
+    landing: dom.landing,
+    questionnaire: dom.questionnaire,
+    summary: dom.summary
+  };
+
+  for (const [key, element] of Object.entries(views)) {
+    if (!element) {
+      continue;
+    }
+    if (key === name) {
+      element.removeAttribute("hidden");
+    } else {
+      element.setAttribute("hidden", "");
+    }
+  }
+
+  currentView = name;
 }
 
 /* ---------- Rendering ---------- */
@@ -301,8 +332,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
 }
 
 function showLanding() {
-  dom.questionnaire?.setAttribute("hidden", "");
-  dom.landing?.removeAttribute("hidden");
+  showView("landing");
   document.title = t("meta.title");
   state.currentStepId = null;
 }
@@ -475,9 +505,7 @@ function renderSummary({ focus = true } = {}) {
 }
 
 function showSummary() {
-  dom.landing?.setAttribute("hidden", "");
-  dom.questionnaire?.setAttribute("hidden", "");
-  dom.summary?.removeAttribute("hidden");
+  showView("summary");
   renderSummary();
 }
 
@@ -530,8 +558,8 @@ export function clearAllData(options = {}) {
   state.answers = {};
   state.currentStepId = null;
 
-  if (dom.summary && !dom.summary.hidden) {
-    renderSummary();
+  if (currentView === "summary") {
+    renderSummary({ focus: false });
   }
   if (dom.announcer) {
     dom.announcer.textContent = t("summary.cleared");
@@ -611,15 +639,13 @@ function goToStepId(stepId) {
 
 function handleRoute(route) {
   if (route.name === "step") {
-    dom.landing?.setAttribute("hidden", "");
-    dom.questionnaire?.removeAttribute("hidden");
+    showView("questionnaire");
     goToStepId(route.stepId);
     return;
   }
 
   if (route.name === "questionnaire") {
-    dom.landing?.setAttribute("hidden", "");
-    dom.questionnaire?.removeAttribute("hidden");
+    showView("questionnaire");
     const savedIndex = findStepIndex(state.currentStepId ?? "");
     goToIndex(savedIndex >= 0 ? savedIndex : 0);
     return;
@@ -681,10 +707,11 @@ export async function initQuestionnaire() {
   dom.clear?.addEventListener("click", () => clearAllData());
 
   // Every text built by JavaScript must follow a language change too: the
-  // static markup is updated by applyTranslations, the dynamic views are
-  // re-rendered here, without stealing focus or scrolling.
+  // static markup is updated by applyTranslations, and the visible dynamic view
+  // is re-rendered here, without stealing focus or scrolling. The hidden views
+  // are not touched: they are rebuilt when they are shown again.
   document.addEventListener("i18n:change", () => {
-    if (dom.summary && !dom.summary.hidden) {
+    if (currentView === "summary") {
       renderSummary({ focus: false });
       return;
     }

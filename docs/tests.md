@@ -36,6 +36,28 @@ la main, et les problèmes corrigés à cette étape.
 3. **Titres** : les vues (étape, fiche) n'avaient pas de `h1` visible ; le titre
    de vue est maintenant un `h1`, les sections des `h2`.
 
+## 3.1 Test de navigation (jsdom)
+
+```powershell
+npm install          # une seule fois : jsdom est une dépendance de développement
+node tools/check-navigation.mjs
+```
+
+Le script charge `index.html`, remplace `fetch` par la lecture des fichiers
+locaux, démarre les vrais modules et vérifie :
+
+- **une seule vue visible** après chaque navigation : accueil → questionnaire →
+  fiche → retour au questionnaire → retour à l'accueil (le bug où la fiche restait
+  affichée est couvert ici) ;
+- un **changement de langue** retraduit l'étape réellement affichée ;
+- l'étape contact **refuse** un nom seul, **refuse** un e-mail invalide même si un
+  téléphone valide est présent, **accepte** un e-mail valide seul, **accepte** un
+  téléphone valide seul ;
+- e-mail et téléphone n'ont **pas** d'option « Je ne sais pas ».
+
+`jsdom` (MIT) sert uniquement au développement : il n'est jamais déployé et
+`node_modules/` est ignoré par Git.
+
 ## 4. Ce qui doit encore être testé à la main
 
 Ces points demandent un vrai navigateur, un vrai appareil ou un outil externe.
