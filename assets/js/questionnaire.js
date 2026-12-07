@@ -59,6 +59,7 @@ function cacheDom() {
   dom.copy = document.querySelector("#summary-copy");
   dom.clear = document.querySelector("#summary-clear");
   dom.footerClear = document.querySelector("#clear-data");
+  dom.confirm = document.querySelector("#confirm-dialog");
 }
 
 function answerPath(step, section, field) {
@@ -703,13 +704,67 @@ function sendByEmail() {
 }
 
 /**
+ * Asks for confirmation before deleting everything.
+ * Uses the in-page <dialog> when available, and falls back to the native
+ * confirm box on pages that do not carry the dialog (the legal pages).
+ * @returns {Promise<boolean>}
+ */
+function askConfirmation() {
+  const dialog = dom.confirm;
+
+  if (!dialog || typeof dialog.showModal !== "function") {
+    return Promise.resolve(window.confirm(t("summary.clearConfirm")));
+  }
+
+  // A second click while the dialog is already open must not open it twice.
+  if (dialog.open) {
+    return Promise.resolve(false);
+  }
+
+  return new Promise((resolve) => {
+    const finish = (confirmed) => {
+      dialog.removeEventListener("click", onClick);
+      dialog.removeEventListener("cancel", onEscape);
+      dialog.removeEventListener("close", onEscape);
+      if (dialog.open) {
+        dialog.close();
+      }
+      resolve(confirmed);
+    };
+
+    // The answer is decided on the click itself: more dependable than reading
+    // dialog.returnValue when the dialog closes.
+    const onClick = (event) => {
+      const button = event.target instanceof Element ? event.target.closest("button[value]") : null;
+      if (!button) {
+        return;
+      }
+      event.preventDefault();
+      finish(button.value === "confirm");
+    };
+
+    const onEscape = () => finish(false);
+
+    dialog.addEventListener("click", onClick);
+    dialog.addEventListener("cancel", onEscape);
+    dialog.addEventListener("close", onEscape);
+
+    try {
+      dialog.showModal();
+    } catch {
+      finish(false);
+    }
+  });
+}
+
+/**
  * Deletes every stored answer.
  * @param {{ confirmFirst?: boolean }} [options]
  */
-export function clearAllData(options = {}) {
+export async function clearAllData(options = {}) {
   const { confirmFirst = true } = options;
 
-  if (confirmFirst && !window.confirm(t("summary.clearConfirm"))) {
+  if (confirmFirst && !(await askConfirmation())) {
     return false;
   }
 

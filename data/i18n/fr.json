@@ -418,5 +418,11 @@
     "cookies": "Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.",
     "todoTitle": "Avant publication",
     "todo": "TODO(Corentin) — cette page est un modèle à compléter et à faire relire avant la mise en ligne."
+  },
+  "dialog": {
+    "title": "Effacer toutes mes données",
+    "message": "Toutes vos réponses seront effacées. Cette action est définitive.",
+    "confirm": "Effacer",
+    "cancel": "Annuler"
   }
 }

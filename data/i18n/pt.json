@@ -418,5 +418,11 @@
     "cookies": "Este site não usa cookies nem ferramentas de medição de audiência.",
     "todoTitle": "Antes da publicação",
     "todo": "TODO(Corentin) — esta página é um modelo a completar e a rever antes da publicação."
+  },
+  "dialog": {
+    "title": "Apagar todos os meus dados",
+    "message": "Todas as suas respostas serão apagadas. Isto não pode ser anulado.",
+    "confirm": "Apagar",
+    "cancel": "Cancelar"
   }
 }

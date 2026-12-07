@@ -100,3 +100,39 @@
   margin-block-start: var(--space-4);
   font-size: var(--text-sm);
 }
+/* Confirmation dialog (native <dialog>) */
+
+.confirm {
+  max-width: 30rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+.confirm::backdrop {
+  background-color: rgba(8, 17, 15, 0.55);
+}
+
+.confirm__form {
+  padding: var(--space-5);
+}
+
+.confirm__title {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-2);
+}
+
+.confirm__text {
+  margin-block-end: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}

@@ -62,7 +62,7 @@
           <option value="en" lang="en">English</option>
         </select>
 
-        <button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false">
+        <button class="theme-toggle" type="button" id="theme-toggle">
           <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
             <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
@@ -176,6 +176,19 @@
       <p class="summary__back"><a href="#/questionnaire" data-i18n="summary.back">Back to the questionnaire</a></p>
     </div>
   </main>
+
+  <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="confirm__form">
+      <h2 class="confirm__title" id="confirm-title" data-i18n="dialog.title">Delete all my data</h2>
+      <p class="confirm__text" data-i18n="dialog.message">
+        All your answers will be erased. This cannot be undone.
+      </p>
+      <div class="confirm__actions">
+        <button class="button button--ghost" type="button" value="cancel" data-i18n="dialog.cancel">Cancel</button>
+        <button class="button button--danger" type="button" value="confirm" data-i18n="dialog.confirm">Delete</button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">

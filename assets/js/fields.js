@@ -685,6 +685,20 @@ export function setFieldError(wrapper, messageKey) {
   if (!error) {
     return;
   }
+
+  // aria-invalid is set on the real controls so assistive technologies announce
+  // the problem on the field itself, not only in the message below it.
+  wrapper.querySelectorAll("input, select, textarea").forEach((control) => {
+    if (control.id.endsWith("-unknown")) {
+      return;
+    }
+    if (messageKey) {
+      control.setAttribute("aria-invalid", "true");
+    } else {
+      control.removeAttribute("aria-invalid");
+    }
+  });
+
   if (!messageKey) {
     error.hidden = true;
     error.textContent = "";

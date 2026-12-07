@@ -418,5 +418,11 @@
     "cookies": "Diese Website setzt keine Cookies und nutzt keine Reichweitenmessung.",
     "todoTitle": "Vor der Veröffentlichung",
     "todo": "TODO(Corentin) — diese Seite ist eine Vorlage, die vor der Veröffentlichung ergänzt und geprüft werden muss."
+  },
+  "dialog": {
+    "title": "Alle meine Daten löschen",
+    "message": "Alle deine Antworten werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "confirm": "Löschen",
+    "cancel": "Abbrechen"
   }
 }

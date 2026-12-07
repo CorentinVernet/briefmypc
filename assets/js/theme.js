@@ -59,8 +59,10 @@ function sync() {
   if (!toggleButton || !toggleLabel) {
     return;
   }
+  // Only one mechanism is kept: the label says what the button will do
+  // ("Dark theme" / "Light theme"). Adding aria-pressed on top of it would make
+  // screen readers announce two different meanings for the same button.
   const isDark = getActiveTheme() === "dark";
-  toggleButton.setAttribute("aria-pressed", String(isDark));
   toggleLabel.textContent = isDark ? t("header.themeToLight") : t("header.themeToDark");
 }
 

@@ -418,5 +418,11 @@
     "cookies": "This site sets no cookie and uses no audience measurement tool.",
     "todoTitle": "Before publication",
     "todo": "TODO(Corentin) — this page is a template to complete and have reviewed before the site goes live."
+  },
+  "dialog": {
+    "title": "Delete all my data",
+    "message": "All your answers will be erased. This cannot be undone.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
   }
 }

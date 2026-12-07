@@ -418,5 +418,11 @@
     "cookies": "Este sitio no usa cookies ni herramientas de medición de audiencia.",
     "todoTitle": "Antes de publicar",
     "todo": "TODO(Corentin) — esta página es una plantilla que hay que completar y revisar antes de publicar el sitio."
+  },
+  "dialog": {
+    "title": "Borrar todos mis datos",
+    "message": "Se borrarán todas tus respuestas. No se puede deshacer.",
+    "confirm": "Borrar",
+    "cancel": "Cancelar"
   }
 }
