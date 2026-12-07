@@ -354,7 +354,7 @@
     "createdOn": "Creata il {date}",
     "nonContractual": "Documento delle esigenze, non contrattuale.",
     "edit": "Modifica",
-    "print": "Stampa / Salva in PDF",
+    "print": "Stampa",
     "email": "Invia per e-mail",
     "copy": "Copia il testo",
     "clear": "Cancella tutti i miei dati",
@@ -367,7 +367,16 @@
     "mailSubject": "La mia scheda delle esigenze PC (BriefMyPC)",
     "emailNote": "L'e-mail non porta il PDF: scaricalo prima e allegalo al messaggio.",
     "yes": "Sì",
-    "no": "No"
+    "no": "No",
+    "downloadPdf": "Scarica il PDF",
+    "share": "Condividi",
+    "shareText": "La mia scheda delle esigenze PC (BriefMyPC)",
+    "pdfReady": "Il PDF è stato scaricato.",
+    "pdfFailed": "Impossibile generare il PDF. Usa «Stampa».",
+    "pdfFooter": "BriefMyPC — pagina",
+    "mailIntro": "La mia scheda delle esigenze PC è pronta. Allegherò il PDF a questo messaggio.",
+    "mailAttachNote": "Il sito ha appena scaricato il PDF: allegalo a questo messaggio (un link non può trasportare file).",
+    "mailCopied": "La scheda è stata copiata: incollala nel messaggio."
   },
   "privacyPage": {
     "title": "Privacy",

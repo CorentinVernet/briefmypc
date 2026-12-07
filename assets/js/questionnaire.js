@@ -18,6 +18,7 @@ import {
 } from "./store.js";
 import { initRouter, parseRoute, replaceRoute, navigate } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
+import { createSheetPdf, sheetFileName } from "./pdf.js";
 
 const DATA_URL = "/data/questionnaire.json";
 const PRESETS_URL = "/data/presets.json";
@@ -52,6 +53,8 @@ function cacheDom() {
   dom.summary = document.querySelector("#view-summary");
   dom.summaryContent = document.querySelector("#summary-content");
   dom.print = document.querySelector("#summary-print");
+  dom.download = document.querySelector("#summary-download");
+  dom.share = document.querySelector("#summary-share");
   dom.email = document.querySelector("#summary-email");
   dom.copy = document.querySelector("#summary-copy");
   dom.clear = document.querySelector("#summary-clear");
@@ -581,6 +584,7 @@ function renderSummary({ focus = true } = {}) {
 
 function showSummary() {
   showView("summary");
+  showShareButton();
   renderSummary();
 }
 
@@ -612,10 +616,90 @@ async function copySummary() {
   dom.announcer.textContent = copied ? t("summary.copyDone") : t("summary.copyFailed");
 }
 
+/** Rows of the sheet, grouped by step, ready for the text and PDF exports. */
+function buildSheetGroups() {
+  return collectRows().map(({ step, rows }) => ({ title: t(step.titleKey), rows }));
+}
+
+/** Builds the PDF blob from the current answers. */
+async function createSheetBlob() {
+  return createSheetPdf({
+    title: t("summary.title"),
+    dateLine: t("summary.createdOn", { date: formatDate(new Date()) }),
+    disclaimer: t("summary.nonContractual"),
+    footer: t("summary.pdfFooter"),
+    groups: buildSheetGroups()
+  });
+}
+
+/** Saves the PDF. The file name never contains personal data. */
+async function downloadSheet() {
+  try {
+    const blob = await createSheetBlob();
+    const url = URL.createObjectURL(blob);
+    const link = createElement("a", { href: url, download: sheetFileName(), class: "visually-hidden" });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    dom.announcer.textContent = t("summary.pdfReady");
+  } catch (error) {
+    console.warn("[pdf] The sheet could not be generated.", error);
+    dom.announcer.textContent = t("summary.pdfFailed");
+  }
+}
+
+/** Shares the PDF through the system sheet when the browser supports it. */
+async function shareSheet() {
+  try {
+    const blob = await createSheetBlob();
+    const file = new File([blob], sheetFileName(), { type: "application/pdf" });
+
+    if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: t("summary.title"),
+        text: t("summary.shareText")
+      });
+      return;
+    }
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      return; // The visitor closed the share sheet: nothing to do.
+    }
+    console.warn("[pdf] Sharing failed, falling back to the download.", error);
+  }
+
+  await downloadSheet();
+}
+
+function showShareButton() {
+  // The share sheet is mostly a mobile feature: hide the button elsewhere.
+  const supported =
+    typeof navigator.canShare === "function" && typeof navigator.share === "function";
+  dom.share?.toggleAttribute("hidden", !supported);
+}
+
+/**
+ * Opens the mail client. The PDF cannot be attached by a `mailto:` link, so the
+ * message asks for it; when the text sheet is too long for such a link, the
+ * full text is copied instead and the message stays short.
+ */
 function sendByEmail() {
   const subject = encodeURIComponent(t("summary.mailSubject"));
-  const body = encodeURIComponent(buildSummaryText());
-  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  const fullText = buildSummaryText();
+  const tooLong = encodeURIComponent(fullText).length > 1800;
+
+  const body = tooLong
+    ? `${t("summary.mailIntro")}\n\n${t("summary.mailAttachNote")}`
+    : `${fullText}\n\n${t("summary.mailAttachNote")}`;
+
+  window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+  if (tooLong) {
+    copySummary();
+    dom.announcer.textContent = t("summary.mailCopied");
+  }
 }
 
 /**
@@ -797,6 +881,8 @@ export async function initQuestionnaire() {
   });
 
   dom.print?.addEventListener("click", printSummary);
+  dom.download?.addEventListener("click", downloadSheet);
+  dom.share?.addEventListener("click", shareSheet);
   dom.copy?.addEventListener("click", copySummary);
   dom.email?.addEventListener("click", sendByEmail);
   dom.clear?.addEventListener("click", () => clearAllData());

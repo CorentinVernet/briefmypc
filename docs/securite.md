@@ -48,6 +48,9 @@ annuler).
 - Aucun `innerHTML`, `outerHTML`, `insertAdjacentHTML` ni `document.write` :
   tout le DOM est construit avec `createElement` et `textContent`.
 - Aucun `eval`, aucune `new Function`, aucun gestionnaire `onclick="…"`.
+- Le PDF est fabriqué dans le navigateur par **pdf-lib 1.17.1** (MIT), copiée dans
+  `assets/vendor/` et **chargée seulement au premier export** ; `check-security.mjs`
+  vérifie qu'elle ne contient ni `eval` ni `new Function`.
 - Aucun script, style ou gestionnaire en ligne (la CSP les bloquerait de toute
   façon).
 - Aucun cookie. Deux stockages seulement : `localStorage` pour le thème, la langue

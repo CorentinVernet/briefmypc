@@ -14,7 +14,7 @@ tout se passe dans le navigateur.
 | Élément | Choix |
 |---|---|
 | HTML / CSS / JS | Vanilla, modules ES, **aucune étape de build** |
-| Dépendances | Aucune pour l'instant (volontairement) |
+| Dépendances | pdf-lib 1.17.1 (MIT, auto-hébergée, chargée seulement à la demande de PDF) ; rien d'autre |
 | Données | Fichiers JSON statiques dans `data/` |
 | Traductions | i18n maison, un JSON par langue (étape 2) |
 | PDF | Feuille de style d'impression + « Enregistrer en PDF » |
@@ -206,8 +206,10 @@ ramène directement à l'étape concernée.
 
 | Action | Fonctionnement |
 |---|---|
-| **Imprimer / PDF** | `window.print()` avec une feuille de style d'impression dédiée (`print.css`, chargée en `media="print"`) : A4, noir sur blanc, sans fond ni image. Le titre du document devient `briefmypc-sheet-AAAA-MM-JJ` le temps de l'impression, d'où un nom de fichier **sans donnée personnelle**. |
-| **E-mail** | lien `mailto:` sans destinataire, sujet et corps encodés via `encodeURIComponent`. L'utilisateur est averti que le PDF n'est pas joint. |
+| **Télécharger le PDF** | généré dans le navigateur avec **pdf-lib** (auto-hébergée, chargée à la première demande) : A4, texte réel, accents corrects, nom de fichier `briefmypc-sheet-AAAA-MM-JJ.pdf` sans donnée personnelle. |
+| **Partager** | `navigator.share()` avec le **fichier PDF** quand le navigateur le permet (téléphones) ; sinon le bouton reste masqué et le téléchargement prend le relais. |
+| **Imprimer** | feuille de style d'impression (`print.css`) : A4, noir sur blanc, sans fond ni image, pour le papier. |
+| **E-mail** | lien `mailto:` sans destinataire. Si la fiche dépasse ~1 800 caractères encodés, le texte complet part dans le presse-papiers et le message reste court, avec la consigne de joindre le PDF déjà téléchargé. |
 | **Copier le texte** | `navigator.clipboard.writeText`, avec repli sur `execCommand("copy")` si l'API n'est pas disponible. |
 | **Effacer mes données** | bouton dans la fiche **et** dans le pied de page, avec confirmation native, puis purge du `localStorage` et retour à l'accueil. |
 

@@ -354,7 +354,7 @@
     "createdOn": "Erstellt am {date}",
     "nonContractual": "Bedarfsdokument, nicht verbindlich.",
     "edit": "Ändern",
-    "print": "Drucken / Als PDF speichern",
+    "print": "Drucken",
     "email": "Per E-Mail senden",
     "copy": "Text kopieren",
     "clear": "Alle meine Daten löschen",
@@ -367,7 +367,16 @@
     "mailSubject": "Mein PC-Bedarfsblatt (BriefMyPC)",
     "emailNote": "Die E-Mail enthält kein PDF: lade es zuerst herunter und hänge es an.",
     "yes": "Ja",
-    "no": "Nein"
+    "no": "Nein",
+    "downloadPdf": "PDF herunterladen",
+    "share": "Teilen",
+    "shareText": "Mein PC-Bedarfsblatt (BriefMyPC)",
+    "pdfReady": "Das PDF wurde heruntergeladen.",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden. Nutze „Drucken“.",
+    "pdfFooter": "BriefMyPC — Seite",
+    "mailIntro": "Mein PC-Bedarfsblatt ist fertig. Ich hänge das PDF an diese Nachricht an.",
+    "mailAttachNote": "Die Website hat das PDF gerade heruntergeladen: hänge es an diese Nachricht an (ein Link kann keine Datei übertragen).",
+    "mailCopied": "Das Blatt wurde kopiert: füge es in die Nachricht ein."
   },
   "privacyPage": {
     "title": "Datenschutz",

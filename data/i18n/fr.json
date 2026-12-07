@@ -354,7 +354,7 @@
     "createdOn": "Créée le {date}",
     "nonContractual": "Document de besoins, non contractuel.",
     "edit": "Modifier",
-    "print": "Imprimer / Enregistrer en PDF",
+    "print": "Imprimer",
     "email": "Envoyer par e-mail",
     "copy": "Copier le texte",
     "clear": "Effacer toutes mes données",
@@ -367,7 +367,16 @@
     "mailSubject": "Ma fiche de besoins PC (BriefMyPC)",
     "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le d'abord, puis joignez-le à votre message.",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "downloadPdf": "Télécharger le PDF",
+    "share": "Partager",
+    "shareText": "Ma fiche de besoins PC (BriefMyPC)",
+    "pdfReady": "Le PDF a été téléchargé.",
+    "pdfFailed": "Le PDF n’a pas pu être généré. Utilisez « Imprimer ».",
+    "pdfFooter": "BriefMyPC — page",
+    "mailIntro": "Ma fiche de besoins PC est prête. Je vais joindre le PDF à ce message.",
+    "mailAttachNote": "Le site vient de télécharger le PDF : joignez-le à ce message (un lien ne peut pas transporter de fichier).",
+    "mailCopied": "La fiche a été copiée : collez-la dans le message."
   },
   "privacyPage": {
     "title": "Confidentialité",

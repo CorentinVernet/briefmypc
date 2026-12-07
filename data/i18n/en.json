@@ -354,7 +354,7 @@
     "createdOn": "Created on {date}",
     "nonContractual": "Document of requirements, not a contract.",
     "edit": "Edit",
-    "print": "Print / Save as PDF",
+    "print": "Print",
     "email": "Send by email",
     "copy": "Copy the text",
     "clear": "Delete all my data",
@@ -367,7 +367,16 @@
     "mailSubject": "My PC requirements sheet (BriefMyPC)",
     "emailNote": "Email does not carry the PDF: download it first, then attach it to your message.",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "downloadPdf": "Download the PDF",
+    "share": "Share",
+    "shareText": "My PC requirements sheet (BriefMyPC)",
+    "pdfReady": "The PDF has been downloaded.",
+    "pdfFailed": "The PDF could not be generated. Use “Print” instead.",
+    "pdfFooter": "BriefMyPC — page",
+    "mailIntro": "My PC requirements sheet is ready. I will attach the PDF to this message.",
+    "mailAttachNote": "The site has just downloaded the PDF: attach it to this message (a link cannot carry a file).",
+    "mailCopied": "The sheet was copied to the clipboard: paste it into the message."
   },
   "privacyPage": {
     "title": "Privacy",

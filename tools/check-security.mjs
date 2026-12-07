@@ -19,6 +19,7 @@ import path from "node:path";
 const HTML_FILES = ["index.html", "404.html", "privacy.html", "legal.html"];
 const JS_DIR = path.join(process.cwd(), "assets", "js");
 const CSS_DIR = path.join(process.cwd(), "assets", "css");
+const VENDOR_DIR = path.join(process.cwd(), "assets", "vendor");
 
 const findings = [];
 
@@ -99,6 +100,25 @@ for (const file of HTML_FILES) {
   }
 }
 
+// Vendored libraries: only the dangerous-pattern checks (no URL or secret rules).
+let vendorFiles = [];
+try {
+  vendorFiles = (await readdir(VENDOR_DIR)).filter((file) => file.endsWith(".js"));
+} catch {
+  vendorFiles = [];
+}
+
+for (const file of vendorFiles) {
+  const relative = path.join("assets", "vendor", file).replaceAll("\\", "/");
+  for (const { lineNumber, line } of await readLines(path.join(VENDOR_DIR, file))) {
+    for (const { regex, message } of JS_PATTERNS) {
+      if (regex.test(line)) {
+        report(relative, lineNumber, message);
+      }
+    }
+  }
+}
+
 const cssFiles = (await readdir(CSS_DIR)).filter((file) => file.endsWith(".css"));
 
 for (const file of cssFiles) {
@@ -111,7 +131,9 @@ for (const file of cssFiles) {
 }
 
 if (findings.length === 0) {
-  console.log(`✓ No issue found in ${jsFiles.length} script(s), ${HTML_FILES.length} page(s) and ${cssFiles.length} stylesheet(s).`);
+  console.log(
+    `✓ No issue found in ${jsFiles.length} script(s), ${vendorFiles.length} vendored file(s), ${HTML_FILES.length} page(s) and ${cssFiles.length} stylesheet(s).`
+  );
 } else {
   console.error(`✗ ${findings.length} issue(s) found:`);
   for (const finding of findings) {

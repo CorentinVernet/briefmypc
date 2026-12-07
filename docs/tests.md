@@ -94,3 +94,18 @@ Vérifié par un scénario à deux passes dans Chrome, avec le même profil :
 
 Autrement dit : les coordonnées survivent à la fermeture de l'onglet (30 jours), le
 reste non.
+## 3.3 Export PDF (pdf-lib)
+
+Le bouton « Télécharger le PDF » a été exercé dans Chrome sans interface, puis le
+fichier produit a été **ouvert et relu avec pdf-lib** :
+
+| Vérification | Résultat |
+|---|---|
+| Bibliothèque téléchargée avant le clic | non (chargement à la demande) |
+| En-tête du fichier | `%PDF-` |
+| Type du blob | `application/pdf` |
+| Ouverture par pdf-lib | **1 page**, titre « Your requirements sheet », créateur « BriefMyPC » |
+| Flux de contenu décompressé | **15 lignes de texte** dessinées, dont le titre, la date, la mention non contractuelle, « Corentin VERNET », le budget « 1 200 » et les trois lignes d'écran |
+| Accents | conservés (é, è, ü, ç, ã) |
+| Nom de fichier proposé | `briefmypc-sheet-2026-12-07.pdf` |
+| Bouton « Partager » sans `navigator.share` | masqué |
