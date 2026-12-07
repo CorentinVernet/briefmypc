@@ -107,28 +107,36 @@ export function validateField(field, answer) {
     return null;
   }
 
-  if (answer?.unknown) {
+  // A stored answer may still carry `unknown: true` from a version of the form
+  // that offered the option on this field. When the field no longer offers it,
+  // the stale flag is ignored and the field is treated as empty.
+  const effective =
+    field.unknownAllowed === false && answer?.unknown
+      ? { ...answer, unknown: false, value: "" }
+      : answer;
+
+  if (effective?.unknown) {
     return null;
   }
 
-  if (field.type === "slider" && answer?.noMaximum) {
+  if (field.type === "slider" && effective?.noMaximum) {
     return null;
   }
 
-  if (!hasValue(answer)) {
+  if (!hasValue(effective)) {
     return field.required ? "validation.required" : null;
   }
 
-  if (field.type === "email" && !isValidEmail(answer.value)) {
+  if (field.type === "email" && !isValidEmail(effective.value)) {
     return "validation.email";
   }
 
-  if (field.type === "tel" && !isValidPhone(answer.value)) {
+  if (field.type === "tel" && !isValidPhone(effective.value)) {
     return "validation.phone";
   }
 
   if (field.type === "number" || field.type === "slider") {
-    const numeric = Number(answer.value);
+    const numeric = Number(effective.value);
     if (Number.isNaN(numeric)) {
       return "validation.range";
     }
@@ -140,7 +148,7 @@ export function validateField(field, answer) {
     }
   }
 
-  if (field.maxLength && String(answer.value).length > field.maxLength) {
+  if (field.maxLength && String(effective.value).length > field.maxLength) {
     return "validation.tooLong";
   }
 

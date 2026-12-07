@@ -202,7 +202,8 @@
     "tooLong": "Ce texte est trop long.",
     "oneContactRequired": "Indiquez au moins une adresse e-mail ou un numéro de téléphone.",
     "summary": "Certaines réponses demandent votre attention.",
-    "loadError": "Le questionnaire n'a pas pu être chargé. Rechargez la page."
+    "loadError": "Le questionnaire n'a pas pu être chargé. Rechargez la page.",
+    "preferredContactMissing": "Renseignez la coordonnée correspondant à votre moyen de contact préféré."
   },
   "steps": {
     "contact": {

@@ -202,7 +202,8 @@
     "tooLong": "This text is too long.",
     "oneContactRequired": "Give at least an email address or a phone number.",
     "summary": "Some answers need your attention.",
-    "loadError": "The questionnaire could not be loaded. Please reload the page."
+    "loadError": "The questionnaire could not be loaded. Please reload the page.",
+    "preferredContactMissing": "Add the contact detail that matches your preferred contact method."
   },
   "steps": {
     "contact": {

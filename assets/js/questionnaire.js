@@ -208,6 +208,29 @@ function restoreProgress() {
   }
   state.answers = saved.answers ?? {};
   state.currentStepId = saved.currentStepId ?? null;
+  dropStaleUnknownAnswers();
+}
+
+/**
+ * Older saves may contain `unknown: true` on fields that no longer offer the
+ * option (contact details, free text, presets…). Those flags are discarded so
+ * that validation and the sheet never show "I don't know" for them.
+ */
+function dropStaleUnknownAnswers() {
+  for (const step of state.steps) {
+    for (const section of step.sections ?? []) {
+      for (const field of section.fields ?? []) {
+        if (field.unknownAllowed !== false || field.type === "repeat") {
+          continue;
+        }
+        const path = `${step.id}.${section.id}.${field.id}`;
+        const answer = state.answers[path];
+        if (answer?.unknown) {
+          state.answers[path] = { ...answer, unknown: false, value: "" };
+        }
+      }
+    }
+  }
 }
 
 function showLoadError() {
@@ -354,7 +377,8 @@ function answerText(field, answer) {
     return "";
   }
   if (answer.unknown) {
-    return t("questionnaire.unknown");
+    // A stale "I don't know" flag on a field that no longer offers it is ignored.
+    return field.unknownAllowed === false ? "" : t("questionnaire.unknown");
   }
   if (answer.value === undefined || answer.value === null || answer.value === "") {
     return "";
@@ -592,20 +616,40 @@ function validateCurrentStep() {
 
   const step = state.steps[findStepIndex(state.currentStepId)];
   for (const section of step?.sections ?? []) {
-    if (!Array.isArray(section.requireOneOf)) {
-      continue;
+    if (Array.isArray(section.requireOneOf)) {
+      const answered = section.requireOneOf.some((fieldId) => {
+        const answer = getAnswer(`${step.id}.${section.id}.${fieldId}`);
+        return String(answer.value ?? "").trim() !== "";
+      });
+      if (!answered) {
+        const target = renderedFields.find(
+          (rendered) => rendered.section === section && section.requireOneOf.includes(rendered.field.id)
+        );
+        if (target) {
+          setFieldError(target.wrapper, "validation.oneContactRequired");
+          firstInvalid = firstInvalid ?? target;
+        }
+      }
     }
-    const answered = section.requireOneOf.some((fieldId) => {
-      const answer = getAnswer(`${step.id}.${section.id}.${fieldId}`);
-      return !answer.unknown && String(answer.value ?? "").trim() !== "";
-    });
-    if (!answered) {
-      const target = renderedFields.find(
-        (rendered) => rendered.section === section && section.requireOneOf.includes(rendered.field.id)
-      );
-      if (target) {
-        setFieldError(target.wrapper, "validation.oneContactRequired");
-        firstInvalid = firstInvalid ?? target;
+
+    // The preferred contact method must match a filled detail: "email" needs an
+    // address, "phone" and "sms" need a phone number.
+    if (section.requireTogether) {
+      const { field: controllerId, map, messageKey } = section.requireTogether;
+      const chosen = String(getAnswer(`${step.id}.${section.id}.${controllerId}`).value ?? "").trim();
+      const requiredId = map?.[chosen];
+
+      if (requiredId) {
+        const detail = getAnswer(`${step.id}.${section.id}.${requiredId}`);
+        if (String(detail.value ?? "").trim() === "") {
+          const target = renderedFields.find(
+            (rendered) => rendered.section === section && rendered.field.id === controllerId
+          );
+          if (target) {
+            setFieldError(target.wrapper, messageKey);
+            firstInvalid = firstInvalid ?? target;
+          }
+        }
       }
     }
   }

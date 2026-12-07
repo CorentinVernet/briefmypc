@@ -5,8 +5,14 @@
     "title": "BriefMyPC — la scheda delle esigenze per il tuo assemblatore di PC",
     "description": "Descrivi in pochi minuti cosa ti serve da un computer e ottieni una scheda chiara da consegnare al tuo assemblatore o al tuo negozio. Gratuito, senza account e senza invio di dati."
   },
-  "a11y": { "skipToContent": "Vai al contenuto principale" },
-  "header": { "language": "Lingua del sito", "themeToDark": "Tema scuro", "themeToLight": "Tema chiaro" },
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale"
+  },
+  "header": {
+    "language": "Lingua del sito",
+    "themeToDark": "Tema scuro",
+    "themeToLight": "Tema chiaro"
+  },
   "hero": {
     "eyebrow": "Scheda delle esigenze · PC desktop",
     "title": "Descrivi il PC che vuoi, senza gergo tecnico.",
@@ -161,12 +167,30 @@
     "range": "Da {min} a {max}",
     "updatedOn": "Fasce aggiornate il {date}.",
     "warning": "Fascia indicativa: i prezzi dell'hardware variano. L'assemblatore ti darà un preventivo preciso.",
-    "office": { "name": "Ufficio e internet", "summary": "Navigare, lavorare e videoconferenze. Silenzioso, compatto ed economico." },
-    "gaming1080": { "name": "Giochi 1080p", "summary": "Gioco in Full HD da 60 a 144 Hz senza spendere troppo." },
-    "gaming1440": { "name": "Giochi 1440p", "summary": "Gioco in QHD con dettagli alti e margine per giochi pesanti." },
-    "creation": { "name": "Creazione e video", "summary": "Montaggio video, 3D e foto: memoria e raffreddamento sono la cosa più importante." },
-    "coding": { "name": "Programmazione", "summary": "Molti strumenti e container aperti insieme, in modo affidabile e silenzioso." },
-    "streaming": { "name": "Streaming e giochi", "summary": "Giocare e trasmettere insieme senza perdere fotogrammi." }
+    "office": {
+      "name": "Ufficio e internet",
+      "summary": "Navigare, lavorare e videoconferenze. Silenzioso, compatto ed economico."
+    },
+    "gaming1080": {
+      "name": "Giochi 1080p",
+      "summary": "Gioco in Full HD da 60 a 144 Hz senza spendere troppo."
+    },
+    "gaming1440": {
+      "name": "Giochi 1440p",
+      "summary": "Gioco in QHD con dettagli alti e margine per giochi pesanti."
+    },
+    "creation": {
+      "name": "Creazione e video",
+      "summary": "Montaggio video, 3D e foto: memoria e raffreddamento sono la cosa più importante."
+    },
+    "coding": {
+      "name": "Programmazione",
+      "summary": "Molti strumenti e container aperti insieme, in modo affidabile e silenzioso."
+    },
+    "streaming": {
+      "name": "Streaming e giochi",
+      "summary": "Giocare e trasmettere insieme senza perdere fotogrammi."
+    }
   },
   "questionnaire": {
     "progress": "Passaggio {current} di {total}",
@@ -181,7 +205,11 @@
     "addScreen": "Aggiungi uno schermo",
     "removeScreen": "Rimuovi questo schermo",
     "options": {
-      "contactMethods": { "email": "E-mail", "phone": "Telefonata", "sms": "SMS" },
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Telefonata",
+        "sms": "SMS"
+      },
       "usages": {
         "gaming": "Videogiochi",
         "video": "Montaggio video e foto",
@@ -192,24 +220,103 @@
         "streaming": "Streaming",
         "other": "Altro"
       },
-      "flexibility": { "strict": "Rigido", "flexible": "Un po' flessibile", "open": "Non importa" },
-      "resolutions": { "fhd": "Full HD (1920 × 1080)", "qhd": "QHD (2560 × 1440)", "uhd": "4K (3840 × 2160)", "unknown": "Non lo so" },
-      "cpuLevels": { "basic": "Base", "intermediate": "Intermedio", "high": "Alto", "veryHigh": "Molto alto" },
-      "gpuLevels": { "none": "Nessuna scheda dedicata", "entry": "Fascia bassa", "mid": "Fascia media", "high": "Fascia alta", "veryHigh": "Fascia altissima" },
-      "ramSizes": { "8": "8 GB", "16": "16 GB", "32": "32 GB", "64": "64 GB" },
-      "storageTypes": { "ssdFast": "SSD veloce (NVMe)", "ssdStandard": "SSD standard (SATA)", "hdd": "Disco rigido (archivio)" },
-      "storageSizes": { "500": "500 GB", "1000": "1 TB", "2000": "2 TB", "4000": "4 TB" },
-      "coolingLevels": { "standard": "Standard", "quiet": "Silenzioso", "performance": "Prestazionale" },
-      "coolingTypes": { "air": "Dissipatore ad aria", "water": "Raffreddamento a liquido", "indifferent": "Non importa" },
-      "caseSizes": { "mini": "Mini", "mid": "Medio", "full": "Grande" },
-      "caseStyles": { "sober": "Sobrio", "gaming": "Gaming", "indifferent": "Non importa" },
-      "yesNoIndifferent": { "yes": "Sì", "no": "No", "indifferent": "Non importa" },
-      "yesNoUnknown": { "yes": "Sì", "no": "No", "unknown": "Non lo so" },
-      "noiseLevels": { "silent": "Il più silenzioso possibile", "balanced": "Equilibrato", "indifferent": "Non importa" },
-      "wireless": { "wifi": "Wi-Fi", "bluetooth": "Bluetooth" },
-      "usbCounts": { "few": "Poche (4-6)", "standard": "Standard (6-8)", "many": "Molte (8 o più)" },
-      "osSystems": { "win11": "Windows 11", "win10": "Windows 10", "linux": "Linux", "other": "Un altro sistema", "unknown": "Non lo so" },
-      "osLicenses": { "me": "Ho già una licenza", "builder": "La fornisce l'assemblatore", "unknown": "Non lo so" },
+      "flexibility": {
+        "strict": "Rigido",
+        "flexible": "Un po' flessibile",
+        "open": "Non importa"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)",
+        "unknown": "Non lo so"
+      },
+      "cpuLevels": {
+        "basic": "Base",
+        "intermediate": "Intermedio",
+        "high": "Alto",
+        "veryHigh": "Molto alto"
+      },
+      "gpuLevels": {
+        "none": "Nessuna scheda dedicata",
+        "entry": "Fascia bassa",
+        "mid": "Fascia media",
+        "high": "Fascia alta",
+        "veryHigh": "Fascia altissima"
+      },
+      "ramSizes": {
+        "8": "8 GB",
+        "16": "16 GB",
+        "32": "32 GB",
+        "64": "64 GB"
+      },
+      "storageTypes": {
+        "ssdFast": "SSD veloce (NVMe)",
+        "ssdStandard": "SSD standard (SATA)",
+        "hdd": "Disco rigido (archivio)"
+      },
+      "storageSizes": {
+        "500": "500 GB",
+        "1000": "1 TB",
+        "2000": "2 TB",
+        "4000": "4 TB"
+      },
+      "coolingLevels": {
+        "standard": "Standard",
+        "quiet": "Silenzioso",
+        "performance": "Prestazionale"
+      },
+      "coolingTypes": {
+        "air": "Dissipatore ad aria",
+        "water": "Raffreddamento a liquido",
+        "indifferent": "Non importa"
+      },
+      "caseSizes": {
+        "mini": "Mini",
+        "mid": "Medio",
+        "full": "Grande"
+      },
+      "caseStyles": {
+        "sober": "Sobrio",
+        "gaming": "Gaming",
+        "indifferent": "Non importa"
+      },
+      "yesNoIndifferent": {
+        "yes": "Sì",
+        "no": "No",
+        "indifferent": "Non importa"
+      },
+      "yesNoUnknown": {
+        "yes": "Sì",
+        "no": "No",
+        "unknown": "Non lo so"
+      },
+      "noiseLevels": {
+        "silent": "Il più silenzioso possibile",
+        "balanced": "Equilibrato",
+        "indifferent": "Non importa"
+      },
+      "wireless": {
+        "wifi": "Wi-Fi",
+        "bluetooth": "Bluetooth"
+      },
+      "usbCounts": {
+        "few": "Poche (4-6)",
+        "standard": "Standard (6-8)",
+        "many": "Molte (8 o più)"
+      },
+      "osSystems": {
+        "win11": "Windows 11",
+        "win10": "Windows 10",
+        "linux": "Linux",
+        "other": "Un altro sistema",
+        "unknown": "Non lo so"
+      },
+      "osLicenses": {
+        "me": "Ho già una licenza",
+        "builder": "La fornisce l'assemblatore",
+        "unknown": "Non lo so"
+      },
       "peripherals": {
         "monitor": "Schermo",
         "keyboard": "Tastiera",
@@ -222,7 +329,12 @@
         "ups": "Gruppo di continuità",
         "other": "Altro"
       },
-      "refreshRates": { "60": "60 Hz", "144": "144 Hz", "165": "165 Hz o più", "unknown": "Non lo so" }
+      "refreshRates": {
+        "60": "60 Hz",
+        "144": "144 Hz",
+        "165": "165 Hz o più",
+        "unknown": "Non lo so"
+      }
     }
   },
   "validation": {
@@ -233,7 +345,8 @@
     "tooLong": "Questo testo è troppo lungo.",
     "oneContactRequired": "Indica almeno un indirizzo e-mail o un numero di telefono.",
     "summary": "Alcune risposte richiedono la tua attenzione.",
-    "loadError": "Impossibile caricare il questionario. Ricarica la pagina."
+    "loadError": "Impossibile caricare il questionario. Ricarica la pagina.",
+    "preferredContactMissing": "Indica il recapito corrispondente al tuo modo di contatto preferito."
   },
   "summary": {
     "title": "La tua scheda delle esigenze",

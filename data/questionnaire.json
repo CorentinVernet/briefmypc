@@ -8,7 +8,10 @@
       "sections": [
         {
           "id": "identity",
-          "requireOneOf": ["email", "phone"],
+          "requireOneOf": [
+            "email",
+            "phone"
+          ],
           "fields": [
             {
               "id": "notice",
@@ -29,29 +32,42 @@
               "type": "email",
               "labelKey": "steps.contact.email",
               "maxLength": 120,
-              "autocomplete": "email"
+              "autocomplete": "email",
+              "unknownAllowed": false
             },
             {
               "id": "phone",
               "type": "tel",
               "labelKey": "steps.contact.phone",
               "maxLength": 30,
-              "autocomplete": "tel"
+              "autocomplete": "tel",
+              "unknownAllowed": false
             },
             {
               "id": "preferredContact",
               "type": "radio",
               "labelKey": "steps.contact.preferredContact",
-              "optionsKey": "questionnaire.options.contactMethods"
+              "optionsKey": "questionnaire.options.contactMethods",
+              "unknownAllowed": false
             },
             {
               "id": "availability",
               "type": "text",
               "labelKey": "steps.contact.availability",
               "helpKey": "steps.contact.availabilityHelp",
-              "maxLength": 120
+              "maxLength": 120,
+              "unknownAllowed": false
             }
-          ]
+          ],
+          "requireTogether": {
+            "field": "preferredContact",
+            "map": {
+              "email": "email",
+              "phone": "phone",
+              "sms": "phone"
+            },
+            "messageKey": "validation.preferredContactMissing"
+          }
         }
       ]
     },
@@ -75,7 +91,8 @@
               "id": "secondary",
               "type": "checkbox-group",
               "labelKey": "steps.usage.secondary",
-              "optionsKey": "questionnaire.options.usages"
+              "optionsKey": "questionnaire.options.usages",
+              "unknownAllowed": false
             },
             {
               "id": "otherUsage",
@@ -84,10 +101,21 @@
               "maxLength": 80,
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["other"] },
-                  { "field": "secondary", "containsAny": ["other"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "other"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "other"
+                    ]
+                  }
                 ]
-              }
+              },
+              "unknownAllowed": false
             },
             {
               "id": "games",
@@ -97,10 +125,23 @@
               "maxLength": 120,
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["gaming", "streaming"] },
-                  { "field": "secondary", "containsAny": ["gaming", "streaming"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
                 ]
-              }
+              },
+              "unknownAllowed": false
             },
             {
               "id": "gamingResolution",
@@ -110,8 +151,20 @@
               "optionsKey": "questionnaire.options.resolutions",
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["gaming", "streaming"] },
-                  { "field": "secondary", "containsAny": ["gaming", "streaming"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
                 ]
               }
             },
@@ -123,8 +176,20 @@
               "optionsKey": "questionnaire.options.refreshRates",
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["gaming", "streaming"] },
-                  { "field": "secondary", "containsAny": ["gaming", "streaming"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
                 ]
               }
             },
@@ -136,10 +201,23 @@
               "maxLength": 160,
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["video", "3d"] },
-                  { "field": "secondary", "containsAny": ["video", "3d"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "video",
+                      "3d"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "video",
+                      "3d"
+                    ]
+                  }
                 ]
-              }
+              },
+              "unknownAllowed": false
             },
             {
               "id": "streamingPlatform",
@@ -148,10 +226,21 @@
               "maxLength": 120,
               "showIf": {
                 "any": [
-                  { "field": "primary", "in": ["streaming"] },
-                  { "field": "secondary", "containsAny": ["streaming"] }
+                  {
+                    "field": "primary",
+                    "in": [
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "streaming"
+                    ]
+                  }
                 ]
-              }
+              },
+              "unknownAllowed": false
             }
           ]
         }
@@ -172,7 +261,8 @@
               "helpKey": "steps.preset.help",
               "required": true,
               "applyToStep": "customize",
-              "allowCustom": true
+              "allowCustom": true,
+              "unknownAllowed": false
             }
           ]
         }
@@ -358,14 +448,16 @@
               "labelKey": "steps.customize.software",
               "helpKey": "steps.customize.softwareHelp",
               "maxLength": 400,
-              "rows": 4
+              "rows": 4,
+              "unknownAllowed": false
             },
             {
               "id": "otherRequests",
               "type": "textarea",
               "labelKey": "steps.customize.otherRequests",
               "maxLength": 400,
-              "rows": 3
+              "rows": 3,
+              "unknownAllowed": false
             }
           ]
         }
@@ -391,7 +483,15 @@
               "type": "checkbox-group",
               "labelKey": "steps.peripherals.list",
               "optionsKey": "questionnaire.options.peripherals",
-              "showIf": { "any": [{ "field": "noPeripherals", "not": true }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "noPeripherals",
+                    "not": true
+                  }
+                ]
+              },
+              "unknownAllowed": false
             },
             {
               "id": "screens",
@@ -401,7 +501,16 @@
               "min": 1,
               "max": 3,
               "unknownAllowed": false,
-              "showIf": { "any": [{ "field": "list", "containsAny": ["monitor"] }] },
+              "showIf": {
+                "any": [
+                  {
+                    "field": "list",
+                    "containsAny": [
+                      "monitor"
+                    ]
+                  }
+                ]
+              },
               "fields": [
                 {
                   "id": "size",
@@ -432,7 +541,15 @@
               "helpKey": "steps.peripherals.notesHelp",
               "maxLength": 300,
               "rows": 3,
-              "showIf": { "any": [{ "field": "noPeripherals", "not": true }] }
+              "showIf": {
+                "any": [
+                  {
+                    "field": "noPeripherals",
+                    "not": true
+                  }
+                ]
+              },
+              "unknownAllowed": false
             }
           ]
         }
@@ -481,7 +598,8 @@
               "labelKey": "steps.remarks.text",
               "helpKey": "steps.remarks.textHelp",
               "maxLength": 1000,
-              "rows": 6
+              "rows": 6,
+              "unknownAllowed": false
             }
           ]
         }
