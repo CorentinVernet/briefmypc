@@ -184,3 +184,23 @@ Décidé avec Corentin, en complément de la section 5 :
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.
 - Fourchettes de budget : valeurs provisoires du brief, à faire valider par un monteur.
 - Nom de domaine et hébergement : confirmés à l'étape 10.
+## 16. Décisions prises après l'audit du code (phase 1)
+
+- **D1 — Fourchettes provisoires** : un badge « Estimation provisoire » est affiché
+  près de chaque fourchette ; la phrase « Fourchettes mises à jour le … » n'apparaît
+  que si provisional vaut alse dans data/presets.json. Les valeurs elles-mêmes
+  ne changent pas tant qu'une boutique ne les a pas validées.
+- **D2 — Conservation** (décision de Corentin, inverse de la recommandation de
+  l'audit) : les **coordonnées** restent en localStorage pendant 30 jours, pour
+  qu'un client retrouve sa fiche et saute l'étape contact lors d'une visite
+  suivante. **Toutes les autres réponses** passent en sessionStorage et sont
+  donc effacées à la fermeture de l'onglet. Thème et langue restent en
+  localStorage sans date d'expiration.
+- **D3 — Option « Je ne sais pas »** : conservée sur les **choix techniques**
+  (matériel, refroidissement, boîtier, connectique, système, licence, installation,
+  résolution et fréquence d'écran), sur l'**usage principal**, le **budget** et la
+  **souplesse**. Retirée sur toutes les **coordonnées**, les **textes libres**
+  facultatifs, la **préconfig** (l'option « Partir de zéro » suffit), la **liste de
+  périphériques**, les **écrans** et les **remarques**.
+  Les anciens enregistrements contenant unknown: true sur un champ désormais sans
+  option sont ignorés (validation, récapitulatif, fiche).
