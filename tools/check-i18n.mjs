@@ -20,6 +20,7 @@ const BASE_LANGUAGE = "en";
 const I18N_DIR = path.join(process.cwd(), "data", "i18n");
 const LANGUAGE_LIST_FILE = "languages.json";
 const DATA_DIR = path.join(process.cwd(), "data");
+const JS_DIR = path.join(process.cwd(), "assets", "js");
 const HTML_FILES = ["index.html", "404.html", "privacy.html", "legal.html"];
 const KEY_PROPERTIES = [
   "labelKey",
@@ -209,6 +210,34 @@ for (const file of dataFiles) {
   } catch (error) {
     problems += 1;
     console.error(`✗ data/${file}: invalid JSON (${error.message})`);
+  }
+}
+
+// Keys used from JavaScript: t("summary.title"), t('validation.email')…
+const jsFiles = (await readdir(JS_DIR)).filter((entry) => entry.endsWith(".js"));
+for (const file of jsFiles) {
+  const script = await readFile(path.join(JS_DIR, file), "utf8");
+  for (const match of script.matchAll(/\bt\(\s*["'`]([A-Za-z0-9_.]+)["'`]/g)) {
+    usedKeys.add(match[1]);
+  }
+}
+
+// A key written as an exact string literal is used too ("validation.email").
+for (const file of jsFiles) {
+  const script = await readFile(path.join(JS_DIR, file), "utf8");
+  for (const match of script.matchAll(/["'`]([a-z][A-Za-z0-9_.]*)["'`]/g)) {
+    if (baseKeys.has(match[1])) {
+      usedKeys.add(match[1]);
+    }
+  }
+}
+
+// A key that names an object (an option list, for instance) covers its children.
+for (const key of [...usedKeys]) {
+  for (const candidate of baseKeys) {
+    if (candidate.startsWith(`${key}.`)) {
+      usedKeys.add(candidate);
+    }
   }
 }
 
