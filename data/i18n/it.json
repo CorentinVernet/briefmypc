@@ -190,7 +190,8 @@
     "streaming": {
       "name": "Streaming e giochi",
       "summary": "Giocare e trasmettere insieme senza perdere fotogrammi."
-    }
+    },
+    "provisionalBadge": "Stima provvisoria"
   },
   "questionnaire": {
     "progress": "Passaggio {current} di {total}",

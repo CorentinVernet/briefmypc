@@ -22,7 +22,8 @@ const state = {
   answers: {},
   currentStepId: null,
   presets: [],
-  presetsUpdatedAt: null
+  presetsUpdatedAt: null,
+  presetsProvisional: false
 };
 
 /** @type {Record<string, HTMLElement | null>} */
@@ -189,6 +190,7 @@ async function loadData() {
         const presetsData = await presetsResponse.json();
         state.presets = Array.isArray(presetsData.presets) ? presetsData.presets : [];
         state.presetsUpdatedAt = presetsData.updatedAt ?? null;
+        state.presetsProvisional = presetsData.provisional === true;
       } catch {
         state.presets = [];
       }
@@ -317,6 +319,7 @@ function renderStep(index, { focus = true, scroll = true } = {}) {
       const wrapper = renderField(field, path, api, {
         presets: state.presets,
         presetsUpdatedAt: state.presetsUpdatedAt,
+        presetsProvisional: state.presetsProvisional,
         onPresetChosen: (presetId) => applyPreset(presetId, field.applyToStep)
       });
       sectionEl.append(wrapper);

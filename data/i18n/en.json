@@ -346,7 +346,8 @@
     "streaming": {
       "name": "Streaming and gaming",
       "summary": "Play and stream at the same time without dropping frames."
-    }
+    },
+    "provisionalBadge": "Provisional estimate"
   },
   "summary": {
     "title": "Your requirements sheet",

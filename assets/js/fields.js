@@ -487,27 +487,36 @@ function presetControl(field, path, api, options) {
   };
 
   for (const preset of presets) {
-    addCard(
-      preset.id,
-      t(preset.nameKey),
-      t(preset.summaryKey),
-      preset.budgetMin !== undefined && preset.budgetMax !== undefined
-        ? createElement("p", {
-            class: "preset__budget",
-            text: t("presets.range", {
-              min: formatCurrency(preset.budgetMin),
-              max: formatCurrency(preset.budgetMax)
-            })
+    let details = null;
+
+    if (preset.budgetMin !== undefined && preset.budgetMax !== undefined) {
+      details = createElement("p", { class: "preset__budget" }, [
+        createElement("span", {
+          text: t("presets.range", {
+            min: formatCurrency(preset.budgetMin),
+            max: formatCurrency(preset.budgetMax)
           })
-        : null
-    );
+        })
+      ]);
+
+      // While the ranges are not validated by a shop, say so next to each of them.
+      if (options.presetsProvisional) {
+        details.append(
+          createElement("span", { class: "preset__badge", text: t("presets.provisionalBadge") })
+        );
+      }
+    }
+
+    addCard(preset.id, t(preset.nameKey), t(preset.summaryKey), details);
   }
 
   if (field.allowCustom) {
     addCard("custom", t("steps.preset.custom"), t("steps.preset.customSummary"), null);
   }
 
-  if (options.presetsUpdatedAt) {
+  // The "last updated" date only means something once a professional has
+  // validated the ranges; before that, the badge above says they are estimates.
+  if (options.presetsUpdatedAt && !options.presetsProvisional) {
     container.append(
       createElement("p", {
         class: "presets__meta",

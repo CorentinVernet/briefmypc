@@ -346,7 +346,8 @@
     "streaming": {
       "name": "Streaming et jeux",
       "summary": "Jouer et diffuser en même temps, sans perdre d'images."
-    }
+    },
+    "provisionalBadge": "Estimation provisoire"
   },
   "summary": {
     "title": "Votre fiche de besoins",
