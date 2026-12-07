@@ -13,8 +13,8 @@ import { loadProgress, saveProgress, clearProgress } from "./store.js";
 import { initRouter, parseRoute, replaceRoute, navigate } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
 
-const DATA_URL = "data/questionnaire.json";
-const PRESETS_URL = "data/presets.json";
+const DATA_URL = "/data/questionnaire.json";
+const PRESETS_URL = "/data/presets.json";
 const SAVE_DELAY_MS = 250;
 
 const state = {
