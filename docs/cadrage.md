@@ -204,3 +204,24 @@ Décidé avec Corentin, en complément de la section 5 :
   périphériques**, les **écrans** et les **remarques**.
   Les anciens enregistrements contenant unknown: true sur un champ désormais sans
   option sont ignorés (validation, récapitulatif, fiche).
+## 17. Décisions prises après l'audit du code (D4-D7)
+
+- **D4 — Partage et PDF** : décision de Corentin de revenir sur le choix de l'étape 0.
+  Le PDF est désormais **fabriqué dans le navigateur** avec **pdf-lib** (licence MIT,
+  auto-hébergée dans le dépôt, aucune requête tierce). Le bouton « Partager » utilise
+  
+avigator.share() avec le fichier PDF là où l'API est disponible (téléphones),
+  avec repli sur le téléchargement. L'impression papier reste disponible.
+  La génération interne ne déclenche **aucune** requête réseau et n'utilise ni
+  eval ni Function.
+- **D5 — Confirmation** : boîte <dialog> native dans la page (stylée comme le
+  site, focus géré, Échap native) au lieu de window.confirm().
+- **D6 — Dépendance de test** : jsdom en devDependencies pour
+  	ools/check-navigation.mjs. Développement uniquement, jamais déployé ; le site
+  lui-même reste sans dépendance à l'exécution (hors pdf-lib, choix D4).
+- **D7 — Déploiement** : le site tourne sur **Cloudflare Workers** à l'adresse
+  https://briefmypc.corentin-informatique89.workers.dev/, et **tout le dépôt est
+  actuellement public** (/README.md, /docs/cadrage.md, /docs/securite.md,
+  /tools/check-security.mjs, /LICENSE répondent 200). Décision : ajouter un
+  wrangler.jsonc et un .assetsignore excluant docs/, 	ools/, README.md,
+  LICENSE, sans déplacer aucun fichier du site.
