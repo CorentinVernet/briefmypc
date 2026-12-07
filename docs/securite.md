@@ -6,7 +6,7 @@ moment de la mise en ligne.
 
 ## 1. Principe
 
-Le site est **statique** : aucun serveur applicatif, aucune base de données,
+Le site est **statique**, servi par **Cloudflare Workers** (fichiers statiques) : aucun serveur applicatif, aucune base de données,
 aucun compte. La surface d'attaque se limite au navigateur du visiteur. Deux
 règles en découlent :
 
@@ -50,7 +50,9 @@ annuler).
 - Aucun `eval`, aucune `new Function`, aucun gestionnaire `onclick="…"`.
 - Aucun script, style ou gestionnaire en ligne (la CSP les bloquerait de toute
   façon).
-- Aucun cookie, aucun stockage autre que `localStorage` (thème, langue, réponses).
+- Aucun cookie. Deux stockages seulement : `localStorage` pour le thème, la langue
+  et les coordonnées (30 jours), `sessionStorage` pour le reste des réponses (effacé
+  à la fermeture de l'onglet).
 - Les liens externes portent `rel="noopener noreferrer"` et `target="_blank"`.
 - Les données des réponses ne sont jamais injectées dans du HTML : ni dans la
   fiche, ni dans le presse-papiers, ni dans le lien `mailto:` (encodage
@@ -62,7 +64,7 @@ annuler).
 | Vérification | Commande / moyen | Résultat |
 |---|---|---|
 | Motifs dangereux, inline, ressources externes, secrets | `node tools/check-security.mjs` | 0 problème sur 9 scripts, 4 pages, 8 feuilles de style |
-| Clés de traduction (aucun texte manquant) | `node tools/check-i18n.mjs` | 2 langues, 0 clé manquante |
+| Clés de traduction (aucun texte manquant) | `node tools/check-i18n.mjs` | 6 langues, 0 clé manquante |
 | CSP réelle appliquée aux réponses HTTP | serveur local qui rejoue `_headers` + sonde `securitypolicyviolation` | 0 violation sur l'accueil, le questionnaire, la fiche et les pages légales |
 | Script en ligne volontaire (test négatif) | même banc, `script` inline injecté | bien bloqué par `script-src` (1 violation attendue) |
 | Mise en page 360 px | rendu dans une iframe de 360 px | aucun débordement horizontal |
@@ -74,7 +76,7 @@ annuler).
    « Réseau » → cliquer sur le document → « En-têtes de réponse ». Les valeurs
    du tableau doivent apparaître.
 2. **Aucune requête externe** : dans ce même onglet, filtrer par domaine : tout
-   doit être `briefmypc.com` (ou l'URL `*.pages.dev`), rien d'autre.
+   doit être `briefmypc.com` (ou l'URL `*.workers.dev`), rien d'autre.
 3. **CSP sans erreur** : console du navigateur, aucune ligne
    « Refused to load… ».
 4. **Score Lighthouse** : mode navigation privée, onglet Lighthouse, catégories

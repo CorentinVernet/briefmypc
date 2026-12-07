@@ -1,104 +1,96 @@
-# Déploiement sur Cloudflare Pages
+# Déploiement sur Cloudflare Workers
 
-Ce guide est volontairement détaillé : chaque action est à faire **par toi**, dans
-ton compte. Je n'ai aucun accès à Cloudflare, à ton registrar ni à ton domaine.
+Le site est en ligne sur **Cloudflare Workers** (fichiers statiques), pas sur
+Pages : <https://briefmypc.corentin-informatique89.workers.dev/>.
 
-Le dépôt est prêt : <https://github.com/CorentinVernet/briefmypc> (branche `main`,
-site statique, **aucune étape de build**).
+Le dépôt contient désormais deux fichiers de configuration :
 
----
+| Fichier | Rôle |
+|---|---|
+| `wrangler.jsonc` | nom du Worker, dossier publié (la racine), gestion des URL (`auto-trailing-slash`) et de la page 404 (`404-page`) |
+| `.assetsignore` | liste des fichiers **jamais publiés** : `docs/`, `tools/`, `README.md`, `LICENSE`, `package.json`, `node_modules/`, fichiers Git… |
 
-## A. Créer le projet Pages (5 minutes)
+## A. Ce qui est publié, ce qui ne l'est plus
 
-1. Va sur <https://dash.cloudflare.com> et connecte-toi (crée un compte gratuit si
-   besoin).
-2. Dans le menu de gauche : **Workers & Pages**, puis **Create**.
-3. Onglet **Pages**, bouton **Connect to Git**.
-4. Autorise Cloudflare à accéder à GitHub (une seule fois), puis choisis le dépôt
-   **`CorentinVernet/briefmypc`** et la branche **`main`**.
-5. **Begin setup**.
+| Publié | Exclu |
+|---|---|
+| les 4 pages HTML, `assets/`, `data/`, `robots.txt`, `sitemap.xml`, `_headers` | `docs/`, `tools/`, `README.md`, `LICENSE`, `package.json`, `package-lock.json`, `wrangler.jsonc`, `node_modules/`, `.git/` |
 
-## B. Réglages de build — attention, tout doit rester vide
+Avant cette configuration, **tout le dépôt était téléchargeable** (vérifié le
+7 décembre 2026 : `/README.md`, `/docs/cadrage.md`, `/tools/check-security.mjs`
+répondaient 200). Rien de confidentiel n'y figurait, mais ces notes internes
+n'ont pas à être en ligne.
 
-| Champ | Valeur | Pourquoi |
-|---|---|---|
-| Project name | `briefmypc` | donnera l'URL `briefmypc.pages.dev` |
-| Framework preset | **None** | aucun framework |
-| Build command | **(vide)** | le site est déjà prêt à être servi |
-| Build output directory | **`/`** (une barre oblique) | les fichiers sont à la racine du dépôt |
-
-Clique **Save and Deploy**. Le premier déploiement prend moins d'une minute.
-
-> Si un champ « Build command » est obligatoire dans ton interface, mets `exit 0` :
-> cela ne construit rien et ne casse rien.
-
-## C. Vérifier avant de toucher au domaine
-
-Cloudflare te donne une URL du type `https://briefmypc.pages.dev`.
-
-1. Ouvre-la : l'accueil doit s'afficher, le questionnaire fonctionner.
-2. F12 → onglet **Réseau** : aucune requête ne doit partir vers un autre domaine.
-3. F12 → **Console** : aucune ligne « Refused to load… » (violation CSP).
-4. Vérifie les en-têtes :
+## B. Publier une mise à jour
 
 ```powershell
-curl.exe -I https://briefmypc.pages.dev/
+npx wrangler login      # une seule fois : ouvre le navigateur
+npx wrangler deploy     # publie en respectant .assetsignore
 ```
 
-Tu dois voir `content-security-policy`, `strict-transport-security`,
-`x-content-type-options`, `referrer-policy`, `permissions-policy`.
-**C'est le seul endroit où ces en-têtes sont réellement actifs** : en local,
-`python -m http.server` ne les envoie pas.
+- `npx wrangler deploy --dry-run` construit le paquet **sans publier** : utile
+  pour vérifier avant d'envoyer.
+- `npx wrangler rollback` revient à la version précédente.
+- Si tu passes par le tableau de bord (Workers → ton Worker → éditeur), **les
+  fichiers exclus doivent être retirés à la main** : l'interface ne lit pas
+  `.assetsignore`.
+
+> Je n'ai pas pu exécuter `wrangler deploy --dry-run` ici : `wrangler` n'est pas
+> installé dans le dépôt (ce serait une dépendance de développement de plus).
+> Dis-moi si tu veux que je l'ajoute pour valider la configuration avant ton
+> prochain envoi.
+
+## C. Vérifier juste après un déploiement
+
+```powershell
+curl.exe -I https://briefmypc.corentin-informatique89.workers.dev/
+curl.exe -I https://briefmypc.corentin-informatique89.workers.dev/docs/cadrage.md
+```
+
+1. La première commande doit renvoyer `content-security-policy`,
+   `strict-transport-security`, `x-content-type-options`, `referrer-policy` et
+   `permissions-policy`.
+2. La seconde doit maintenant renvoyer **404** (le fichier n'est plus publié).
+3. Ouvre le site, F12 → onglet **Réseau** → clique sur le document → **En-têtes
+   de réponse** : les mêmes en-têtes doivent apparaître. C'est le moyen le plus
+   simple de vérifier que `_headers` est bien appliqué.
+4. Console : aucune ligne « Refused to load… ».
 
 ## D. Relier briefmypc.com
 
-### Cas 1 — le domaine est déjà chez Cloudflare (le plus simple)
+### Cas 1 — le domaine est déjà chez Cloudflare
 
-1. Projet Pages → onglet **Custom domains** → **Set up a custom domain**.
-2. Saisis `briefmypc.com`, valide : Cloudflare crée l'enregistrement DNS tout seul.
-3. Répète avec `www.briefmypc.com` si tu veux aussi cette adresse.
-4. Attends 1 à 5 minutes, puis teste `https://briefmypc.com`.
+1. Tableau de bord → **Workers & Pages** → ton Worker → **Settings** →
+   **Domains & Routes** → **Add** → **Custom domain**.
+2. Saisis `briefmypc.com`, valide : Cloudflare crée l'enregistrement DNS.
+3. Répète pour `www.briefmypc.com` si tu veux cette adresse aussi.
 
 ### Cas 2 — le domaine est chez un autre registrar
 
-Deux options :
+- **Changer les serveurs DNS** pour ceux de Cloudflare (gratuit) : propagation de
+  quelques minutes à 24 h ; ou
+- créer un `CNAME` `www` → `briefmypc.corentin-informatique89.workers.dev`, plus
+  une redirection de l'apex vers `www` (un `CNAME` sur un domaine nu n'est pas
+  toujours accepté).
 
-- **Changer les serveurs DNS** pour ceux de Cloudflare (recommandé, gratuit) :
-  Cloudflare te donne deux adresses `xxx.ns.cloudflare.com` à recopier chez ton
-  registrar. Propagation : de quelques minutes à 24 h.
-- **Ou** garder le DNS chez le registrar et créer un enregistrement `CNAME`
-  `www` → `briefmypc.pages.dev`, plus une redirection de l'apex vers `www`
-  (les enregistrements `CNAME` sur un domaine nu ne sont pas toujours permis).
-
-> **Important** : n'achète rien et ne change aucun DNS sans être sûr du nom exact
-> (`briefmypc.com`). Une erreur de frappe t'enverrait sur un autre site.
+> Vérifie l'orthographe exacte (`briefmypc.com`) avant de toucher au DNS.
 
 ## E. Réglages Cloudflare recommandés (SSL/TLS)
-
-Dans le tableau de bord Cloudflare, zone `briefmypc.com` :
 
 | Réglage | Valeur | Où |
 |---|---|---|
 | SSL/TLS mode | **Full (strict)** | SSL/TLS → Overview |
 | Always Use HTTPS | **On** | SSL/TLS → Edge Certificates |
 | Automatic HTTPS Rewrites | **On** | idem |
-| HSTS | Facultatif : déjà envoyé par `_headers` | idem |
+| HSTS | déjà envoyé par `_headers` | — |
 | Brotli | **On** | Speed → Optimization |
 
-## F. Mises à jour du site
-
-- **Chaque `git push` sur `main`** déclenche un déploiement automatique (~30 s).
-- Une branche poussée donne une **URL de préversion** : pratique pour tester sans
-  toucher à la production.
-- Pour revenir en arrière : projet Pages → onglet **Deployments** → choisir un
-  déploiement précédent → **Rollback**.
-- Pas besoin de vider le cache : Cloudflare revalide les fichiers modifiés.
-
-## G. Contrôles après mise en ligne
+## F. Contrôles après mise en ligne
 
 Reprends la liste de [`docs/securite.md`](securite.md) section 5 :
 
 - [ ] en-têtes visibles sur `https://briefmypc.com`
+- [ ] `/docs/…` et `/tools/…` renvoient 404
 - [ ] aucune requête vers un domaine tiers (onglet Réseau)
 - [ ] console sans violation CSP
 - [ ] parcours complet sur un vrai téléphone
@@ -106,20 +98,21 @@ Reprends la liste de [`docs/securite.md`](securite.md) section 5 :
 - [ ] Lighthouse (F12 → Lighthouse) : viser ≥ 90 partout
 - [ ] `TODO(Corentin)` des mentions légales complétés
 - [ ] fourchettes de budget validées par un monteur
+- [ ] adresse `workers.dev` désactivée ou redirigée une fois le domaine actif
 
-## H. En cas de problème
+## G. En cas de problème
 
 | Symptôme | Cause probable | Solution |
 |---|---|---|
-| Page blanche | fichiers non déployés à la racine | vérifier que `index.html` est bien à la racine du dépôt et que le dossier de sortie est `/` |
-| 404 sur une étape | ancienne URL sans `#` | les étapes utilisent `#/step/…` : l'URL doit contenir le `#` |
+| Page blanche | `wrangler.jsonc` absent ou mauvais dossier | vérifier que `index.html` est à la racine et `assets.directory` à `./` |
+| Anciennes notes encore accessibles | déploiement fait depuis le tableau de bord | repasser par `npx wrangler deploy`, qui lit `.assetsignore` |
+| 404 sur une étape | URL sans `#` | les étapes utilisent `#/step/…` |
 | Styles absents | cache navigateur | Ctrl+F5 |
-| « Not secure » sur le domaine | certificat pas encore émis | attendre quelques minutes, vérifier que le DNS pointe bien vers Cloudflare |
-| En-têtes absents | `_headers` non déployé | vérifier `https://briefmypc.com/_headers` → doit répondre 404 ou être ignoré, mais le fichier doit exister à la racine du dépôt |
+| En-têtes absents | `_headers` non publié | vérifier qu'il n'est pas listé dans `.assetsignore` |
 | Domaine ne répond pas | propagation DNS | attendre jusqu'à 24 h, tester `nslookup briefmypc.com` |
 
-## I. Coût
+## H. Coût
 
-Le plan gratuit de Cloudflare Pages suffit largement : déploiements illimités,
-500 builds par mois, bande passante illimitée pour un site statique. Aucune
-carte bancaire n'est nécessaire.
+Le plan gratuit de Cloudflare couvre largement ce site statique : 100 000
+requêtes par jour sur Workers, assets statiques gratuits, aucune carte bancaire
+nécessaire.

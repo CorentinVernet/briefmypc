@@ -19,7 +19,7 @@ tout se passe dans le navigateur.
 | Traductions | i18n maison, un JSON par langue (étape 2) |
 | PDF | Feuille de style d'impression + « Enregistrer en PDF » |
 | Stockage | `localStorage`, effaçable depuis l'interface |
-| Hébergement | Cloudflare Pages (site statique) |
+| Hébergement | Cloudflare Workers (fichiers statiques) |
 
 ## Structure
 
@@ -29,7 +29,9 @@ tout se passe dans le navigateur.
 ├─ privacy.html            page Confidentialité
 ├─ legal.html              page Mentions légales (avec TODO à compléter)
 ├─ 404.html                page d'erreur
-├─ _headers                CSP et en-têtes de sécurité (Cloudflare Pages)
+├─ _headers                CSP et en-têtes de sécurité (Cloudflare Workers)
+├─ wrangler.jsonc          configuration du déploiement (dossier publié, page 404)
+├─ .assetsignore           fichiers jamais publiés (docs, tools, README, LICENSE)
 ├─ assets/
 │  ├─ css/                 tokens, base, layout, composants, formulaire, fiche, impression
 │  ├─ js/                  thème, i18n, routeur, stockage, moteur du questionnaire
@@ -277,7 +279,15 @@ publication sont dans [`docs/securite.md`](docs/securite.md).
   `https://briefmypc.com/sitemap.xml`.
 
 ## Déploiement
-La procédure pas à pas (Cloudflare Pages, domaine `briefmypc.com`, HTTPS, mises à jour, retour arrière) est dans [docs/deploiement.md](docs/deploiement.md).
+
+Le site est servi par **Cloudflare Workers** (fichiers statiques) :
+<https://briefmypc.corentin-informatique89.workers.dev/>.
+
+La procédure pas à pas (publication avec `wrangler`, domaine `briefmypc.com`,
+HTTPS, vérification des en-têtes, retour arrière) est dans
+[docs/deploiement.md](docs/deploiement.md). `wrangler.jsonc` déclare le dossier
+publié et `.assetsignore` tient `docs/`, `tools/`, `README.md` et `LICENSE` hors
+de ce qui est en ligne.
 
 Le site est un dossier statique : aucun build, aucun dossier de sortie à configurer au-delà de la racine du dépôt.
 

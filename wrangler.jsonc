@@ -1,0 +1,18 @@
+{
+  // BriefMyPC — static site served by Cloudflare Workers (static assets).
+  //
+  // There is no build step: the files at the repository root ARE the site.
+  // Everything that must not be published is listed in .assetsignore.
+  //
+  // Commands:
+  //   npx wrangler login      (once)
+  //   npx wrangler deploy     (publishes, honouring .assetsignore)
+  //   npx wrangler rollback   (returns to the previous version)
+  "name": "briefmypc",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
