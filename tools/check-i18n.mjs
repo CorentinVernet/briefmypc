@@ -18,6 +18,7 @@ import path from "node:path";
 
 const BASE_LANGUAGE = "en";
 const I18N_DIR = path.join(process.cwd(), "data", "i18n");
+const LANGUAGE_LIST_FILE = "languages.json";
 const DATA_DIR = path.join(process.cwd(), "data");
 const HTML_FILES = ["index.html", "404.html", "privacy.html", "legal.html"];
 const KEY_PROPERTIES = [
@@ -51,6 +52,9 @@ const files = (await readdir(I18N_DIR)).filter((file) => file.endsWith(".json"))
 const languages = {};
 
 for (const file of files) {
+  if (file === LANGUAGE_LIST_FILE) {
+    continue;
+  }
   const code = file.replace(/\.json$/, "");
   try {
     languages[code] = flatten(JSON.parse(await readFile(path.join(I18N_DIR, file), "utf8")));
@@ -59,6 +63,64 @@ for (const file of files) {
     process.exitCode = 1;
   }
 }
+
+let problems = 0;
+
+/** Checks that the small selector list matches the bundles and the code. */
+async function checkLanguageList() {
+  const codes = files.map((file) => file.replace(/\.json$/, "")).filter((code) => code !== "languages").sort();
+
+  let listed = null;
+  try {
+    listed = JSON.parse(await readFile(path.join(I18N_DIR, LANGUAGE_LIST_FILE), "utf8"));
+  } catch (error) {
+    problems += 1;
+    console.error(`✗ data/i18n/languages.json: missing or invalid (${error.message})`);
+    return;
+  }
+
+  const entries = Array.isArray(listed.languages) ? listed.languages : [];
+  const listedCodes = entries.map((entry) => entry.code).sort();
+
+  if (listedCodes.join() !== codes.join()) {
+    problems += 1;
+    console.error(
+      `✗ languages.json lists [${listedCodes.join(", ")}] but the files are [${codes.join(", ")}]`
+    );
+  }
+
+  for (const entry of entries) {
+    const selfName = languages[entry.code]?.["meta.selfName"];
+    if (selfName !== entry.name) {
+      problems += 1;
+      console.error(`✗ languages.json: "${entry.code}" is named "${entry.name}" but its file says "${selfName}"`);
+    }
+  }
+
+  // The two code lists in the scripts must stay identical and match the files.
+  for (const script of ["assets/js/i18n.js", "assets/js/lang-boot.js"]) {
+    const source = await readFile(path.join(process.cwd(), script), "utf8");
+    const match = source.match(/SUPPORTED_LANGUAGES = \[([^\]]+)\]/);
+    const scriptCodes = match
+      ? match[1]
+          .split(",")
+          .map((value) => value.trim().replace(/["']/g, ""))
+          .filter(Boolean)
+          .sort()
+      : [];
+
+    if (scriptCodes.join() !== codes.join()) {
+      problems += 1;
+      console.error(`✗ ${script}: SUPPORTED_LANGUAGES is [${scriptCodes.join(", ")}], files are [${codes.join(", ")}]`);
+    }
+  }
+
+  if (problems === 0) {
+    console.log(`✓ languages.json, both scripts and the ${codes.length} files agree`);
+  }
+}
+
+await checkLanguageList();
 
 const base = languages[BASE_LANGUAGE];
 if (!base) {
@@ -74,7 +136,6 @@ for (const key of baseKeys) {
   pluralGroups.add(parts.join("."));
 }
 
-let problems = 0;
 
 for (const [code, messages] of Object.entries(languages)) {
   if (code === BASE_LANGUAGE) {

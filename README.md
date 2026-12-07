@@ -112,10 +112,14 @@ blanc. Aucun script en ligne, donc la CSP reste intacte.
 
 Ajouter une langue :
 
-1. créer `data/i18n/xx.json` en copiant les clés de `en.json` ;
+1. créer `data/i18n/xx.json` en copiant les clés de `en.json` (dont `meta.selfName`) ;
 2. ajouter `"xx"` dans `SUPPORTED_LANGUAGES`, à la fois dans `assets/js/i18n.js`
    et dans `assets/js/lang-boot.js` (les deux listes doivent rester identiques) ;
-3. lancer `node tools/check-i18n.mjs` pour vérifier que les clés sont complètes.
+3. ajouter l'entrée `{ "code": "xx", "name": "…" }` dans `data/i18n/languages.json` :
+   c'est ce petit fichier qui remplit le sélecteur, pour ne pas télécharger les six
+   traductions à chaque page ;
+4. lancer `node tools/check-i18n.mjs` : il contrôle les clés, la liste des langues et
+   la cohérence des trois listes de codes.
 
 ## Moteur du questionnaire
 
@@ -308,5 +312,5 @@ Le site est un dossier statique : aucun build, aucun dossier de sortie à config
 ## Note de développement
 
 Ajouter une langue ne demande aucune modification du HTML : un fichier JSON de
-plus, deux listes de codes à compléter, et `node tools/check-i18n.mjs` pour
-vérifier. L'espagnol, l'allemand, l'italien et le portugais arrivent à l'étape 8.
+plus, deux listes de codes et une entrée dans `data/i18n/languages.json`, puis
+`node tools/check-i18n.mjs` pour vérifier.

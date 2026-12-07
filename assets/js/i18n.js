@@ -82,7 +82,11 @@ function loadBundle(language) {
     return bundles.get(language);
   }
 
-  const request = fetch(`${BASE_PATH}/${language}.json`, { cache: "no-cache" })
+  // No `cache` option on purpose: Cloudflare serves the JSON with
+  // `cache-control: public, max-age=0, must-revalidate` and an ETag, so the
+  // browser already revalidates on every load (a 304 when nothing changed).
+  // Forcing "no-cache" would change nothing.
+  const request = fetch(`${BASE_PATH}/${language}.json`)
     .then((response) => {
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -255,16 +259,31 @@ function updateUrl(language) {
 
 /**
  * Language names for the selector, written in their own language.
+ *
+ * They come from the small `languages.json` file instead of the six translation
+ * bundles: filling a selector must not download ~110 KB of translations.
+ * tools/check-i18n.mjs keeps that list in sync with the bundles.
  * @returns {Promise<Array<{ code: string, name: string }>>}
  */
 export async function loadLanguageNames() {
-  const entries = await Promise.all(
-    SUPPORTED_LANGUAGES.map(async (code) => {
-      const bundle = await loadBundle(code);
-      return bundle ? { code, name: bundle?.meta?.selfName ?? code.toUpperCase() } : null;
-    })
-  );
-  return entries.filter(Boolean);
+  const fallback = SUPPORTED_LANGUAGES.map((code) => ({ code, name: code.toUpperCase() }));
+
+  try {
+    const response = await fetch(`${BASE_PATH}/languages.json`);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    const listed = Array.isArray(data?.languages) ? data.languages : [];
+
+    return SUPPORTED_LANGUAGES.map((code) => {
+      const entry = listed.find((candidate) => candidate?.code === code && typeof candidate.name === "string");
+      return entry ?? fallback.find((candidate) => candidate.code === code);
+    });
+  } catch (error) {
+    console.warn("[i18n] Could not load the language list; codes are used instead.", error);
+    return fallback;
+  }
 }
 
 /* Locale-aware formatting, shared by every page and export. */

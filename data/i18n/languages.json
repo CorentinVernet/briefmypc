@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2026-12-07",
+  "note": "Names of the available languages, shown in the language selector. Kept in a small separate file so that loading the selector does not download every translation. tools/check-i18n.mjs verifies that this list matches the translation files and their meta.selfName.",
+  "languages": [
+    { "code": "en", "name": "English" },
+    { "code": "fr", "name": "Français" },
+    { "code": "es", "name": "Español" },
+    { "code": "de", "name": "Deutsch" },
+    { "code": "it", "name": "Italiano" },
+    { "code": "pt", "name": "Português" }
+  ]
+}
