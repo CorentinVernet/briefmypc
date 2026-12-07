@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "Your data stays with you",
-    "text": "Your answers stay in your browser. They are not sent to anyone and nobody else can access them. You decide what you export and who you give it to.",
+    "text": "Your answers stay in this browser, on this device. They are not sent to anyone. On a shared computer, use “Delete all my data” when you are done.",
     "meta": "No account, no cookies, no analytics, no advertising."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Privacy",
     "intro": "BriefMyPC is a static website: no server receives your answers, there is no account and no database.",
     "storedTitle": "What is stored on your device",
-    "stored": "Your answers to the questionnaire, your theme choice and your language choice. Nothing else.",
+    "stored": "Your answers, your theme choice and your language choice. Contact details are kept for up to 30 days so you do not have to type them again; the other answers are kept only while the tab is open.",
     "whereTitle": "Where it stays",
-    "where": "In your browser's local storage, on your own device. The site only reads files from its own domain: no data is sent to us or to a third party.",
+    "where": "In your browser’s memory, on your own device. Contact details are saved on the device; the rest of the answers are erased as soon as you close the tab. No data is sent to us or to a third party.",
     "durationTitle": "How long",
-    "duration": "Answers are deleted after 30 days without use, or immediately when you click \"Delete all my data\". Theme and language choices stay until you delete them.",
+    "duration": "Contact details are erased the next time you visit more than 30 days after your last change, or immediately with “Delete all my data”. The other answers disappear when you close the tab. Theme and language choices stay until you delete them.",
     "noTrackTitle": "What this site does not do",
     "noTrack": "No cookies, no analytics, no advertising, no user account, and no request to a third-party service.",
     "exportTitle": "The sheet you export",
@@ -385,7 +385,7 @@
     "logsTitle": "Hosting logs",
     "logs": "The hosting provider may record technical connection data (IP address, date) to deliver the site and protect it.",
     "eraseTitle": "Erasing your data",
-    "erase": "Use \"Delete all my data\", in the footer or at the end of the sheet. You can also clear the site's data from your browser settings; nothing is kept elsewhere.",
+    "erase": "Use “Delete all my data”, in the footer or at the end of the sheet. Closing the tab already removes everything except the contact details. You can also clear the site’s data from your browser settings; nothing is kept elsewhere.",
     "rightsTitle": "Your rights",
     "rights": "Since no personal data is collected by us, there is nothing to request from us; you can erase everything yourself at any time.",
     "contactTitle": "Contact",

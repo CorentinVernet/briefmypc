@@ -1,50 +1,40 @@
 /**
  * Local persistence of the questionnaire progress.
- * Everything stays in the visitor's browser; nothing is ever sent anywhere.
  *
- * Rules (see docs/cadrage.md):
- * - one storage key, versioned, so a future format change can be ignored safely;
- * - progress older than 30 days is discarded on load;
- * - any storage error (private mode, quota) is ignored: the site keeps working.
+ * Two storages on purpose (decision D2, see docs/cadrage.md):
+ * - **device storage** (`localStorage`): the answers of the steps marked
+ *   `"persistent": true` in data/questionnaire.json — in practice the contact
+ *   details, so a returning visitor does not retype them. Kept up to 30 days.
+ * - **session storage** (`sessionStorage`): every other answer. Erased by the
+ *   browser as soon as the tab closes.
+ *
+ * Nothing is ever sent anywhere; a storage failure (private mode, quota) is
+ * ignored so the questionnaire keeps working.
  */
 
-const STORAGE_KEY = "briefmypc.answers";
+const CONTACT_KEY = "briefmypc.contact";
+const SESSION_KEY = "briefmypc.session";
+const LEGACY_KEY = "briefmypc.answers";
 const STORAGE_VERSION = 1;
 const MAX_AGE_DAYS = 30;
 
-/**
- * @typedef {Object} StoredProgress
- * @property {number} version
- * @property {string} savedAt ISO date
- * @property {string | null} currentStepId
- * @property {Record<string, { value?: unknown, unknown?: boolean }>} answers
- */
-
-function isUsable(data) {
-  if (!data || data.version !== STORAGE_VERSION || typeof data.answers !== "object" || data.answers === null) {
+function isFresh(savedAt) {
+  const time = Date.parse(savedAt);
+  if (Number.isNaN(time)) {
     return false;
   }
-  const savedAt = Date.parse(data.savedAt);
-  if (Number.isNaN(savedAt)) {
-    return false;
-  }
-  const ageInDays = (Date.now() - savedAt) / 86_400_000;
-  return ageInDays <= MAX_AGE_DAYS;
+  return (Date.now() - time) / 86_400_000 <= MAX_AGE_DAYS;
 }
 
-/**
- * Reads the stored progress.
- * @returns {StoredProgress | null} null when absent, unreadable, from another version or too old.
- */
-export function loadProgress() {
+function readJson(storage, key) {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = storage.getItem(key);
     if (!raw) {
       return null;
     }
     const parsed = JSON.parse(raw);
-    if (!isUsable(parsed)) {
-      window.localStorage.removeItem(STORAGE_KEY);
+    if (!parsed || parsed.version !== STORAGE_VERSION || typeof parsed.answers !== "object" || parsed.answers === null) {
+      storage.removeItem(key);
       return null;
     }
     return parsed;
@@ -53,32 +43,113 @@ export function loadProgress() {
   }
 }
 
-/**
- * Saves the progress. Failures are silent: losing the save must never break the form.
- * @param {{ currentStepId: string | null, answers: Record<string, unknown> }} progress
- */
-export function saveProgress(progress) {
-  /** @type {StoredProgress} */
-  const payload = {
-    version: STORAGE_VERSION,
-    savedAt: new Date().toISOString(),
-    currentStepId: progress.currentStepId ?? null,
-    answers: progress.answers ?? {}
-  };
-
+function writeJson(storage, key, payload) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    storage.setItem(key, JSON.stringify(payload));
     return true;
   } catch {
     return false;
   }
 }
 
-/** Removes every stored answer. */
-export function clearProgress() {
+function safeRemove(storage, key) {
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    storage.removeItem(key);
   } catch {
     // Nothing to do: the data is already unreachable.
   }
+}
+
+/**
+ * Reads the answers kept on the device (contact details).
+ * @returns {Record<string, object> | null} null when absent, unreadable or older than 30 days.
+ */
+export function loadContactAnswers() {
+  const stored = readJson(window.localStorage, CONTACT_KEY);
+  if (!stored) {
+    return null;
+  }
+  if (!isFresh(stored.savedAt)) {
+    safeRemove(window.localStorage, CONTACT_KEY);
+    return null;
+  }
+  return stored.answers;
+}
+
+/**
+ * Reads the answers kept for the lifetime of the tab.
+ * @returns {{ answers: Record<string, object>, currentStepId: string | null } | null}
+ */
+export function loadSessionAnswers() {
+  const stored = readJson(window.sessionStorage, SESSION_KEY);
+  if (!stored) {
+    return null;
+  }
+  return { answers: stored.answers, currentStepId: stored.currentStepId ?? null };
+}
+
+/**
+ * Saves both halves in one go.
+ * @param {{ currentStepId: string | null, contactAnswers: Record<string, object>, sessionAnswers: Record<string, object> }} progress
+ */
+export function saveProgress({ currentStepId, contactAnswers, sessionAnswers }) {
+  const savedAt = new Date().toISOString();
+
+  writeJson(window.localStorage, CONTACT_KEY, {
+    version: STORAGE_VERSION,
+    savedAt,
+    answers: contactAnswers
+  });
+
+  writeJson(window.sessionStorage, SESSION_KEY, {
+    version: STORAGE_VERSION,
+    savedAt,
+    currentStepId: currentStepId ?? null,
+    answers: sessionAnswers
+  });
+}
+
+/** Removes everything, in both storages, including the legacy format. */
+export function clearProgress() {
+  safeRemove(window.localStorage, CONTACT_KEY);
+  safeRemove(window.sessionStorage, SESSION_KEY);
+  safeRemove(window.localStorage, LEGACY_KEY);
+}
+
+/**
+ * One-off migration of the former single-storage format (`briefmyc.answers`
+ * held every answer in localStorage).
+ * @param {(path: string) => boolean} isPersistentPath
+ * @returns {{ answers: Record<string, object>, currentStepId: string | null } | null}
+ */
+export function takeLegacyAnswers(isPersistentPath) {
+  let legacy;
+  try {
+    legacy = JSON.parse(window.localStorage.getItem(LEGACY_KEY) ?? "null");
+  } catch {
+    legacy = null;
+  }
+  if (!legacy || typeof legacy.answers !== "object" || legacy.answers === null) {
+    return null;
+  }
+
+  const contactAnswers = {};
+  const sessionAnswers = {};
+
+  for (const [path, answer] of Object.entries(legacy.answers)) {
+    if (isPersistentPath(path)) {
+      contactAnswers[path] = answer;
+    } else {
+      sessionAnswers[path] = answer;
+    }
+  }
+
+  saveProgress({
+    currentStepId: legacy.currentStepId ?? null,
+    contactAnswers,
+    sessionAnswers
+  });
+  safeRemove(window.localStorage, LEGACY_KEY);
+
+  return { answers: legacy.answers, currentStepId: legacy.currentStepId ?? null };
 }

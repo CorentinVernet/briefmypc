@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "I tuoi dati restano con te",
-    "text": "Le tue risposte restano nel browser. Non vengono inviate a nessuno e nessun altro può accedervi. Sei tu a decidere cosa esporti e a chi lo dai.",
+    "text": "Le tue risposte restano in questo browser, su questo dispositivo. Non vengono inviate a nessuno. Su un computer condiviso, usa «Cancella tutti i miei dati» quando hai finito.",
     "meta": "Nessun account, nessun cookie, nessuna statistica, nessuna pubblicità."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Privacy",
     "intro": "BriefMyPC è un sito statico: nessun server riceve le tue risposte, non ci sono account né database.",
     "storedTitle": "Cosa viene salvato sul tuo dispositivo",
-    "stored": "Le tue risposte al questionario, il tema e la lingua scelti. Nient'altro.",
+    "stored": "Le tue risposte, il tema e la lingua. I dati di contatto sono conservati fino a 30 giorni per non doverli riscrivere; le altre risposte solo finché la scheda è aperta.",
     "whereTitle": "Dove resta",
-    "where": "Nella memoria locale del browser, sul tuo dispositivo. Il sito legge solo file del proprio dominio: nessun dato viene inviato a noi o a terzi.",
+    "where": "Nella memoria del browser, sul tuo dispositivo. I dati di contatto restano salvati sul dispositivo; le altre risposte vengono cancellate alla chiusura della scheda. Nulla viene inviato a noi o a terzi.",
     "durationTitle": "Per quanto tempo",
-    "duration": "Le risposte vengono cancellate dopo 30 giorni di inattività, o subito quando clicchi «Cancella tutti i miei dati». Tema e lingua restano finché non li cancelli.",
+    "duration": "I dati di contatto vengono cancellati alla visita successiva se sono passati più di 30 giorni dall’ultima modifica, o subito con «Cancella tutti i miei dati». Le altre risposte scompaiono alla chiusura della scheda. Tema e lingua restano finché non li cancelli.",
     "noTrackTitle": "Cosa questo sito non fa",
     "noTrack": "Nessun cookie, nessuna statistica, nessuna pubblicità, nessun account e nessuna richiesta a servizi di terzi.",
     "exportTitle": "La scheda che esporti",
@@ -385,7 +385,7 @@
     "logsTitle": "Registri dell'hosting",
     "logs": "Il fornitore di hosting può registrare dati tecnici di connessione (indirizzo IP, data) per erogare il sito e proteggerlo.",
     "eraseTitle": "Cancellare i tuoi dati",
-    "erase": "Usa «Cancella tutti i miei dati», nel piè di pagina o alla fine della scheda. Puoi anche cancellare i dati del sito dalle impostazioni del browser: nulla resta altrove.",
+    "erase": "Usa «Cancella tutti i miei dati», nel piè di pagina o alla fine della scheda. Chiudere la scheda elimina già tutto tranne i dati di contatto. Puoi anche cancellare i dati del sito dalle impostazioni del browser: nulla resta altrove.",
     "rightsTitle": "I tuoi diritti",
     "rights": "Non raccogliamo dati personali, quindi non c'è nulla da chiederci: puoi cancellare tutto da solo in qualsiasi momento.",
     "contactTitle": "Contatto",

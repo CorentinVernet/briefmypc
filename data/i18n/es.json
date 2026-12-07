@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "Tus datos se quedan contigo",
-    "text": "Tus respuestas se quedan en tu navegador. No se envían a nadie y nadie más puede acceder a ellas. Tú decides qué exportas y a quién se lo das.",
+    "text": "Tus respuestas se quedan en este navegador, en este dispositivo. No se envían a nadie. En un ordenador compartido, usa «Borrar todos mis datos» al terminar.",
     "meta": "Sin cuenta, sin cookies, sin estadísticas, sin publicidad."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Privacidad",
     "intro": "BriefMyPC es un sitio estático: ningún servidor recibe tus respuestas, no hay cuenta ni base de datos.",
     "storedTitle": "Qué se guarda en tu dispositivo",
-    "stored": "Tus respuestas al cuestionario, tu tema y tu idioma. Nada más.",
+    "stored": "Tus respuestas, tu tema y tu idioma. Los datos de contacto se guardan hasta 30 días para no tener que escribirlos otra vez; las demás respuestas solo se guardan mientras la pestaña está abierta.",
     "whereTitle": "Dónde se queda",
-    "where": "En el almacenamiento local de tu navegador, en tu propio dispositivo. El sitio solo lee archivos de su propio dominio: no se envía nada a nosotros ni a terceros.",
+    "where": "En la memoria de tu navegador, en tu dispositivo. Los datos de contacto quedan guardados en el dispositivo; el resto de respuestas se borra al cerrar la pestaña. No se envía nada a nosotros ni a terceros.",
     "durationTitle": "Cuánto tiempo",
-    "duration": "Las respuestas se borran tras 30 días sin uso, o al pulsar «Borrar todos mis datos». El tema y el idioma se quedan hasta que los borres.",
+    "duration": "Los datos de contacto se borran en tu próxima visita si han pasado más de 30 días desde tu último cambio, o de inmediato con «Borrar todos mis datos». Las demás respuestas desaparecen al cerrar la pestaña. El tema y el idioma permanecen hasta que los borres.",
     "noTrackTitle": "Lo que este sitio no hace",
     "noTrack": "Sin cookies, sin estadísticas, sin publicidad, sin cuenta y sin peticiones a servicios de terceros.",
     "exportTitle": "La ficha que exportas",
@@ -385,7 +385,7 @@
     "logsTitle": "Registros del alojamiento",
     "logs": "El proveedor de alojamiento puede registrar datos técnicos de conexión (dirección IP, fecha) para servir el sitio y protegerlo.",
     "eraseTitle": "Borrar tus datos",
-    "erase": "Usa «Borrar todos mis datos», en el pie de página o al final de la ficha. También puedes borrar los datos del sitio desde los ajustes de tu navegador: nada se guarda en otro lugar.",
+    "erase": "Usa «Borrar todos mis datos», en el pie de página o al final de la ficha. Cerrar la pestaña ya elimina todo excepto los datos de contacto. También puedes borrar los datos del sitio desde los ajustes del navegador: nada se guarda en otro lugar.",
     "rightsTitle": "Tus derechos",
     "rights": "Como no recogemos datos personales, no hay nada que pedirnos: puedes borrarlo todo tú mismo en cualquier momento.",
     "contactTitle": "Contacto",

@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "Os seus dados ficam com você",
-    "text": "As suas respostas ficam no seu navegador. Não são enviadas a ninguém e ninguém mais pode acessá-las. Você decide o que exporta e a quem entrega.",
+    "text": "As suas respostas ficam neste navegador, neste dispositivo. Não são enviadas a ninguém. Num computador partilhado, use «Apagar todos os meus dados» quando terminar.",
     "meta": "Sem conta, sem cookies, sem estatísticas, sem publicidade."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Privacidade",
     "intro": "O BriefMyPC é um site estático: nenhum servidor recebe as suas respostas, não há conta nem base de dados.",
     "storedTitle": "O que é guardado no seu dispositivo",
-    "stored": "As suas respostas ao questionário, o tema e o idioma escolhidos. Nada mais.",
+    "stored": "As suas respostas, o tema e o idioma. Os dados de contacto são guardados até 30 dias para não os ter de escrever outra vez; as outras respostas apenas enquanto o separador estiver aberto.",
     "whereTitle": "Onde fica",
-    "where": "No armazenamento local do seu navegador, no seu dispositivo. O site só lê ficheiros do próprio domínio: nenhum dado é enviado para nós ou para terceiros.",
+    "where": "Na memória do navegador, no seu dispositivo. Os dados de contacto ficam guardados no dispositivo; as restantes respostas são apagadas ao fechar o separador. Nada é enviado para nós ou para terceiros.",
     "durationTitle": "Durante quanto tempo",
-    "duration": "As respostas são apagadas após 30 dias sem uso, ou imediatamente ao clicar em «Apagar todos os meus dados». O tema e o idioma ficam até os apagar.",
+    "duration": "Os dados de contacto são apagados na visita seguinte se passaram mais de 30 dias desde a última alteração, ou imediatamente com «Apagar todos os meus dados». As outras respostas desaparecem ao fechar o separador. O tema e o idioma ficam até os apagar.",
     "noTrackTitle": "O que este site não faz",
     "noTrack": "Sem cookies, sem estatísticas, sem publicidade, sem conta e sem pedidos a serviços de terceiros.",
     "exportTitle": "A ficha que exporta",
@@ -385,7 +385,7 @@
     "logsTitle": "Registos do alojamento",
     "logs": "O fornecedor de alojamento pode registar dados técnicos de ligação (endereço IP, data) para servir o site e protegê-lo.",
     "eraseTitle": "Apagar os seus dados",
-    "erase": "Use «Apagar todos os meus dados», no rodapé ou no fim da ficha. Também pode apagar os dados do site nas definições do navegador: nada fica guardado noutro sítio.",
+    "erase": "Use «Apagar todos os meus dados», no rodapé ou no fim da ficha. Fechar o separador já elimina tudo exceto os dados de contacto. Também pode apagar os dados do site nas definições do navegador: nada fica guardado noutro sítio.",
     "rightsTitle": "Os seus direitos",
     "rights": "Como não recolhemos dados pessoais, não há nada a pedir-nos: pode apagar tudo sozinho a qualquer momento.",
     "contactTitle": "Contacto",

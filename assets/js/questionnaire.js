@@ -9,7 +9,13 @@
  */
 
 import { t, tRaw, formatCurrency, formatDate } from "./i18n.js";
-import { loadProgress, saveProgress, clearProgress } from "./store.js";
+import {
+  loadContactAnswers,
+  loadSessionAnswers,
+  saveProgress,
+  clearProgress,
+  takeLegacyAnswers
+} from "./store.js";
 import { initRouter, parseRoute, replaceRoute, navigate } from "./router.js";
 import { createElement, renderField, setFieldError, validateField } from "./fields.js";
 
@@ -154,10 +160,33 @@ function applyPreset(presetId, targetStepId) {
   }
 }
 
+/**
+ * Splits the answers between the two storages: the steps flagged
+ * `"persistent": true` (contact details) stay on the device, everything else
+ * only lives as long as the tab.
+ */
+function splitAnswers() {
+  const contactAnswers = {};
+  const sessionAnswers = {};
+
+  for (const [answerPath, answer] of Object.entries(state.answers)) {
+    if (isPersistentPath(answerPath)) {
+      contactAnswers[answerPath] = answer;
+    } else {
+      sessionAnswers[answerPath] = answer;
+    }
+  }
+
+  return { contactAnswers, sessionAnswers };
+}
+
 function scheduleSave() {
   window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => {
-    saveProgress({ currentStepId: state.currentStepId, answers: state.answers });
+    saveProgress({
+      currentStepId: state.currentStepId,
+      ...splitAnswers()
+    });
   }, SAVE_DELAY_MS);
 }
 
@@ -183,6 +212,7 @@ async function loadData() {
       throw new Error("No steps defined");
     }
     state.steps = data.steps;
+    refreshPersistentPrefixes();
 
     // The preset list is optional: without it the visitor can still answer freely.
     if (presetsResponse?.ok) {
@@ -203,13 +233,31 @@ async function loadData() {
   }
 }
 
-function restoreProgress() {
-  const saved = loadProgress();
-  if (!saved) {
-    return;
+/** Answer paths belonging to a step flagged `"persistent": true`. */
+const persistentPrefixes = [];
+
+function isPersistentPath(answerPath) {
+  return persistentPrefixes.some((prefix) => answerPath.startsWith(prefix));
+}
+
+function refreshPersistentPrefixes() {
+  persistentPrefixes.length = 0;
+  for (const step of state.steps) {
+    if (step.persistent === true) {
+      persistentPrefixes.push(`${step.id}.`);
+    }
   }
-  state.answers = saved.answers ?? {};
-  state.currentStepId = saved.currentStepId ?? null;
+}
+
+function restoreProgress() {
+  // Former single-storage format: split it into the two current storages once.
+  takeLegacyAnswers(isPersistentPath);
+
+  const contactAnswers = loadContactAnswers() ?? {};
+  const session = loadSessionAnswers();
+
+  state.answers = { ...(session?.answers ?? {}), ...contactAnswers };
+  state.currentStepId = session?.currentStepId ?? null;
   dropStaleUnknownAnswers();
 }
 

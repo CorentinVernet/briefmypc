@@ -3,6 +3,7 @@
   "steps": [
     {
       "id": "contact",
+      "persistent": true,
       "titleKey": "steps.contact.title",
       "introKey": "steps.contact.intro",
       "sections": [

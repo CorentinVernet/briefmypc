@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "Deine Daten bleiben bei dir",
-    "text": "Deine Antworten bleiben im Browser. Sie werden an niemanden gesendet und niemand sonst kann darauf zugreifen. Du entscheidest, was du exportierst und wem du es gibst.",
+    "text": "Deine Antworten bleiben in diesem Browser, auf diesem Gerät. Sie werden an niemanden gesendet. Nutze auf einem geteilten Computer „Alle meine Daten löschen“, wenn du fertig bist.",
     "meta": "Kein Konto, keine Cookies, keine Statistik, keine Werbung."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Datenschutz",
     "intro": "BriefMyPC ist eine statische Website: kein Server erhält deine Antworten, es gibt kein Konto und keine Datenbank.",
     "storedTitle": "Was auf deinem Gerät gespeichert wird",
-    "stored": "Deine Antworten, dein Design und deine Sprache. Sonst nichts.",
+    "stored": "Deine Antworten, dein Design und deine Sprache. Kontaktdaten werden bis zu 30 Tage gespeichert, damit du sie nicht erneut eingeben musst; die übrigen Antworten nur, solange der Tab geöffnet ist.",
     "whereTitle": "Wo es bleibt",
-    "where": "Im lokalen Speicher deines Browsers, auf deinem Gerät. Die Website liest nur Dateien ihrer eigenen Domain: es werden keine Daten an uns oder Dritte gesendet.",
+    "where": "Im Speicher deines Browsers, auf deinem Gerät. Kontaktdaten bleiben auf dem Gerät gespeichert; die übrigen Antworten werden beim Schließen des Tabs gelöscht. Es wird nichts an uns oder Dritte gesendet.",
     "durationTitle": "Wie lange",
-    "duration": "Antworten werden nach 30 Tagen ohne Nutzung gelöscht oder sofort beim Klick auf „Alle meine Daten löschen“. Design und Sprache bleiben, bis du sie löschst.",
+    "duration": "Kontaktdaten werden bei deinem nächsten Besuch gelöscht, wenn seit deiner letzten Änderung mehr als 30 Tage vergangen sind, oder sofort mit „Alle meine Daten löschen“. Die übrigen Antworten verschwinden beim Schließen des Tabs. Design und Sprache bleiben, bis du sie löschst.",
     "noTrackTitle": "Was diese Website nicht tut",
     "noTrack": "Keine Cookies, keine Statistik, keine Werbung, kein Konto und keine Anfrage an Drittanbieter.",
     "exportTitle": "Das Blatt, das du exportierst",
@@ -385,7 +385,7 @@
     "logsTitle": "Server-Protokolle",
     "logs": "Der Hoster kann technische Verbindungsdaten (IP-Adresse, Datum) speichern, um die Website auszuliefern und zu schützen.",
     "eraseTitle": "Deine Daten löschen",
-    "erase": "Nutze „Alle meine Daten löschen“, in der Fußzeile oder am Ende des Blatts. Du kannst die Daten auch in den Browsereinstellungen löschen: anderswo wird nichts aufbewahrt.",
+    "erase": "Nutze „Alle meine Daten löschen“, in der Fußzeile oder am Ende des Blatts. Das Schließen des Tabs entfernt bereits alles außer den Kontaktdaten. Du kannst die Daten auch in den Browsereinstellungen löschen: anderswo wird nichts aufbewahrt.",
     "rightsTitle": "Deine Rechte",
     "rights": "Da wir keine personenbezogenen Daten erheben, gibt es nichts bei uns zu beantragen: du kannst jederzeit alles selbst löschen.",
     "contactTitle": "Kontakt",

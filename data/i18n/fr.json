@@ -33,7 +33,7 @@
   },
   "privacy": {
     "title": "Vos données restent chez vous",
-    "text": "Vos réponses restent dans votre navigateur. Elles ne sont envoyées à personne et personne d'autre ne peut y accéder. Vous décidez de ce que vous exportez et à qui vous le donnez.",
+    "text": "Vos réponses restent dans ce navigateur, sur cet appareil. Elles ne sont envoyées à personne. Sur un ordinateur partagé, utilisez « Effacer toutes mes données » quand vous avez terminé.",
     "meta": "Aucun compte, aucun cookie, aucune statistique, aucune publicité."
   },
   "footer": {
@@ -373,11 +373,11 @@
     "title": "Confidentialité",
     "intro": "BriefMyPC est un site statique : aucun serveur ne reçoit vos réponses, il n'y a ni compte ni base de données.",
     "storedTitle": "Ce qui est enregistré sur votre appareil",
-    "stored": "Vos réponses au questionnaire, votre choix de thème et votre choix de langue. Rien d'autre.",
+    "stored": "Vos réponses, votre choix de thème et votre choix de langue. Les coordonnées sont conservées jusqu’à 30 jours pour ne pas avoir à les ressaisir ; les autres réponses ne sont gardées que tant que l’onglet est ouvert.",
     "whereTitle": "Où ces données restent",
-    "where": "Dans le stockage local de votre navigateur, sur votre appareil. Le site ne lit que des fichiers de son propre domaine : aucune donnée n'est envoyée ni à nous ni à un tiers.",
+    "where": "Dans la mémoire de votre navigateur, sur votre appareil. Les coordonnées restent enregistrées sur l’appareil ; le reste des réponses est effacé dès que vous fermez l’onglet. Aucune donnée n’est envoyée ni à nous ni à un tiers.",
     "durationTitle": "Combien de temps",
-    "duration": "Les réponses sont effacées après 30 jours sans utilisation, ou immédiatement quand vous cliquez sur « Effacer toutes mes données ». Le thème et la langue restent jusqu'à leur effacement.",
+    "duration": "Les coordonnées sont effacées à votre prochaine visite si plus de 30 jours se sont écoulés depuis votre dernière modification, ou immédiatement avec « Effacer toutes mes données ». Les autres réponses disparaissent à la fermeture de l’onglet. Le thème et la langue restent jusqu’à leur effacement.",
     "noTrackTitle": "Ce que ce site ne fait pas",
     "noTrack": "Pas de cookie, pas de statistique, pas de publicité, pas de compte, et aucune requête vers un service tiers.",
     "exportTitle": "La fiche que vous exportez",
@@ -385,7 +385,7 @@
     "logsTitle": "Journaux de l'hébergeur",
     "logs": "L'hébergeur peut enregistrer des données techniques de connexion (adresse IP, date) pour délivrer le site et le protéger.",
     "eraseTitle": "Effacer vos données",
-    "erase": "Utilisez « Effacer toutes mes données », dans le pied de page ou à la fin de la fiche. Vous pouvez aussi supprimer les données du site depuis les réglages de votre navigateur : rien n'est conservé ailleurs.",
+    "erase": "Utilisez « Effacer toutes mes données », dans le pied de page ou à la fin de la fiche. Fermer l’onglet supprime déjà tout sauf les coordonnées. Vous pouvez aussi effacer les données du site depuis les réglages de votre navigateur : rien n’est conservé ailleurs.",
     "rightsTitle": "Vos droits",
     "rights": "Aucune donnée personnelle n'étant collectée par nos soins, il n'y a rien à nous demander : vous pouvez tout effacer vous-même à tout moment.",
     "contactTitle": "Contact",

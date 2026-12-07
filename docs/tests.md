@@ -83,3 +83,14 @@ Ces points demandent un vrai navigateur, un vrai appareil ou un outil externe.
   locuteur natif recommandée.
 - Aucun test automatisé de bout en bout n'est embarqué dans le dépôt (pas de
   dépendance de test) : les scripts `tools/` sont volontairement autonomes.
+## 3.2 Stockage séparé (decision D2)
+
+Vérifié par un scénario à deux passes dans Chrome, avec le même profil :
+
+| Passe | Résultat |
+|---|---|
+| 1 — remplir l'étape contact puis l'usage | localStorage["briefmypc.contact"] contient contact.identity.fullName et contact.identity.email ; sessionStorage["briefmypc.session"] contient usage.usage.primary |
+| 2 — nouvel onglet, même profil | le nom est prérempli (« Corentin VERNET »), l'usage n'est pas restauré, la clé de session est absente |
+
+Autrement dit : les coordonnées survivent à la fermeture de l'onglet (30 jours), le
+reste non.
