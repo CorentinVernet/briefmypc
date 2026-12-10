@@ -67,8 +67,21 @@ curl.exe -I https://briefmypc.corentin-informatique89.workers.dev/docs/cadrage.m
 
 **À faire seulement le jour où le domaine est acheté** : tant qu'il ne l'est pas,
 rien de cette section ne s'applique et le site reste sur son adresse
-`*.workers.dev`. Le jour venu, les fichiers du site devront être mis à jour eux
-aussi (URL canonique, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`).
+`*.workers.dev`.
+
+Le jour venu, remplace `https://briefmypc.corentin-informatique89.workers.dev`
+par `https://briefmypc.com` dans **cinq fichiers** :
+
+| Fichier | À changer |
+|---|---|
+| `index.html` | `rel="canonical"`, `og:url`, `og:image` |
+| `privacy.html` | `rel="canonical"`, `og:url`, `og:image` |
+| `legal.html` | `rel="canonical"`, `og:url`, `og:image` |
+| `sitemap.xml` | les trois `<loc>` |
+| `robots.txt` | la ligne `Sitemap:` |
+
+Puis republie (`npx wrangler deploy`) et déclare le site dans Search Console avec
+le nouveau sitemap.
 
 ### Cas 1 — le domaine est déjà chez Cloudflare
 

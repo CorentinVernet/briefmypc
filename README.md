@@ -7,10 +7,10 @@ happens in the browser.
 
 - **Live site:** <https://briefmypc.corentin-informatique89.workers.dev/>
 - **Domain `briefmypc.com`: not registered yet.** It may be bought later. Until
-  then the `workers.dev` address above is the only one that works, and every
-  `briefmypc.com` URL found in the site files (canonical link, Open Graph tags,
-  `sitemap.xml`, `robots.txt`) is a placeholder to activate on that day — see
-  [docs/deploiement.md](docs/deploiement.md), section D.
+  then the `workers.dev` address above is the only one that works, and the
+  canonical link, the Open Graph tags, `sitemap.xml` and `robots.txt` all point
+  to it. The day the domain is bought, those five files have to be switched over
+  — see [docs/deploiement.md](docs/deploiement.md), section D.
 - **Licence:** MIT.
 - No backend, no database, no account.
 
@@ -303,10 +303,10 @@ The full review, the test results and the pre-publication checklist are in
   line with the "no third-party request" rule.
 - No JSON-LD structured data: it would need an inline `<script>`, which the CSP
   blocks.
-- **All of those URLs point to `briefmypc.com`, which is not registered yet.**
-  Until the domain is bought, they should be pointed at the live `workers.dev`
-  address (or removed): a canonical or Open Graph URL pointing to a domain we do
-  not own gives away the content's identity to whoever owns it.
+- Those URLs currently point to the live `workers.dev` address, because
+  `briefmypc.com` is not registered yet. A canonical or Open Graph URL pointing
+  to a domain we do not own would hand the content's identity to whoever owns
+  it, so they are switched over only when the domain is bought.
 
 ## Deployment
 
