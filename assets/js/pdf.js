@@ -354,11 +354,12 @@ export async function createSheetPdf({ title, dateLine, disclaimer, footer, grou
     cursor -= 8;
   }
 
-  // Page numbers, once the number of pages is known.
+  // Page numbers, once the number of pages is known. The label is sanitised
+  // before being measured and drawn, like every other text in the document.
   const pages = document.getPages();
   pages.forEach((currentPage, index) => {
-    const label = `${footer} ${index + 1}/${pages.length}`;
-    const width = font.widthOfTextAtSize(sanitize(label), 8);
+    const label = sanitize(`${footer} ${index + 1}/${pages.length}`);
+    const width = font.widthOfTextAtSize(label, 8);
     currentPage.drawText(label, {
       x: (PAGE_WIDTH - width) / 2,
       y: 30,
