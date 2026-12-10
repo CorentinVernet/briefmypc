@@ -74,6 +74,33 @@ function sanitize(value) {
     .replace(/[^\x20-\x7E\u00A1-\u00FF]/g, "?");
 }
 
+/**
+ * Splits a word wider than the available width into chunks that fit. Needed for
+ * URLs, e-mail addresses and any text written without a space to break on.
+ * @returns {string[]} at least one chunk, the last one being the remainder
+ */
+function splitWord(word, font, size, maxWidth) {
+  const chunks = [];
+  let current = "";
+
+  for (const character of Array.from(word)) {
+    const candidate = current + character;
+
+    if (current && font.widthOfTextAtSize(candidate, size) > maxWidth) {
+      chunks.push(current);
+      current = character;
+    } else {
+      current = candidate;
+    }
+  }
+
+  if (current) {
+    chunks.push(current);
+  }
+
+  return chunks.length > 0 ? chunks : [""];
+}
+
 /** Splits a text into lines that fit `maxWidth`. */
 function wrap(text, font, size, maxWidth) {
   const lines = [];
@@ -88,14 +115,30 @@ function wrap(text, font, size, maxWidth) {
     let current = "";
     for (const word of words) {
       const candidate = current ? `${current} ${word}` : word;
-      if (font.widthOfTextAtSize(candidate, size) <= maxWidth || !current) {
+
+      if (font.widthOfTextAtSize(candidate, size) <= maxWidth) {
         current = candidate;
-      } else {
-        lines.push(current);
-        current = word;
+        continue;
       }
+
+      if (current) {
+        lines.push(current);
+        current = "";
+      }
+
+      if (font.widthOfTextAtSize(word, size) <= maxWidth) {
+        current = word;
+        continue;
+      }
+
+      const chunks = splitWord(word, font, size, maxWidth);
+      lines.push(...chunks.slice(0, -1));
+      current = chunks[chunks.length - 1];
     }
-    lines.push(current);
+
+    if (current) {
+      lines.push(current);
+    }
   }
 
   return lines;
