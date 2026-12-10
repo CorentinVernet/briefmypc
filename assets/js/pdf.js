@@ -56,22 +56,86 @@ function loadLibrary() {
 }
 
 /**
- * Makes a string safe for the standard PDF fonts (WinAnsi): typographic
- * characters are replaced by their plain equivalent, anything else becomes "?".
+ * Code points the standard PDF fonts can actually encode (WinAnsi). The list
+ * was read from pdf-lib itself: asking Helvetica to measure a character outside
+ * these ranges throws. Anything missing here must be transliterated or dropped.
+ */
+const WIN_ANSI_RANGES = [
+  [0x20, 0x7e], // ASCII printable
+  [0xa0, 0xff], // Latin-1 supplement
+  [0x152, 0x153], // Œ œ
+  [0x160, 0x161], // Š š
+  [0x178, 0x178], // Ÿ
+  [0x17d, 0x17e], // Ž ž
+  [0x192, 0x192], // ƒ
+  [0x2c6, 0x2c6], // ˆ
+  [0x2dc, 0x2dc], // ˜
+  [0x2013, 0x2014], // – —
+  [0x2018, 0x201a], // ‘ ’ ‚
+  [0x201c, 0x201e], // “ ” „
+  [0x2020, 0x2022], // † ‡ •
+  [0x2026, 0x2026], // …
+  [0x2030, 0x2030], // ‰
+  [0x2039, 0x203a], // ‹ ›
+  [0x20ac, 0x20ac], // €
+  [0x2122, 0x2122] // ™
+];
+
+/** @returns {boolean} true when the standard font can draw this code point. */
+function isEncodable(codePoint) {
+  return WIN_ANSI_RANGES.some(([from, to]) => codePoint >= from && codePoint <= to);
+}
+
+/** Characters the font cannot draw, but that still have a readable equivalent. */
+const TRANSLITERATIONS = new Map([
+  [0x00a0, " "], // non-breaking space
+  [0x2190, "<-"],
+  [0x2192, "->"],
+  [0x2191, "^"],
+  [0x2193, "v"],
+  [0x2713, "x"],
+  [0x2714, "x"],
+  [0x2715, "x"],
+  [0x2717, "x"]
+]);
+
+/**
+ * Makes a string safe for the standard PDF fonts: every character the font can
+ * encode is kept as it is (accents, œ, €, ×, dashes, curly quotes…), the others
+ * are transliterated when possible and replaced by "?" otherwise, so an emoji
+ * can never make the export fail. Line breaks are preserved: they carry the
+ * layout of multi-line answers.
  * @param {unknown} value
  */
 function sanitize(value) {
-  return String(value ?? "")
-    .replace(/\u00A0/g, " ")
-    .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
-    .replace(/[\u201C\u201D\u201E\u2033]/g, '"')
-    .replace(/[\u2013\u2014\u2212]/g, "-")
-    .replace(/\u2026/g, "...")
-    .replace(/[\u00D7\u2715]/g, "x")
-    .replace(/[\u2022\u25CF\u25AA]/g, "-")
-    .replace(/[\u2192\u27A1]/g, "->")
-    .replace(/[\u20AC]/g, "EUR ")
-    .replace(/[^\x20-\x7E\u00A1-\u00FF]/g, "?");
+  let result = "";
+
+  for (const character of String(value ?? "")) {
+    const codePoint = character.codePointAt(0);
+
+    // A CRLF pair must stay a single line break, and a tab becomes spaces.
+    if (codePoint === 0x0d) {
+      continue;
+    }
+    if (codePoint === 0x0a) {
+      result += "\n";
+      continue;
+    }
+    if (codePoint === 0x09) {
+      result += "    ";
+      continue;
+    }
+
+    if (isEncodable(codePoint)) {
+      result += character;
+      continue;
+    }
+
+    const replacement = TRANSLITERATIONS.get(codePoint);
+    result += replacement === undefined ? "?" : replacement;
+  }
+
+  return result;
 }
 
 /**
