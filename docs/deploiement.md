@@ -3,6 +3,13 @@
 Le site est en ligne sur **Cloudflare Workers** (fichiers statiques), pas sur
 Pages : <https://briefmypc.corentin-informatique89.workers.dev/>.
 
+> **Le domaine `briefmypc.com` n'est pas encore enregistré.** Corentin ne le
+> possède pas aujourd'hui ; il sera peut-être acheté plus tard. En attendant,
+> l'adresse `*.workers.dev` ci-dessus est la seule qui fonctionne, et **toutes
+> les mentions de `briefmypc.com` présentes dans les fichiers du site** (URL
+> canonique, balises Open Graph, `sitemap.xml`, `robots.txt`) sont des
+> emplacements à activer le jour de l'achat — voir la section D.
+
 Le dépôt contient désormais deux fichiers de configuration :
 
 | Fichier | Rôle |
@@ -57,6 +64,11 @@ curl.exe -I https://briefmypc.corentin-informatique89.workers.dev/docs/cadrage.m
 4. Console : aucune ligne « Refused to load… ».
 
 ## D. Relier briefmypc.com
+
+**À faire seulement le jour où le domaine est acheté** : tant qu'il ne l'est pas,
+rien de cette section ne s'applique et le site reste sur son adresse
+`*.workers.dev`. Le jour venu, les fichiers du site devront être mis à jour eux
+aussi (URL canonique, `og:url`, `og:image`, `sitemap.xml`, `robots.txt`).
 
 ### Cas 1 — le domaine est déjà chez Cloudflare
 

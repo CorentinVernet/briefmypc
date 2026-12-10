@@ -183,7 +183,10 @@ Décidé avec Corentin, en complément de la section 5 :
 - Liens professionnels des aides : `TODO(Corentin)` en attendant ses sources.
 - Mentions légales : emplacements `TODO(Corentin)`, aucun texte juridique inventé.
 - Fourchettes de budget : valeurs provisoires du brief, à faire valider par un monteur.
-- Nom de domaine et hébergement : confirmés à l'étape 10.
+- Nom de domaine : **`briefmypc.com` n'est pas encore enregistré**. Le site vit
+  sur <https://briefmypc.corentin-informatique89.workers.dev/> ; le domaine sera
+  peut-être acheté plus tard, auquel cas les URLs du site (canonique, Open Graph,
+  sitemap, robots) devront être activées (voir `docs/deploiement.md`, section D).
 ## 16. Décisions prises après l'audit du code (phase 1)
 
 - **D1 — Fourchettes provisoires** : un badge « Estimation provisoire » est affiché

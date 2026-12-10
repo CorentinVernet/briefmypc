@@ -79,7 +79,8 @@ annuler).
    « Réseau » → cliquer sur le document → « En-têtes de réponse ». Les valeurs
    du tableau doivent apparaître.
 2. **Aucune requête externe** : dans ce même onglet, filtrer par domaine : tout
-   doit être `briefmypc.com` (ou l'URL `*.workers.dev`), rien d'autre.
+   doit venir de `briefmypc.corentin-informatique89.workers.dev` (ou, le jour où
+   il sera acheté, de `briefmypc.com`), rien d'autre.
 3. **CSP sans erreur** : console du navigateur, aucune ligne
    « Refused to load… ».
 4. **Score Lighthouse** : mode navigation privée, onglet Lighthouse, catégories
