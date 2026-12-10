@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://briefmypc.com/sitemap.xml
+Sitemap: https://briefmypc.corentin-informatique89.workers.dev/sitemap.xml
