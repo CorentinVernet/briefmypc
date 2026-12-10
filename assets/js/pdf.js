@@ -277,6 +277,7 @@ export async function createSheetPdf({ title, dateLine, disclaimer, footer, grou
   cursor -= 12;
 
   const valueWidth = PAGE_WIDTH - MARGIN * 2 - LABEL_WIDTH;
+  const usableHeight = PAGE_HEIGHT - MARGIN - BOTTOM_LIMIT;
 
   for (const group of groups) {
     if (cursor - 40 < BOTTOM_LIMIT) {
@@ -293,32 +294,61 @@ export async function createSheetPdf({ title, dateLine, disclaimer, footer, grou
     for (const row of group.rows) {
       const labelLines = wrap(row.label, bold, 9.5, LABEL_WIDTH - 10);
       const valueLines = wrap(row.value, font, 10, valueWidth);
-      const blockHeight = Math.max(labelLines.length, valueLines.length) * LINE_HEIGHT + 2;
+      const totalLines = Math.max(labelLines.length, valueLines.length);
+      const blockHeight = totalLines * LINE_HEIGHT + 2;
 
-      if (cursor - blockHeight < BOTTOM_LIMIT) {
-        addPage();
+      const drawRowLine = (index) => {
+        if (labelLines[index]) {
+          page.drawText(labelLines[index], {
+            x: MARGIN,
+            y: cursor - 9.5,
+            size: 9.5,
+            font: bold,
+            color: mutedColor
+          });
+        }
+        if (valueLines[index]) {
+          page.drawText(valueLines[index], {
+            x: MARGIN + LABEL_WIDTH,
+            y: cursor - 10,
+            size: 10,
+            font,
+            color: textColor
+          });
+        }
+      };
+
+      if (cursor - blockHeight >= BOTTOM_LIMIT) {
+        // The whole row fits here.
+        for (let index = 0; index < totalLines; index += 1) {
+          drawRowLine(index);
+          cursor -= LINE_HEIGHT;
+        }
+        cursor -= 2;
+        continue;
       }
 
-      const start = cursor;
-      labelLines.forEach((line, index) => {
-        page.drawText(line, {
-          x: MARGIN,
-          y: start - 9.5 - index * LINE_HEIGHT,
-          size: 9.5,
-          font: bold,
-          color: mutedColor
-        });
-      });
-      valueLines.forEach((line, index) => {
-        page.drawText(line, {
-          x: MARGIN + LABEL_WIDTH,
-          y: start - 10 - index * LINE_HEIGHT,
-          size: 10,
-          font,
-          color: textColor
-        });
-      });
-      cursor = start - blockHeight;
+      if (blockHeight <= usableHeight) {
+        // It does not fit here, but it fits on a fresh page: keep it whole.
+        addPage();
+        for (let index = 0; index < totalLines; index += 1) {
+          drawRowLine(index);
+          cursor -= LINE_HEIGHT;
+        }
+        cursor -= 2;
+        continue;
+      }
+
+      // Taller than a whole page: write it line by line and continue on the
+      // following pages instead of running past the bottom margin.
+      for (let index = 0; index < totalLines; index += 1) {
+        if (cursor - LINE_HEIGHT < BOTTOM_LIMIT) {
+          addPage();
+        }
+        drawRowLine(index);
+        cursor -= LINE_HEIGHT;
+      }
+      cursor -= 2;
     }
 
     cursor -= 8;
